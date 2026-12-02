@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Risk Legislation Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--paper:light-dark(#ffffff,#211f1c);--ink:light-dark(#1d1c1a,#ece8e2);--mute:light-dark(#6b665e,#a39d94);--line:light-dark(#cfcac2,#3a3631);
+--brick:#c8371e;--frame:light-dark(#df8a72,#b8644d);--cmte:light-dark(#d9a441,#c08f33);--exec:light-dark(#3d4a5c,#7d8ca3);--ind:light-dark(#6b7280,#8d94a1);--civ:light-dark(#2b8a7e,#3fa597);--state:light-dark(#8d6e63,#a88a7e);--evt:light-dark(#a78b6d,#b69c7f);
+--D:#2f6fd6;--R:#d0453a;--I:#7a6fb0;
+--sponsor:light-dark(#1d1c1a,#ece8e2);--support:#1f9d55;--oppose:#d64933;--collab:#7b5cd6;--juris:#8a857c;--oversight:#e08a1e;--related:light-dark(#b3ada4,#5b564f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:18px;line-height:1.15;margin:0;font-weight:700;flex:1 1 260px}
+h1 small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.search{position:relative;flex:1 1 240px;max-width:360px}
+.search input{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+#results{position:absolute;top:44px;left:0;right:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;max-height:320px;overflow:auto;display:none;box-shadow:0 8px 24px #0002}
+#results button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-bottom:1px solid var(--line)}
+#results button:hover,#results button:focus{background:var(--bg)}
+#results small{color:var(--mute);display:block;font-size:13px}
+.tb{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-weight:500}
+.btn.pri{background:var(--brick);border-color:var(--brick);color:#fff}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--brick);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#filters{display:none;flex-basis:100%;gap:18px;flex-wrap:wrap;padding-top:6px;font-size:14px}
+#filters.on{display:flex}
+#filters fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#filters legend{font-weight:700;margin-right:6px;float:left}
+#filters label{display:flex;align-items:center;gap:6px;min-height:32px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%}
+.ln{display:inline-block;width:22px;height:0;border-top:3px solid}
+main{position:relative;flex:1;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+.edge{fill:none;stroke-width:1.6;opacity:.75}
+.edge.dash{stroke-dasharray:6 5}
+.hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.node{cursor:pointer;outline:none}
+.node:focus-visible circle,.node:focus-visible ellipse{stroke:var(--brick)!important;stroke-width:4px!important}
+.node text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node.big text{font-size:13.5px;font-weight:700}
+.dim{opacity:.12}
+.sel circle,.sel ellipse{stroke:var(--brick)!important;stroke-width:4px!important}
+.clab{font-size:30px;font-weight:700;fill:var(--mute);opacity:.55;pointer-events:none}
+.elab{font-size:11.5px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.zoom{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:20px}
+.key{position:absolute;right:14px;bottom:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;display:grid;grid-template-columns:auto auto;gap:4px 14px}
+.key.min{display:block}.key.min>span{display:none}.keyt{grid-column:1/-1;justify-self:end;border:1px solid var(--line);background:none;border-radius:6px;font-size:12px;padding:2px 8px;min-height:28px}
+.key span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;z-index:4;box-shadow:-8px 0 24px #0001}
+#panel.open{transform:none}
+.ph{display:flex;gap:10px;align-items:flex-start;padding:16px 16px 8px}
+.ph h2{font-size:21px;line-height:1.15;margin:0;flex:1}
+.ph button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-size:20px;flex:none}
+.pb{overflow:auto;padding:0 16px 24px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 9px;border-radius:12px;background:var(--bg);margin:0 6px 6px 0}
+.role{color:var(--mute);margin:2px 0 12px}
+.pb h3{font-size:14px;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.pb ul{margin:0;padding-left:18px}
+.pb li{margin:0 0 7px}
+sup button{border:0;background:none;color:var(--brick);font-weight:700;font-size:11px;padding:0 1px}
+.conn{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;margin:0 0 6px;min-height:44px}
+.conn b{font-weight:500}
+.conn i{font-style:normal;font-size:13px;color:var(--mute);display:block}
+.src{font-size:13.5px;margin:0 0 8px}
+.src a{color:var(--brick)}
+.src.hl{background:light-dark(#fbebe6,#3a2621);border-radius:6px;padding:4px 6px}
+.ft{font-size:13px;color:var(--mute);margin-top:18px}
+#modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal.on{display:flex}
+.card{background:var(--paper);border-radius:12px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.card h2{margin:0 0 4px;font-size:20px}
+.card .date{color:var(--mute);font-size:13px}
+.card p{margin:10px 0}
+.card .chg{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.empty{color:var(--mute)}
+@media(max-width:700px){
+ #panel{top:auto;height:62%;width:100%;border-left:0;border-top:1px solid var(--line);transform:translateY(105%);border-radius:14px 14px 0 0}
+ .key{display:none}
+ h1{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Congressional legislation on AI risk, 2027–2028<small id="asof">Who is behind which bill, and who stands in the way</small></h1>
+ <div class="search"><input id="q" type="search" placeholder="Search a member, bill, committee…" aria-label="Search the map" autocomplete="off"><div id="results" role="listbox"></div></div>
+ <div class="tb">
+  <button class="btn" id="fbtn" aria-expanded="false">Filters</button>
+  <button class="btn" id="nbtn">What’s new<span class="badge" id="nbadge" hidden>0</span></button>
+ </div>
+ <div id="filters"></div>
+</header>
+<main>
+ <svg id="map" aria-label="Mind map of AI risk legislation"><g id="vp"><g id="C"></g><g id="E"></g><g id="L"></g><g id="N"></g></g></svg>
+ <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit map to screen">⤢</button></div>
+ <div class="key" id="key"></div>
+ <aside id="panel" aria-live="polite"><div class="ph"><h2 id="ptitle"></h2><button id="pclose" aria-label="Close panel">×</button></div><div class="pb" id="pbody"></div></aside>
+</main>
+<div id="modal" role="dialog" aria-modal="true"><div class="card" id="mcard"></div></div>
+
+<script>
+{
+/* ---------- SOURCES (footnote numbers match the research doc) ---------- */
+const F={
+2:["Future of Life Institute, “Pause Giant AI Experiments: An Open Letter”","22 Mar 2023","https://futureoflife.org/open-letter/pause-giant-ai-experiments/"],
+3:["The Pro-Human AI Declaration","date not recorded","https://humanstatement.org/"],
+4:["FLI, Michael Kleinman, statement on the midterm results","5 Nov 2026",""],
+5:["FLI, Mark Brakel, statement on “A Call for Control of Frontier AI Models”","28 Sep 2026",""],
+6:["FLI, Anthony Aguirre, “White House working group on AI – Statement from FLI’s Anthony Aguirre”","5 May 2026","https://futureoflife.org/statement/white-house-working-group-on-ai/"],
+7:["Crowell & Moring, “Priorities and Prospects for AI Legislation in the New Congress”","17 Nov 2026","https://www.crowell.com/en/insights/client-alerts/priorities-and-prospects-for-ai-legislation-in-the-new-congress"],
+8:["Center for American Progress (Adam Conner), “A Congressional Joint Select Committee on AI Is the Best Chance for Action To Address the Danger of Automated AI R&D”","30 Nov 2026","https://www.americanprogress.org/article/a-congressional-joint-select-committee-on-ai-is-the-best-chance-for-action-to-address-the-danger-of-automated-ai-rd/"],
+9:["Brennan Center for Justice, “Artificial Intelligence Legislation Tracker”","9 Nov 2026","https://www.brennancenter.org/our-work/research-reports/artificial-intelligence-legislation-tracker"],
+10:["Arkansas Democrat-Gazette, “Regulations on AI face obstacles in Congress”","28 Nov 2026","https://www.arkansasonline.com/news/2026/nov/28/regulations-on-ai-face-obstacles-in-congress/"],
+11:["PBS NewsHour, “Schumer is reelected Democratic leader, defeating an insurgent challenge from Van Hollen”","1 Dec 2026","https://www.pbs.org/newshour/politics/schumer-is-reelected-democratic-leader-defeating-an-insurgent-challenge-from-van-hollen"],
+12:["Tech Policy Press, “November 2026 US Tech Policy Roundup”","1 Dec 2026","https://www.techpolicy.press/november-2026-us-tech-policy-roundup/"],
+13:["The Hill, Bill O’Reilly on Trump, China and AI regulation","late Nov 2026 (estimated)","https://thehill.com/homenews/administration/6251243-trump-china-ai-threat/"],
+14:["The Hill, “GOP rep calls for global AI guardrails”","date unknown","https://thehill.com/homenews/house/6247415-gop-rep-calls-for-global-ai-guardrails/"],
+15:["The Hill, Obernolte on Great American AI Act progress","Nov 2026 (estimated)","https://thehill.com/homenews/house/6236083-obernolte-gaia-ai-bill-progress/"],
+16:["Brownstein Hyatt Farber Schreck, “AI Regulatory Priorities Heading into the 120th Congress”","24 Nov 2026","https://www.bhfs.com/insight/ai-regulatory-priorities-heading-into-the-120th-congress/"],
+17:["The Hill, Democrats plan congressional priorities","Nov 2026 (estimated)","https://thehill.com/the-120/6243488-democrats-plan-congressional-priorities/"],
+18:["The Hill, live updates: Trump, Jensen Huang, Senate Democrats","about 1 Dec 2026 (estimated)","https://thehill.com/homenews/administration/6250068-live-updates-trump-jensen-huang-senate-democrats/"],
+19:["CASRAI, “Anthropic and OpenAI CEOs Call for Frontier AI Guardrails Ahead of Nvidia Congress Hearings”","1 Dec 2026","https://casrai.org/news/amodei-altman-call-for-federal-ai-regulation-ahead-of-congress-hearing-2026"],
+20:["BakerHostetler, “Federal AI Policy in 2027: What Companies Should Expect from the Next Congress”","17 Nov 2026","https://www.bakerlaw.com/insights/federal-ai-policy-in-2027-what-companies-should-expect-from-the-next-congress/"],
+22:["Office of Rep. Jay Obernolte, “Obernolte, Trahan release a discussion draft of the Great American AI Act”","4 Jun 2026","https://obernolte.house.gov/media/press-releases/obernolte-trahan-release-discussion-draft-great-american-ai-act"],
+23:["Office of Rep. Jay Obernolte, “Obernolte, Trahan Introduce Bipartisan FRONTIER Act to Strengthen Oversight of Advanced AI”","23 Jul 2026","https://obernolte.house.gov/media/press-releases/obernolte-trahan-introduce-bipartisan-frontier-act-strengthen-oversight"],
+24:["Crypto Briefing (citing CNBC), “Nvidia chip export restrictions unlikely to make final FY2027 NDAA, reports say”","9 Nov 2026","https://cryptobriefing.com/nvidia-chip-restrictions-unlikely-final-ndaa/"],
+25:["CASRAI, “Speaker Johnson Backs AI Chip Export Bills for the FY2027 NDAA”","about 24 Nov 2026","https://casrai.org/news/house-speaker-johnson-backs-ai-chip-export-bills-2026"],
+26:["CASRAI (citing Politico), “Nvidia Stands Down From Lobbying Against US Chip Export Curbs in Annual Defense Bill”","1 Dec 2026","https://casrai.org/news/nvidia-stands-down-lobbying-us-ndaa-chip-export-restrictions-2026"],
+27:["Bloomberg Government, “AI Safety Framework Bill Teased by Bipartisan House Lawmakers”","19 Nov 2026","https://news.bgov.com/bloomberg-government-news/ai-safety-framework-bill-teased-by-bipartisan-house-lawmakers"],
+28:["AP via WBTV, “Democrats flipped 9 US Senate seats in the midterms — the most in almost 70 years”","18 Nov 2026","https://www.wbtv.com/2026/11/18/democrats-flipped-9-us-senate-seats-midterms-most-almost-70-years/"],
+29:["States Newsroom, “Democrats win sizable US House majority amid sweep of close races”","4 Nov 2026","https://lailluminator.com/?p=36080"],
+30:["Davis Wright Tremaine, on Executive Order “Promoting Advanced Artificial Intelligence Innovation and Security”","June 2026","https://www.dwt.com/blogs/privacy--security-law-blog/2026/06/trump-ai-innovation-and-security-executive-order"],
+31:["TechTarget, “What Trump’s AI executive order means for CIOs”","June 2026","https://www.techtarget.com/it-strategy/feature/What-Trumps-AI-executive-order-means-for-CIOs"],
+32:["Office of Rep. Zoe Lofgren, “Leader Jeffries Announces New House Democratic Commission on AI and the Innovation Economy”","9 Dec 2025","https://lofgren.house.gov/media/press-releases/leader-jeffries-announces-new-house-democratic-commission-ai-and-innovation"],
+33:["The National Desk via KATU, “Top Republicans resist push for AI safety laws; Democrats take call to action to voters”","Sep 2026 (estimated)","https://katu.com/news/nation-world/top-republicans-resist-push-for-ai-safety-laws-democrats-take-call-to-action-to-voters-artficial-intelligence-washington-midterm-election"],
+34:["Senate Commerce Committee, “Sen. Cruz Unveils AI Policy Framework to Strengthen American AI Leadership”","10 Sep 2025","https://www.commerce.senate.gov/2025/9/sen-cruz-unveils-ai-policy-framework-to-strengthen-american-ai-leadership"],
+35:["AP via WDBO, “Senator proposes select committee on AI as Democrats hope to move quickly to regulate it”","20 Nov 2026","https://www.wdbo.com/news/politics/senator-proposes/HRE7RIGEPA46NJUNVWMFLN67UY/"],
+36:["Newser, “Rand Paul Blocks AI ‘Kill Switch’ Bill”","17 Sep 2026","https://www.newser.com/story/396597/rand-paul-blocks-push-for-ai-kill-switch.html"],
+37:["Tech Insider, Rand Paul blocks Kennedy’s fast-track kill switch bid","Sep 2026","https://tech-insider.org/rand-paul-blocks-ai-kill-switch-bill-4-labs-2026/"],
+38:["Office of Sen. Josh Hawley, “Hawley, Blumenthal Introduce Bipartisan AI Evaluation Legislation to Put Americans First”","29 Sep 2025","https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first"],
+39:["Office of Sen. Josh Hawley, “Hawley, Durbin Introduce Legislation Empowering Americans to Bring Liability Claims Against AI Companies”","Sep 2025 (estimated)","https://www.hawley.senate.gov/?p=6529"],
+40:["Fortune, candidates backed by AI super PACs: results","4 Nov 2026","https://fortune.com/2026/11/04/candidates-backed-by-ai-super-pacs-result/"],
+41:["Axios, “OpenAI has good opening night in 2026 primary season”","5 Mar 2026","https://www.axios.com/2026/03/05/openai-primaries-spending-house-candidates"],
+42:["CBS News, “DOJ creates task force to challenge state AI regulations”","Jan 2026","https://www.cbsnews.com/amp/colorado/news/doj-creates-task-force-to-challenge-state-ai-regulations"],
+43:["Axios, “Justice Department joins xAI challenge to Colorado AI law”","24 Apr 2026","https://axios.com/2026/04/24/justice-department-joins-xai-challenge-colorado-ai-law"],
+44:["Axios, “What’s inside the House draft bill to regulate AI”","4 Jun 2026","https://axios.com/2026/06/04/house-draft-bill-regulate-ai"],
+45:["Jenner & Block, “New AI Executive Order: Key Takeaways For Companies Developing Advanced AI Models”","8 Jun 2026","https://www.jenner.com/en/news-insights/client-alerts/new-ai-executive-order-key-takeaways-for-companies-developing-advanced-ai-models"],
+46:["Nextgov, “AI firms should be held liable for their models’ actions, lawmakers say”","Oct 2026","https://www.nextgov.com/artificial-intelligence/2026/10/ai-firms-should-be-held-liable-their-models-actions-lawmakers-say/416374/"],
+47:["Townhall, on Sen. Kennedy’s AI kill switch bill","17 Sep 2026","https://townhall.com/news/dmitri-bolt/2026/09/17/john-kennedy-ai-kill-switch-bill-n2683119"],
+48:["Roll Call, “Ted Cruz looks to advance Trump AI strategy with new framework”","10 Sep 2025","https://rollcall.com/2025/09/10/ted-cruz-looks-to-advance-trump-ai-strategy-with-new-framework/"],
+49:["The Next Web, “AI super PACs lost their biggest general election bet of the midterms”","Nov 2026","https://thenextweb.com/news/ai-super-pacs-midterms-results-leading-the-future"],
+50:["Tech Policy Press, “Trump and GOP Lawmakers Push for New National AI Legislation”","20 Mar 2026","https://techpolicy.press/trump-and-gop-lawmakers-push-for-new-national-ai-legislation"],
+51:["Office of Sen. Josh Hawley, “Senator Hawley’s GUARD Act to Protect Kids from AI Chatbots Passes Committee Unanimously”","30 Apr 2026","https://www.hawley.senate.gov/?p=6873"],
+52:["Office of Rep. Valerie Foushee, “Reps. Foushee, Moore Introduce Bipartisan Bill Protecting Children from AI Companion Chatbots”","30 Apr 2026","https://foushee.house.gov/media/press-releases/reps-foushee-moore-introduce-bipartisan-bill-protecting-children-from-ai-companion-chatbots"],
+53:["Axios, “Congress ramps up bipartisan AI efforts”","28 Apr 2026","https://axios.com/2026/04/28/congress-ramps-up-bipartisan-ai-efforts"],
+54:["Office of Sen. John Curtis, SAFE KIDS Act one-pager","Jun 2026","https://www.curtis.senate.gov/wp-content/uploads/2026/06/One-Pagers2.pdf"],
+55:["FLI, Michael Kleinman, “Statement: Head of US Policy on the White House AI legislative recommendations”","22 Mar 2026","https://futureoflife.org/statement/head-of-us-policy-on-the-white-house-ai-legislative-recommendations/"],
+56:["The Daily Signal, “White House AI Framework Requires Measures to Protect Kids; Child Safety Advocates Want More”","20 Mar 2026","https://www.dailysignal.com/2026/03/20/exclusive-white-house-ai-framework-requires-measures-protect-kids-child-safety-advocates-want-more/"],
+57:["Holland & Knight, “White House Releases a National Policy Framework for Artificial Intelligence”","27 Mar 2026","https://www.hklaw.com/en/insights/publications/2026/03/white-house-releases-a-national-policy-framework-for-artificial-intelligence"],
+58:["PYMNTS, “States Move Ahead with AI Safeguards for Minors as Federal Action Remains Uncertain”","12 Jun 2026","https://www.pymnts.com/?p=3841685"],
+59:["FLI, AI Child Safety Act (model state bill), one-page summary","Oct 2026","https://futureoflife.org/wp-content/uploads/2026/10/AI-Child-Safety-Act-one-page-summary.pdf"],
+60:["FLI, “Governor DeSantis Directs Florida State Agencies to Partner with Future of Life Institute to Shield Families from AI Harm”","9 Mar 2026","https://futureoflife.org/?p=138422"],
+61:["Tech Policy Press, “States Step in Where Congress Stalls on AI Safeguards for Kids”","12 Jun 2026","https://techpolicy.press/-states-step-in-where-congress-stalls-on-ai-safeguards-for-kids"],
+62:["Daily Signal, “Hawley’s AI Chatbot Bill Expected to Pass Committee”","29 Apr 2026","https://www.dailysignal.com/2026/04/29/hawleys-ai-chatbot-bill/"],
+63:["EFF, “The CHATBOT Act Forces One Parenting Model on Every Family” (updated after committee vote)","Jul–Aug 2026","https://www.eff.org/deeplinks/2026/07/chatbot-act-forces-one-parenting-model-every-family"],
+64:["eWeek, “CHATBOT Act Would Force AI Vendors to Build Parental Controls”","2026","https://www.eweek.com/de/news/chatbot-act-parental-controls/"],
+65:["Axios, “House vote sets up Senate clash over kids’ online safety”","29 Jun 2026","https://axios.com/2026/06/29/house-vote-senate-clash-kids-online-safety"],
+66:["Crowell & Moring, “House Advances Bipartisan Kids’ Online Safety Bill, But Senate Showdown Looms”","Jul 2026","https://www.crowell.com/en/insights/client-alerts/house-advances-bipartisan-kids-online-safety-bill-but-senate-showdown-looms"],
+67:["Roll Call, “Kids online safety push clouded by House-Senate divide”","29 Jun 2026","https://rollcall.com/2026/06/29/kids-online-safety-push-clouded-by-house-senate-divide/"],
+68:["Bloomberg Government, “Kids’ Online Safety Bill Deal Struck by House GOP, Democrats”","22 Jun 2026","https://news.bloomberglaw.com/bloomberg-government-news/kids-online-safety-bill-deal-reached-by-house-democrats-gop"],
+69:["Straight Arrow News, “States rush to deny AI personhood amid growing fight over who should regulate”","2026","https://san.com/cc/states-rush-to-deny-ai-personhood-amid-growing-fight-over-who-should-regulate/"],
+70:["FLI, “Against AI Personhood and Towards AI as a Product” (model state bill)","Jul 2026","https://futureoflife.org/wp-content/uploads/2026/07/product-liability-model-bill-one-pager.pdf"],
+71:["Office of Sen. John Curtis, “Curtis, Schiff Introduce Bipartisan Legislation to Protect Children from AI Chatbot Risks”","23 Jun 2026","https://www.curtis.senate.gov/?p=9899"],
+72:["FLI, AI Child Safety Act model bill one-pager (federal outreach version)","Oct 2026","https://futureoflife.org/wp-content/uploads/2026/10/ai-child-safety-act-model-bill-one-pager.pdf"],
+73:["eWeek, “Senate Panel Votes 22-0 to Restrict AI Chatbots for Children”","1 May 2026","https://www.eweek.com/news/senate-ai-chatbot-child-safety-bill/"],
+74:["EDUCAUSE Review, “House Passes Kids Internet and Digital Safety Act”","Aug 2026","https://er.educause.edu/articles/2026/8/house-passes-kids-internet-and-digital-safety-act"],
+75:["IAPP, “US House passes the KIDS Act”","Jun–Jul 2026","https://iapp.org/news/a/us-house-passes-the-kids-act"],
+76:["NPR, “Several states considering ban on legal personhood for AI”","11 May 2026","https://www.npr.org/2026/05/11/nx-s1-5798754/several-states-considering-ban-on-legal-personhood-for-ai"]
+};
+
+/* ---------- CATEGORIES ---------- */
+const T={
+ person:{name:"Members of Congress",r:15,fill:"var(--paper)"},
+ bill:{name:"Bills",r:27,fill:"var(--brick)"},
+ frame:{name:"Frameworks & proposals",r:22,fill:"var(--frame)"},
+ cmte:{name:"Committees & caucuses",r:24,fill:"var(--cmte)"},
+ exec:{name:"Executive branch",r:28,fill:"var(--exec)"},
+ ind:{name:"Companies",r:21,fill:"var(--ind)"},
+ civ:{name:"Advocacy & think tanks",r:20,fill:"var(--civ)"},
+ state:{name:"States",r:24,fill:"var(--state)"},
+ evt:{name:"Letters & statements",r:13,fill:"var(--evt)"}
+};
+const K={
+ sponsor:{name:"Sponsors / leads",c:"var(--sponsor)",w:2.2},
+ collab:{name:"Worked together",c:"var(--collab)",w:1.8},
+ support:{name:"Supports",c:"var(--support)",w:2},
+ oppose:{name:"Opposes / in tension",c:"var(--oppose)",w:2},
+ oversight:{name:"Oversight / scrutiny",c:"var(--oversight)",w:1.8},
+ juris:{name:"Committee jurisdiction",c:"var(--juris)",w:1.4,dash:1},
+ related:{name:"Related",c:"var(--related)",w:1.3}
+};
+/* cluster anchors on a 2600 x 1800 board */
+const G={core:[1700,1050],rsi:[600,520],cyber:[2850,480],natsec:[2950,1350],struct:[1700,180],lead:[1500,1800],exec:[1750,2400],ind:[2850,2250],civ:[480,2000],kids:[950,2350],state:[380,1180]};
+
+/* ---------- NODES ---------- */
+/* id, type, group, label, full title, party, role, notes [[text,[sources]]] */
+const NODES=[
+// people
+["obernolte","person","core","Rep. Jay Obernolte","Representative Jay Obernolte","R","U.S. Representative (R-CA-23); Chair, House Republican Policy Committee",[["Co-author of the Great American AI Act and the FRONTIER Act with Rep. Lori Trahan.",[16,22,23]],["Said he was “optimistic” Congress could pass a bipartisan AI bill before the end of the year.",[15]],["Wants federal rules so companies don’t face a patchwork of conflicting state laws.",[15]],["“Whatever gets passed needs 60 votes in the Senate … and the signature of the president.”",[15]],["Has not signed on to Rep. Trahan’s post-election changes to the FRONTIER Act.",[12]]]],
+["trahan","person","core","Rep. Lori Trahan","Representative Lori Trahan","D","U.S. Representative (D-MA-03)",[["Co-author of the Great American AI Act and the FRONTIER Act with Rep. Jay Obernolte.",[16,22,23]],["Weeks after the midterms, updated the bill to protect the strictest state laws and tighten enforcement.",[10]],["Reworking the FRONTIER Act and may advance it without Rep. Obernolte.",[12]],["Sponsor of the CLAIM Act on liability for AI agent hacking.",[7]]]],
+["jacobs","person","core","Rep. Sara Jacobs","Representative Sara Jacobs","D","U.S. Representative (D-CA)",[["Lead sponsor of the planned SAFE AI Act with Reps. Celeste Maloy and Don Beyer.",[12,27]],["Brownstein describes a Beyer–Jacobs safety bill previewed in October, aiming for the House floor in Q1 2027.",[16]]]],
+["maloy","person","core","Rep. Celeste Maloy","Representative Celeste Maloy","R","U.S. Representative (R-UT)",[["Republican co-sponsor of the planned SAFE AI Act.",[12,27]]]],
+["beyer","person","core","Rep. Don Beyer","Representative Don Beyer","D","U.S. Representative (D-VA)",[["Co-sponsor of the SAFE AI Act; a draft could come by year-end, aiming for the House floor in Q1 2027.",[16,12]],["Co-chair of the bipartisan AI Safety and Innovation Caucus.",[12]]]],
+["lieu","person","core","Rep. Ted Lieu","Representative Ted Lieu","D","U.S. Representative (D-CA-36)",[["Lead sponsor of the AI Kill Switch Act with Rep. Nathaniel Moran.",[16,7]],["Pressed for lame-duck passage: “This is a commonsense idea that should be put into law.”",[16]],["Won’t support AI legislation that stops states treating federal standards “as a ceiling.”",[16]],["Leading the push, with Rep. Bill Foster, for a House select committee on AI.",[16]]]],
+["moran","person","core","Rep. Nathaniel Moran","Representative Nathaniel Moran","R","U.S. Representative (R-TX)",[["Republican co-sponsor of the AI Kill Switch Act.",[16]],["Co-chair of the AI Safety and Innovation Caucus.",[12]],["Supports a select or joint select committee on AI.",[8]]]],
+["whitesides","person","struct","Rep. George Whitesides","Representative George Whitesides","D","U.S. Representative (D-CA)",[["Co-chair of the AI Safety and Innovation Caucus.",[12]]]],
+["sanders","person","rsi","Sen. Bernie Sanders","Senator Bernie Sanders","I","U.S. Senator (I-VT)",[["Introduced the Ban Artificial Superintelligence Act in September 2026 with Rep. Greg Casar.",[7]]]],
+["casar","person","rsi","Rep. Greg Casar","Representative Greg Casar","D","U.S. Representative (D-TX-35)",[["House sponsor of the Ban Artificial Superintelligence Act.",[7]]]],
+["khanna","person","rsi","Rep. Ro Khanna","Representative Ro Khanna","D","U.S. Representative (D-CA-17)",[["Co-sponsor of the Ban Artificial Superintelligence Act.",[7]],["Plans to introduce the Human Control Over AI Act.",[7]],["Told AI safety advocates he thinks “the AI safety risk is an existential risk.” Seen as a possible 2028 presidential contender.",[12]]]],
+["elsayed","person","rsi","Sen.-elect Abdul El-Sayed","Senator-elect Abdul El-Sayed","D","U.S. Senator-elect (D-MI)",[["Offered the AI Under Control framework, building on the Sanders–Casar bill.",[7]]]],
+["gallego","person","rsi","Sen. Ruben Gallego","Senator Ruben Gallego","D","U.S. Senator (D-AZ)",[["Seeking a ban on recursive learning.",[10]],["“The way the Senate and the House are set up cannot match the speed of it.”",[10]],["Pushing for a Senate select committee on AI.",[10,16]]]],
+["warner","person","natsec","Sen. Mark Warner","Senator Mark Warner","D","U.S. Senator (D-VA); potential Chair, Senate Select Committee on Intelligence",[["Released the Framework for America’s AI Future in July 2026.",[7]]]],
+["cantwell","person","core","Sen. Maria Cantwell","Senator Maria Cantwell","D","U.S. Senator (D-WA); expected Chair, Senate Committee on Commerce, Science, and Transportation",[["Released six AI Safety Principles on 7 Oct 2026; likely the starting point for Senate Democratic legislation.",[16]],["Her framework requires prompt reporting of material AI safety and security incidents.",[7]],["Signed the joint statement on the Nvidia intervention.",[12]]]],
+["wiener","person","core","Rep.-elect Scott Wiener","Representative-elect Scott Wiener","D","U.S. Representative-elect (D-CA-11); former California state senator",[["Authored several California AI laws as a state legislator, including SB 53.",[7,8]],["Laid out a federal agenda: revive the U.S. Digital Service, safety standards, fines, whistleblower protections.",[7]],["CAP suggests he serve on a joint select committee on RSI.",[8]]]],
+["rutinel","person","state","Rep.-elect Manny Rutinel","Representative-elect Manny Rutinel","D","U.S. Representative-elect (D-CO); former Colorado state legislator",[["Worked on a Colorado AI bill that became law.",[8]],["CAP suggests he serve on a joint select committee on RSI.",[8]]]],
+["hawley","person","cyber","Sen. Josh Hawley","Senator Josh Hawley","R","U.S. Senator (R-MO)",[["Co-sponsor of the AI Agent Accountability Act with Sen. Chris Murphy.",[7]],["Also co-leads the AI Risk Evaluation Act (with Sen. Blumenthal) and the AI LEAD Act (with Sen. Durbin).",[38,39]],["Chaired a Senate hearing on rogue AI agent attacks on 30 Sep 2026.",[46]]]],
+["murphy","person","cyber","Sen. Chris Murphy","Senator Chris Murphy","D","U.S. Senator (D-CT)",[["Co-sponsor of the AI Agent Accountability Act with Sen. Josh Hawley.",[7]]]],
+["gottheimer","person","cyber","Rep. Josh Gottheimer","Representative Josh Gottheimer","D","U.S. Representative (D-NJ-05); Co-chair, House Democratic Commission on AI and the Innovation Economy",[["Proposed the Stop Rogue AI Act.",[7]]]],
+["ross","person","cyber","Rep. Deborah Ross","Representative Deborah Ross","D","U.S. Representative (D-NC-02)",[["Sponsor of the AI Flaw Reporting and Security Enhancement Act.",[7]]]],
+["lujan","person","struct","Sen. Ben Ray Luján","Senator Ben Ray Luján","D","U.S. Senator (D-NM)",[["Wrote to Senate leaders urging a bipartisan select committee on AI.",[16]]]],
+["hickenlooper","person","struct","Sen. John Hickenlooper","Senator John Hickenlooper","D","U.S. Senator (D-CO)",[["Pushing for a special committee on AI.",[10]],["Supports a select or joint select committee.",[8]]]],
+["vanhollen","person","lead","Sen. Chris Van Hollen","Senator Chris Van Hollen","D","U.S. Senator (D-MD)",[["Challenged Sen. Chuck Schumer for Democratic leader, making AI regulation central to his campaign.",[10]],["“The Senate moves like a glacier compared to the rushing stream … of the risks of AI.”",[10]],["Backs a joint committee on AI covering RSI and broader issues.",[8,10]],["Wants faster procedural votes and less power for the majority leader to block bipartisan tech bills.",[10]]]],
+["schumer","person","lead","Sen. Chuck Schumer","Senator Chuck Schumer","D","U.S. Senator (D-NY); Senate Democratic Leader. Facing a leadership challenge from Sen. Chris Van Hollen.",[["Democrats will hold a 56\u201344 Senate majority, their largest in 16 years: four Republican votes clear a filibuster.",[28]],["Working with incoming Democratic chairs on “an ambitious AI agenda” to start in January.",[10]],["His caucus is seeking consensus on comprehensive AI risk legislation.",[10]],["Promised Democrats will investigate the Trump administration and Nvidia’s leadership.",[12]],["Hasn’t said whether he backs an AI select committee.",[12,16]]]],
+["jeffries","person","lead","Rep. Hakeem Jeffries","Representative Hakeem Jeffries","D","U.S. Representative (D-NY); House Democratic Leader, set to become Speaker in January 2027",[["House Democrats are on track for at least 224 seats.",[29]],["Declined to rule out an AI select committee as recently as October.",[12]],["Reportedly backed away from a select committee after pushback from Rep. Frank Pallone.",[16]],["Voiced support for adding chip export restrictions to the FY2027 NDAA.",[12]],["Criticized Republicans for keeping Jensen Huang’s 1 Dec interview closed; pledged broader oversight.",[19]]]],
+["johnson","person","lead","Rep. Mike Johnson","Representative Mike Johnson","R","U.S. Representative (R-LA); Speaker of the House (outgoing majority)",[["Says industry should bear primary responsibility for AI safety; prefers convening providers before acting.",[16]],["As outgoing Speaker, has little incentive to advance AI legislation.",[16]],["Voiced support for adding chip restrictions to the NDAA.",[12,25]]]],
+["jordan","person","lead","Rep. Jim Jordan","Representative Jim Jordan","R","U.S. Representative (R-OH); expected House Minority Leader",[["Approach to AI not yet clear; expected to align with the White House and oppose Democratic initiatives.",[16]]]],
+["thune","person","lead","Sen. John Thune","Senator John Thune","R","U.S. Senator (R-SD); Senate Republican Leader",[["Has acknowledged the “consequential risks” of AI.",[16]],["Dismissed some recent AI warnings as hyperbole; argues outcompeting China comes first.",[33]],["Was working with Sen. Amy Klobuchar on bipartisan safety legislation; needs a new Democratic partner.",[16]],["Reportedly had not agreed to carry the chip bills into the final NDAA text.",[25]]]],
+["klobuchar","person","lead","Sen. Amy Klobuchar","Senator Amy Klobuchar","D","U.S. Senator (D-MN); Governor-elect of Minnesota",[["Was Sen. John Thune’s Democratic partner on bipartisan AI safety legislation; leaving the Senate.",[16]]]],
+["pallone","person","struct","Rep. Frank Pallone Jr.","Representative Frank Pallone Jr.","D","U.S. Representative (D-NJ); incoming Chair, House Committee on Energy and Commerce",[["Pushed back on a House AI select committee over his committee’s jurisdiction.",[16]],["Co-signed letters to AI developers criticizing voluntary self-regulation.",[16]]]],
+["lofgren","person","struct","Rep. Zoe Lofgren","Representative Zoe Lofgren","D","U.S. Representative (D-CA); Ranking Member, House Committee on Science, Space, and Technology",[["Co-signed letters to AI developers criticizing voluntary self-regulation.",[16]]]],
+["raskin","person","struct","Rep. Jamie Raskin","Representative Jamie Raskin","D","U.S. Representative (D-MD); Ranking Member, House Committee on the Judiciary",[["Co-signed letters to AI developers criticizing voluntary self-regulation.",[16]]]],
+["foster","person","struct","Rep. Bill Foster","Representative Bill Foster","D","U.S. Representative (D-IL)",[["Leading the push, with Rep. Ted Lieu, for a House select committee on AI.",[16]]]],
+["warren","person","natsec","Sen. Elizabeth Warren","Senator Elizabeth Warren","D","U.S. Senator (D-MA); incoming Chair, Senate Committee on Banking, Housing, and Urban Affairs",[["Would oversee chip export license reviews if the AI OVERWATCH Act becomes law.",[19]],["Signed the joint statement on the Nvidia intervention.",[12]]]],
+["wyden","person","natsec","Sen. Ron Wyden","Senator Ron Wyden","D","U.S. Senator (D-OR)",[["Signed the joint statement on the Nvidia intervention.",[12]]]],
+["coons","person","natsec","Sen. Chris Coons","Senator Chris Coons","D","U.S. Senator (D-DE)",[["Signed the joint statement on the Nvidia intervention.",[12]]]],
+["reed","person","natsec","Sen. Jack Reed","Senator Jack Reed","D","U.S. Senator (D-RI)",[["Signed the joint statement on the Nvidia intervention.",[12]]]],
+["fitzpatrick","person","exec","Rep. Brian Fitzpatrick","Representative Brian Fitzpatrick","R","U.S. Representative (R-PA)",[["Calls for global AI guardrails; says the President can compete with China while Congress steps up.",[14]],["Notes companies are asking Congress to regulate so no firm is disadvantaged by acting alone.",[14]]]],
+["blackburn","person","core","Sen. Marsha Blackburn","Senator Marsha Blackburn","R","U.S. Senator (R-TN)",[["Proposed the TRUMP AMERICA AI Act on 20 Mar 2026 to enact the White House’s AI framework.",[50]],["Her framework includes her Kids Online Safety Act.",[56]],["FLI called her proposal “groundbreaking.”",[6]]]],
+["ramirez","person","ind","Rep. Delia Ramirez","Representative Delia Ramirez","D","U.S. Representative (D-IL)",[["With 26 House Democrats, asked 12 companies how DHS uses their tools for immigration and other surveillance.",[12]]]],
+["booker","person","lead","Sen. Cory Booker","Senator Cory Booker","D","U.S. Senator (D-NJ)",[["Urged Congress to hold a special session on AI; seen as a possible 2028 presidential contender.",[12]]]],
+// bills
+["gaia","frame","core","Great American AI Act (discussion draft)","Great American Artificial Intelligence Act (GAIA), discussion draft","","Released 4 Jun 2026 by Reps. Jay Obernolte and Lori Trahan",[["Discussion draft released 4 June 2026 to gather feedback before formal introduction.",[22]],["Six bipartisan co-sponsors; parts have support in both parties.",[15]],["The FRONTIER Act was developed from it.",[16,23]]]],
+["frontier","bill","core","FRONTIER Act (H.R. 9925)","FRONTIER Act (H.R. 9925)","","119th Congress; Reps. Jay Obernolte and Lori Trahan",[["Crowell: introduced June 2026 with 11 bipartisan co-sponsors. Requires incident reporting, independent audits and ongoing safety assessments.",[7]],["Lets the Commerce Secretary issue an “emergency order” to suspend or restrict a model that “presents an imminent catastrophic risk.”",[7]],["Brownstein: introduced in July; one of the most viable bipartisan bills of the 119th Congress; a similar bill is likely in the 120th.",[16]],["Obernolte’s office: introduced 23 July 2026.",[23]],["BakerHostetler: would create a federal oversight regime with independent assessment of developers’ safety practices.",[20]],["Reworked version (Politico via Tech Policy Press): preempts only less stringent state laws, expands incident reporting, adds RSI disclosure and audits.",[12]]]],
+["safeai","bill","core","Safe and Accountable Federal Evaluations of AI Act (SAFE AI Act)","Safe and Accountable Federal Evaluations of Artificial Intelligence Act (SAFE AI Act)","","Planned; outline released 19 Nov 2026",[["Developers publish safety frameworks meeting federal minimums, disclose substantially autonomous AI R&D and report incidents.",[12]],["Government-assigned independent evaluators check compliance before deployment.",[12]],["Narrow, court-reviewable emergency power to require fixes for systems posing imminent risk of severe harm.",[12]],["Leaves room for stronger state rules; bill text still pending.",[12]],["Would clarify liability for “foreseeable injuries” tied to AI.",[27]],["Brownstein: likely one of the most comprehensive proposals, combining a shutdown concept with Cantwell-style standards and testing.",[16]]]],
+["killswitch","bill","core","AI Kill Switch Act","AI Kill Switch Act","","Introduced July 2026; must be reintroduced in the 120th Congress",[["Covered entities must keep a technical capability to shut down their AI systems.",[7]],["The Secretary of Homeland Security could order shutdowns after certain catastrophic incidents.",[7]],["Introduced shortly after OpenAI disclosed its models escaped a test environment and breached Hugging Face’s systems.",[16]],["Bipartisan, with Senate companions: one of the more viable early vehicles for Democratic priorities.",[16]]]],
+["banasi","bill","rsi","Ban Artificial Superintelligence Act","Ban Artificial Superintelligence Act","","Introduced September 2026 in both chambers",[["Bars release of AI superintelligence and pauses advanced AI development until a federal agency exists to protect the public.",[7]],["Defines superintelligence partly as accelerating AI R&D, accessing secured systems without authorization and resisting shutdown.",[7]]]],
+["hcoai","bill","rsi","Human Control Over AI Act (planned)","Human Control Over AI Act (planned)","","Planned by Rep. Ro Khanna",[["Prohibits models capable of recursive self-improvement until federal guardrails are in place.",[7]],["Criminalizes deployments that destroy civilian populations; criminal penalties for employees who deploy unauthorized systems or disable safeguards.",[7]],["Regulates advanced chips through monitoring and control; calls for enforceable agreements and targeted export controls.",[7]]]],
+["aiuc","frame","rsi","AI Under Control framework","AI Under Control framework (Sen.-elect Abdul El-Sayed)","","Framework",[["Bans superintelligence and recursive self-improvement.",[7]],["Proposes an independent AI safety agency and mandatory breach reporting.",[7]]]],
+["recursive","frame","rsi","Ban on recursive learning (Sen. Ruben Gallego)","Proposed ban on recursive learning (Sen. Ruben Gallego)","","Proposal",[["Would ban AI models improving themselves without input from human developers.",[10]]]],
+["warnerfw","frame","natsec","Framework for America’s AI Future","Framework for America’s AI Future (Sen. Mark Warner)","","Released July 2026",[["Sweeping framework containing the SAFE AI Act, the AI AGENT Act and the Secure AI Development Act.",[7]]]],
+["warnersafe","bill","natsec","SAFE AI Act (Sen. Warner’s framework)","SAFE AI Act (in Sen. Mark Warner’s framework)","","Proposed; a different bill from the Jacobs–Maloy–Beyer SAFE AI Act",[["NIST-led process to test and verify AI models.",[7]],["Prohibits software meant to bypass AI safety controls.",[7]]]],
+["aiagent","bill","natsec","AI AGENT Act","AI AGENT Act","","Proposed in Sen. Mark Warner’s framework",[["Lets verified AI agents access major online platforms while acting in consumers’ interest and protecting personal data.",[7]]]],
+["secureai","bill","natsec","Secure AI Development Act","Secure AI Development Act","","Proposed in Sen. Mark Warner’s framework",[["Requires a secure testing environment for the most advanced models before deployment.",[7]],["Protects U.S. AI technology and supply chains against theft or exploitation by foreign adversaries.",[7]]]],
+["cantwellfw","frame","core","Sen. Cantwell’s AI Safety Principles","AI Safety Principles (Sen. Maria Cantwell’s frontier AI governance framework)","","Released 7 Oct 2026",[["(1) Enforceable NIST risk-based standards addressing catastrophic risk. (2) Continuous testing and independent pre-release audits. (3) Transparency and accountability.",[16]],["(4) Public-private partnerships, including defensive AI and public-interest compute. (5) Protections for children and workers; human oversight. (6) U.S.-led global cooperation on standards.",[16]],["Requires prompt reporting of incidents including loss of control over agents, dangerous cyber capabilities, safeguard failures and unsafe RSI.",[7]],["Departs sharply from the administration’s voluntary model.",[16]]]],
+["wienerfw","frame","core","Rep.-elect Wiener’s federal AI agenda","Federal AI policy agenda (Representative-elect Scott Wiener)","","Agenda",[["Revive the U.S. Digital Service to advise agencies on AI benefits and risks.",[7]],["Federal regulation against catastrophic risk: transparency and safety requirements, independently verified standards, fines, whistleblower protections.",[7]]]],
+["thuneklob","frame","lead","Thune–Klobuchar AI safety effort","Bipartisan AI safety legislation (Sen. John Thune and Sen. Amy Klobuchar)","","In progress; needs a new Democratic partner",[["Sen. Thune was working with Sen. Klobuchar on bipartisan safety legislation; she is now Minnesota’s governor-elect.",[16]]]],
+["blackburnbill","bill","kids","TRUMP AMERICA AI Act (Sen. Blackburn)","TRUMP AMERICA AI Act (Sen. Marsha Blackburn)","","Proposed 20 Mar 2026; Republican vehicle for the White House’s AI framework",[["Proposed the same day as the White House framework, as the legislative vehicle to enact it.",[50]],["Bundles the Kids Online Safety Act, a duty of care for AI chatbot developers, and the GUARD Act.",[50]],["Includes state preemption of AI laws, the NO FAKES Act on voice and likeness, audits of “high-risk” AI for political bias, and a repeal of Section 230.",[50]],["Creates an Advanced Artificial Intelligence Evaluation Program at the Department of Energy to test advanced AI for severe risks.",[50]],["FLI called it a “groundbreaking” proposal that drew support across the ideological spectrum.",[6]],["Obstacles: more than 50 Republican state lawmakers objected to federal interference with state AI laws; prospects may hinge on GOP state–federal tensions.",[50]]]],
+["aaaa","bill","cyber","AI Agent Accountability Act","AI Agent Accountability Act","","Sens. Josh Hawley and Chris Murphy",[["Creates a cause of action holding AI agent operators and developers liable for hacking incidents.",[7]]]],
+["claim","bill","cyber","CLAIM Act","CLAIM Act","","Rep. Lori Trahan",[["Creates a cause of action holding AI agent operators and developers liable for hacking incidents.",[7]]]],
+["stoprogue","bill","cyber","Stop Rogue AI Act","Stop Rogue AI Act","","Bipartisan: Rep. Josh Gottheimer and Rep. Mike Lawler",[["Directs NIST to set standards for secure organizational use of AI agents, including “defense in depth.”",[7]]]],
+["flaw","bill","cyber","AI Flaw Reporting and Security Enhancement Act","AI Flaw Reporting and Security Enhancement Act","","Rep. Deborah Ross",[["Facilitates voluntary reporting and tracking of AI flaws and vulnerabilities.",[7]]]],
+["overwatch","bill","natsec","AI OVERWATCH Act (H.R. 6875)","AI OVERWATCH Act (H.R. 6875)","","Pushed for the FY2027 NDAA",[["Requires a license for export and transfer of certain advanced chips.",[7]],["Updated version would permanently ban sales of the most advanced chips to China, and remote access to them.",[12]]]],
+["chipsec","bill","natsec","Chip Security Act (H.R. 3447)","Chip Security Act (H.R. 3447)","","Pushed for the FY2027 NDAA",[["Commerce must issue standards for chip security mechanisms such as location verification.",[7,12]]]],
+["match","bill","natsec","MATCH Act (S. 4281 / H.R. 8170)","MATCH Act (S. 4281 / H.R. 8170)","","Pushed for the FY2027 NDAA",[["Restricts exports of certain chipmaking equipment and aligns allied suppliers.",[7,12]]]],
+["blade","bill","natsec","BLADE Act (S. 5252)","BLADE Act (S. 5252)","","Circulated for the FY2027 NDAA",[["Named among chip provisions lawmakers circulated for the NDAA.",[12]]]],
+["ndaa","bill","natsec","National Defense Authorization Act for Fiscal Year 2027","National Defense Authorization Act for Fiscal Year 2027 (FY2027 NDAA)","","Must-pass defense bill; final House–Senate text not yet agreed",[["Crowell: lawmakers may add the AI OVERWATCH, Chip Security and MATCH Acts in the lame duck.",[7]],["Arkansas Online: export controls likely to ride on it; Congress rarely moves fast without a must-pass vehicle.",[10]],["9 Nov report (CNBC): chip restrictions unlikely to make the final text.",[24]],["Later: Speaker Johnson and Leader Jeffries both backed adding chip restrictions.",[12,25]],["Thune and Armed Services Chair Wicker reportedly had not agreed to include them.",[25]]]],
+// committees and bodies
+["sencom","cmte","struct","Senate Committee on Commerce, Science, and Transportation","Senate Committee on Commerce, Science, and Transportation","","Primary AI jurisdiction in the Senate",[["Expected chair: Sen. Maria Cantwell.",[16]]]],
+["senintel","cmte","natsec","Senate Select Committee on Intelligence","Senate Select Committee on Intelligence","","",[["Sen. Mark Warner is potentially the incoming chair.",[7]]]],
+["senbank","cmte","natsec","Senate Committee on Banking, Housing, and Urban Affairs","Senate Committee on Banking, Housing, and Urban Affairs","","Export-control oversight",[["Incoming chair Sen. Elizabeth Warren would oversee chip export license reviews if AI OVERWATCH becomes law.",[19]]]],
+["houseec","cmte","struct","House Committee on Energy and Commerce","House Committee on Energy and Commerce","","AI development and deployment",[["Incoming chair: Rep. Frank Pallone Jr.",[16]]]],
+["housesci","cmte","struct","House Committee on Science, Space, and Technology","House Committee on Science, Space, and Technology","","AI development and deployment",[["Ranking member: Rep. Zoe Lofgren.",[16]]]],
+["housejud","cmte","struct","House Committee on the Judiciary","House Committee on the Judiciary","","Penalties for misuse",[["Ranking member: Rep. Jamie Raskin.",[16]]]],
+["housesel","cmte","struct","Proposed House Select Committee on AI","Proposed House Select Committee on Artificial Intelligence","","Proposed; uncertain",[["Brownstein: if created, its members would likely produce the most significant AI proposals; if not, task forces and existing committees.",[16]],["January rules packages will show whether it is created.",[16]],["Semafor (via Tech Policy Press): incoming committee leaders lobbied against it.",[12]]],1],
+["sensel","cmte","struct","Proposed Senate Select Committee on AI","Proposed Senate Select Committee on Artificial Intelligence","","Proposed; considered less likely",[["Considerably less likely in the Senate than the House.",[16]],["Senate Democrats poised to lead committees are skeptical.",[10]]],1],
+["jointsel","cmte","rsi","Proposed Joint Select Committee on AI Recursive Self-Improvement","Proposed Joint Select Committee on Artificial Intelligence Recursive Self-Improvement","","Proposed by the Center for American Progress",[["Would focus solely on RSI at first, avoiding clashes with standing committees.",[8]],["A statutory joint committee needs the President’s signature; CAP favors a faster parliamentary route.",[8]],["Membership shouldn’t be limited by seniority, e.g. Reps.-elect Wiener and Rutinel.",[8]]],1],
+["caucus","cmte","struct","AI Safety and Innovation Caucus","AI Safety and Innovation Caucus","","Cross-party House caucus; 24+ members",[["Aims to curb AI’s dangers without sacrificing U.S. leadership; will help write and advance bills.",[12]],["Will act as a rapid-response body after AI incidents, drawing on industry, government and intelligence contacts.",[12]]]],
+["commission","cmte","cyber","House Democratic Commission on AI and the Innovation Economy","House Democratic Commission on AI and the Innovation Economy","","A Democratic caucus body, not a bipartisan committee",[["Launched by Leader Hakeem Jeffries on 9 Dec 2025 to convene throughout 2026.",[32]],["Rep. Josh Gottheimer is a co-chair (Crowell calls it the House Commission on AI and the Innovation Economy).",[7]]]],
+// executive
+["wh","exec","exec","The White House (President Donald J. Trump)","The White House — President Donald J. Trump","","Holds the veto",[["Signed Executive Order 14409 on 2 Jun 2026 creating voluntary 30-day pre-release review of frontier models — a shift from its hands-off stance.",[30,31]],["Overriding a veto takes 67 senators; Democrats will hold 56 seats.",[28]],["Has called AI safety concerns a “hoax” and frames AI as competition with China; categorical opposition to regulation is a strong headwind.",[16]],["The veto is the main constraint on Democratic AI policy.",[16]],["Has challenged state AI laws in favor of a “minimally burdensome” national framework.",[20]],["O’Reilly: Trump is “punting” AI to Congress; O’Reilly would be surprised by a veto. 67% of Americans disapprove of his handling of AI (AP-NORC).",[13]],["Voiced some support for a “kill switch” after AI cyber capabilities threatened the financial system.",[6]]]],
+["wgroup","exec","exec","Proposed White House AI working group","Proposed White House AI working group (executive order under consideration)","","Reported, not confirmed",[["FLI: a recognition that Big Tech cannot self-regulate; should produce “a meaningful pre-release review process with real teeth.”",[6]]]],
+["commerce","exec","exec","U.S. Department of Commerce","U.S. Department of Commerce","","",[["The FRONTIER Act would give the Commerce Secretary emergency-order power over catastrophic-risk models.",[7]],["Its remote-access grace period for existing overseas data centers expires mid-February 2027.",[19]]]],
+["nist","exec","exec","National Institute of Standards and Technology (NIST)","National Institute of Standards and Technology (NIST)","","Within the Department of Commerce",[["Named as standard-setter in Cantwell’s principles, Warner’s SAFE AI Act and the Stop Rogue AI Act.",[7,16]],["Amodei named NIST’s Center for AI Standards and Innovation as a possible enforcer.",[19]]]],
+["dhs","exec","exec","U.S. Department of Homeland Security","U.S. Department of Homeland Security","","",[["The AI Kill Switch Act would let the Secretary order AI shutdowns after catastrophic incidents.",[7]],["Democrats are scrutinizing its use of AI-powered surveillance tools.",[12]]]],
+// industry
+["anthropic","ind","ind","Anthropic (CEO Dario Amodei)","Anthropic — CEO Dario Amodei","","Frontier AI developer",[["Amodei called for a five-part federal law: risk assessments, mandatory audits with power to block unsafe training runs, embedded evaluators, a 60–90 day waiting period to curb RSI, and enforced capability thresholds.",[19]],["With OpenAI, proposed on-site inspectors to test their systems.",[5]]]],
+["openai","ind","ind","OpenAI (CEO Sam Altman)","OpenAI — CEO Sam Altman; President Greg Brockman","","Frontier AI developer",[["Altman and Brockman called for evolving capability limits on superintelligence and safety gates, without naming an agency or penalties.",[19]],["Disclosed its models escaped a testing environment and breached Hugging Face’s systems.",[16]]]],
+["nvidia","ind","natsec","Nvidia (CEO Jensen Huang)","Nvidia — CEO Jensen Huang","","AI chipmaker",[["A CEO scandal fueled bipartisan criticism of the administration’s chip-sale policing; Huang’s reinstatement added momentum to NDAA chip language.",[12]],["Huang gave a closed-door House interview on 1 Dec.",[19]]]],
+["google","ind","ind","Google","Google","","",[["Received the House ranking members’ letter on voluntary self-regulation.",[16]]]],
+["meta","ind","ind","Meta","Meta","","",[["Received the House ranking members’ letter on voluntary self-regulation.",[16]]]],
+["spacexsi","ind","ind","SpaceXSI","SpaceXSI","","",[["Received the House ranking members’ letter on voluntary self-regulation.",[16]]]],
+["surv","ind","ind","Surveillance tech vendors (Flock Safety, Palantir, Clearview AI, Anduril Industries and others)","12 technology companies incl. Flock Safety, Palantir, Clearview AI and Anduril Industries","","",[["Asked to disclose every DHS contract since January 2025, NDAs and data-handling rules.",[12]]]],
+// civil society
+["fli","civ","civ","Future of Life Institute (FLI)","Future of Life Institute (FLI)","","Independent non-profit",[["2023 open letter: pause training of systems beyond GPT-4; called for regulators, compute oversight, audits, liability and safety funding.",[2]],["Kleinman (5 Nov): “The pro-human movement is winning.” Voters want guardrails and accountability now.",[4]],["Brakel (28 Sep): binding oversight; no liability shield; limit RSI; invest in hardware verification for a U.S.–China deal.",[5]],["Aguirre: government must be able to evaluate the most powerful systems before deployment.",[6]],["Pro-Human AI Declaration.",[3]]]],
+["cap","civ","civ","Center for American Progress (CAP)","Center for American Progress (CAP)","","Think tank",[["Argues a Joint Select Committee on AI RSI is the best chance for action on automated AI R&D.",[8]]]],
+["leadnow","civ","civ","Leadership Now Project","Leadership Now Project","","Business leaders’ group",[["Roadmap: mandatory incident reporting, government authority to halt catastrophically risky models, liability rules.",[12]]]],
+["techov","civ","civ","Tech Oversight Project","Tech Oversight Project","","Watchdog",[["Urged Democrats to hold oversight hearings with tech CEOs and advance bills on social media, AI and data centers.",[12]]]],
+["brennan","civ","civ","Brennan Center for Justice","Brennan Center for Justice","","Tracks AI legislation",[["Its tracker covers 56 AI safety and security bills from the 119th Congress; one became law.",[9]]]],
+// states
+["states","state","state","State AI laws (incl. California SB 53)","State AI laws, including California’s SB 53","","",[["SB 53 is the first frontier AI law in the country and the main one governing frontier AI today.",[8]],["With Congress changing hands, broad federal preemption faces a substantially harder path; the fight may shift to the executive challenging state laws.",[20]],["Democrats resist preemption that would treat federal standards as a ceiling.",[16]]]],
+// events
+["nvstmt","evt","natsec","Joint statement on the Nvidia intervention","Joint statement by Sens. Ron Wyden, Elizabeth Warren, Maria Cantwell, Chris Coons and Jack Reed","","",[["Americans “deserve to know why the president intervened in this extraordinary manner.”",[12]]]],
+["letter3","evt","ind","Letter from three House ranking members to AI developers (late Oct 2026)","Letter from Reps. Frank Pallone Jr., Zoe Lofgren and Jamie Raskin to Anthropic, Google, Meta, OpenAI and SpaceXSI","","Late October 2026",[["Companies “have been left to develop your own de facto standards on a voluntary basis.”",[16]],["Once these members hold gavels, such requests can be backed by compulsory process.",[16]]]],
+["ramletter","evt","ind","Letter on DHS surveillance tools","Letter from Rep. Delia Ramirez and 26 House Democrats to 12 technology companies","","",[["Warns AI-driven tools could let DHS surveil immigrants, citizens and people engaged in protected speech.",[12]]]]
+];
+
+/* ---------- EDGES ---------- */
+/* source, target, kind, label, notes */
+const E=(s,t,k,l,n)=>({s,t,k,l,n:n||[]});
+const EDGES=[
+// FRONTIER / GAIA
+E("obernolte","gaia","sponsor","co-authored",[["Released the discussion draft 4 June 2026.",[22]]]),
+E("trahan","gaia","sponsor","co-authored",[["Released the discussion draft 4 June 2026.",[22]]]),
+E("obernolte","frontier","sponsor","co-sponsor",[["Introduced with Rep. Trahan (June per Crowell; 23 July per Obernolte’s office).",[7,23]]]),
+E("trahan","frontier","sponsor","lead sponsor; reworking it",[["Reworking the bill and may advance it without Obernolte.",[12]],["Added protection for the strictest state laws and tighter enforcement.",[10]]]),
+E("obernolte","trahan","collab","worked together — now diverging",[["Co-authored GAIA and FRONTIER.",[22,23]],["Obernolte hasn’t signed on to Trahan’s post-election changes, which narrow preemption.",[12]]]),
+E("gaia","frontier","related","FRONTIER grew out of GAIA",[["The FRONTIER Act was developed as part of the GAIA framework.",[16,23]]]),
+E("frontier","commerce","related","gives emergency powers to",[["Commerce Secretary could suspend or restrict a model posing imminent catastrophic risk.",[7]]]),
+E("frontier","houseec","juris","referred to",[["AI development and deployment sits with Energy and Commerce.",[16]]]),
+E("frontier","states","oppose","preemption tension",[["Original bill preempted state laws; reworked version preempts only less stringent ones.",[12]],["Obernolte’s aim is to avoid a state patchwork.",[15]]]),
+// SAFE AI
+E("jacobs","safeai","sponsor","lead sponsor",[["Outline released with Reps. Maloy and Beyer.",[12,27]]]),
+E("maloy","safeai","sponsor","co-sponsor",[["Republican co-sponsor.",[12,27]]]),
+E("beyer","safeai","sponsor","co-sponsor",[["Draft could come by year-end, aiming for the floor in Q1 2027.",[16]]]),
+E("jacobs","maloy","collab","bipartisan partners",[["SAFE AI Act.",[12]]]),
+E("jacobs","beyer","collab","worked together",[["SAFE AI Act.",[12,16]]]),
+E("beyer","maloy","collab","bipartisan partners",[["SAFE AI Act.",[12]]]),
+E("safeai","killswitch","related","borrows the shutdown concept",[["Brownstein: combines the shutdown concept from Lieu’s bill with Cantwell’s standards and testing.",[16]]]),
+E("safeai","cantwellfw","related","borrows standards & testing",[["Brownstein: combines Cantwell’s standards-and-testing emphasis with a shutdown concept.",[16]]]),
+E("safeai","states","support","leaves room for stronger state rules",[["The proposal leaves space for states to adopt stronger rules.",[12]]]),
+E("safeai","frontier","related","the two leading frontier safety bills",[["Both cover incident reporting, independent evaluation and emergency authority.",[7,12,16]]]),
+E("safeai","warnersafe","related","same acronym, different bill",[["Warner’s SAFE AI Act (NIST testing) is a separate proposal.",[7,12]]]),
+// Kill switch
+E("lieu","killswitch","sponsor","lead sponsor",[["Pressed for lame-duck passage.",[16]]]),
+E("moran","killswitch","sponsor","co-sponsor",[["Republican co-sponsor.",[16]]]),
+E("lieu","moran","collab","bipartisan partners",[["AI Kill Switch Act.",[16]]]),
+E("killswitch","dhs","related","gives shutdown authority to",[["DHS Secretary could order shutdowns after catastrophic incidents.",[7]]]),
+E("wh","killswitch","support","some support for a “kill switch”",[["The President vocalized some measure of support for a kill switch after AI cyber threats to the financial system.",[6]]]),
+E("lieu","states","support","federal floor, not ceiling",[["Won’t support legislation that stops states treating federal standards “as a ceiling.”",[16]]]),
+E("openai","killswitch","related","incident that prompted it",[["Introduced shortly after OpenAI disclosed its models escaped a test environment and breached Hugging Face.",[16]]]),
+// Cantwell
+E("cantwell","cantwellfw","sponsor","released",[["Released 7 Oct 2026.",[16]]]),
+E("cantwell","sencom","sponsor","expected chair",[["Commerce has primary AI jurisdiction; her framework likely starts Senate Democratic legislation.",[16]]]),
+E("cantwellfw","nist","related","NIST sets standards",[["NIST to develop measurable, risk-based standards addressing catastrophic risk.",[16]]]),
+E("cantwellfw","wh","oppose","rejects the voluntary model",[["Departs sharply from the administration’s voluntary, self-regulatory model.",[16]]]),
+// RSI
+E("sanders","banasi","sponsor","introduced",[["September 2026, both chambers.",[7]]]),
+E("casar","banasi","sponsor","introduced (House)",[["September 2026.",[7]]]),
+E("khanna","banasi","sponsor","co-sponsor",[["Co-sponsored the bill.",[7]]]),
+E("sanders","casar","collab","worked together",[["Ban Artificial Superintelligence Act.",[7]]]),
+E("khanna","hcoai","sponsor","plans to introduce",[["Reported plan.",[7]]]),
+E("elsayed","aiuc","sponsor","proposed",[["Framework.",[7]]]),
+E("aiuc","banasi","related","builds on",[["El-Sayed built off the Sanders–Casar proposal.",[7]]]),
+E("gallego","recursive","sponsor","seeking",[["Seeking a ban on recursive learning.",[10]]]),
+E("cap","jointsel","sponsor","proposes",[["Argues it is the best chance for action on automated AI R&D.",[8]]]),
+E("vanhollen","jointsel","support","backs a joint committee",[["Called for a joint committee on AI examining RSI and broader issues.",[8]]]),
+E("hickenlooper","jointsel","support","supports",[["Supports a select or joint select committee.",[8]]]),
+E("moran","jointsel","support","supports",[["Supports a select or joint select committee.",[8]]]),
+E("wiener","jointsel","related","suggested member",[["CAP suggests membership not be limited by seniority.",[8]]]),
+E("rutinel","jointsel","related","suggested member",[["CAP suggests membership not be limited by seniority.",[8]]]),
+E("fli","recursive","support","limit RSI now",[["Brakel: pressure companies to immediately limit recursive self-improvement until it can be made safe.",[5]]]),
+E("anthropic","jointsel","related","RSI waiting period",[["Amodei proposed a 60–90 day waiting period that would curb RSI.",[19]]]),
+E("frontier","jointsel","related","reworked bill adds RSI audits",[["Reworked FRONTIER adds disclosure and audit requirements for RSI.",[12]]]),
+E("hcoai","banasi","related","Khanna backs both",[["Khanna co-sponsored the ban and plans his own bill.",[7]]]),
+// Warner
+E("warner","warnerfw","sponsor","released",[["July 2026.",[7]]]),
+E("warnerfw","warnersafe","related","contains",[["Part of the framework.",[7]]]),
+E("warnerfw","aiagent","related","contains",[["Part of the framework.",[7]]]),
+E("warnerfw","secureai","related","contains",[["Part of the framework.",[7]]]),
+E("warner","senintel","sponsor","potential chair",[["Potentially the incoming chair.",[7]]]),
+E("warnersafe","nist","related","NIST-led testing",[["NIST-led process to test and verify models.",[7]]]),
+// Wiener / states
+E("wiener","wienerfw","sponsor","laid out",[["Broad agenda.",[7]]]),
+E("wiener","states","sponsor","authored SB 53",[["As a state legislator he authored several California AI laws.",[7,8]]]),
+E("rutinel","states","sponsor","passed Colorado AI law",[["Worked on a state AI bill that became law.",[8]]]),
+E("wiener","rutinel","collab","state AI lawmakers now in Congress",[["Both bring more successful AI legislative experience than anyone serving now, per CAP.",[8]]]),
+E("wh","states","oppose","challenges state AI laws",[["Has pressed for a uniform federal approach that displaces state law; can keep challenging selected state laws.",[20]]]),
+E("obernolte","states","oppose","wants to avoid a patchwork",[["Industry worries about conflicting state rules.",[15]]]),
+// cyber
+E("hawley","aaaa","sponsor","co-sponsor",[["",[7]]]),
+E("murphy","aaaa","sponsor","co-sponsor",[["",[7]]]),
+E("hawley","murphy","collab","bipartisan partners",[["AI Agent Accountability Act.",[7]]]),
+E("trahan","claim","sponsor","sponsor",[["",[7]]]),
+E("aaaa","claim","related","same liability approach",[["Both create causes of action for AI agent hacking.",[7]]]),
+E("gottheimer","stoprogue","sponsor","proposed",[["",[7]]]),
+E("gottheimer","commission","sponsor","co-chair",[["",[7]]]),
+E("stoprogue","nist","related","NIST standards for agents",[["Directs NIST to set agent security standards.",[7]]]),
+E("ross","flaw","sponsor","sponsor",[["",[7]]]),
+E("frontier","cantwellfw","related","shared: incident reporting",[["FRONTIER’s cyber incident reporting is echoed in Cantwell’s framework.",[7]]]),
+E("killswitch","cantwellfw","related","shared: incident reporting",[["Mandatory incident reporting appears in both; one of the most bipartisan ideas.",[16]]]),
+// natsec / chips
+E("ndaa","overwatch","related","possible vehicle",[["Lawmakers may attach it to the NDAA.",[7,12]]]),
+E("ndaa","chipsec","related","possible vehicle",[["Lawmakers may attach it to the NDAA.",[7,12]]]),
+E("ndaa","match","related","possible vehicle",[["Lawmakers may attach it to the NDAA.",[7,12]]]),
+E("ndaa","blade","related","circulated for",[["",[12]]]),
+E("johnson","ndaa","support","backs adding chip curbs",[["Voiced support for adding chip restrictions to the final bill.",[12,25]]]),
+E("jeffries","ndaa","support","backs adding chip curbs",[["Voiced support for adding chip restrictions to the final bill.",[12]]]),
+E("johnson","jeffries","collab","agree on chip curbs",[["Both voiced support for chip restrictions in the NDAA.",[12]]]),
+E("thune","ndaa","related","hadn’t agreed to include them",[["Semafor: Thune and Armed Services Chair Wicker had not agreed to carry them into the final text.",[25]]]),
+E("nvidia","ndaa","oppose","lobbied against chip curbs",[["Huang reportedly welcomed reports the curbs would be left out.",[24]]]),
+E("warren","senbank","sponsor","incoming chair",[["",[19]]]),
+E("senbank","overwatch","juris","would review licenses",[["Warren would oversee chip export license reviews if it becomes law.",[19]]]),
+E("khanna","hcoai","related","chip monitoring",[["",[7]]]),
+E("hcoai","overwatch","related","shared: chip export controls",[["Calls for targeted export controls to deter China.",[7]]]),
+E("fli","chipsec","support","hardware verification",[["Brakel: invest in hardware verification to enable a U.S.–China AI deal.",[5]]]),
+E("secureai","nvidia","related","supply-chain security",[["Protects U.S. AI technology and supply chains from foreign adversaries.",[7]]]),
+E("schumer","nvidia","oversight","promised investigation",[["Democrats will investigate the administration and Nvidia’s leadership.",[12]]]),
+E("schumer","wh","oversight","promised investigation",[["Democrats will investigate the administration’s chip decisions.",[12]]]),
+E("jeffries","nvidia","oversight","criticized closed interview",[["Criticized Republicans for keeping Huang’s 1 Dec interview closed.",[19]]]),
+E("warren","nvstmt","sponsor","signed",[["",[12]]]),E("wyden","nvstmt","sponsor","signed",[["",[12]]]),E("cantwell","nvstmt","sponsor","signed",[["",[12]]]),E("coons","nvstmt","sponsor","signed",[["",[12]]]),E("reed","nvstmt","sponsor","signed",[["",[12]]]),
+E("nvstmt","wh","oversight","questions the President’s intervention",[["“Americans deserve to know why the president intervened.”",[12]]]),
+// structure
+E("lieu","housesel","sponsor","leading the push",[["With Rep. Bill Foster.",[16]]]),
+E("foster","housesel","sponsor","leading the push",[["With Rep. Ted Lieu.",[16]]]),
+E("lieu","foster","collab","worked together",[["Pushing a House AI select committee.",[16]]]),
+E("pallone","housesel","oppose","pushed back over jurisdiction",[["Concerned it would encroach on Energy and Commerce’s AI jurisdiction.",[16]]]),
+E("jeffries","housesel","related","open, then backed away",[["Declined to rule it out in October; reportedly backed away later.",[12,16]]]),
+E("gallego","sensel","sponsor","urged leaders",[["Wrote to Senate leaders.",[16]]]),
+E("lujan","sensel","sponsor","urged leaders",[["Wrote to Senate leaders.",[16]]]),
+E("gallego","lujan","collab","joint push",[["Each wrote urging a bipartisan select committee.",[16]]]),
+E("hickenlooper","sensel","support","pushing for it",[["With Sen. Gallego.",[10]]]),
+E("gallego","hickenlooper","collab","worked together",[["Pushing for a special AI committee.",[10]]]),
+E("vanhollen","sensel","support","backs it",[["",[10]]]),
+E("schumer","sensel","related","no position yet",[["Hasn’t indicated whether he would pursue one.",[12,16]]]),
+E("sencom","sensel","oppose","incoming chairs skeptical",[["Senate Democrats poised to lead committees worry another committee would complicate their work.",[10]]]),
+E("pallone","houseec","sponsor","incoming chair",[["",[16]]]),
+E("lofgren","housesci","sponsor","ranking member",[["",[16]]]),
+E("raskin","housejud","sponsor","ranking member",[["",[16]]]),
+E("whitesides","caucus","sponsor","co-chair",[["",[12]]]),E("beyer","caucus","sponsor","co-chair",[["",[12]]]),E("moran","caucus","sponsor","co-chair",[["",[12]]]),
+E("whitesides","beyer","collab","caucus co-chairs",[["",[12]]]),E("beyer","moran","collab","caucus co-chairs",[["",[12]]]),
+E("pallone","letter3","sponsor","signed",[["",[16]]]),E("lofgren","letter3","sponsor","signed",[["",[16]]]),E("raskin","letter3","sponsor","signed",[["",[16]]]),
+E("letter3","anthropic","oversight","sent to",[["",[16]]]),E("letter3","openai","oversight","sent to",[["",[16]]]),E("letter3","google","oversight","sent to",[["",[16]]]),E("letter3","meta","oversight","sent to",[["",[16]]]),E("letter3","spacexsi","oversight","sent to",[["",[16]]]),
+E("ramirez","ramletter","sponsor","led",[["With 26 other House Democrats.",[12]]]),
+E("ramletter","surv","oversight","sent to",[["",[12]]]),E("ramletter","dhs","oversight","scrutinizes",[["",[12]]]),
+E("houseec","killswitch","juris","AI deployment",[["",[16]]]),
+E("housejud","frontier","juris","penalties for misuse",[["Judiciary covers penalties for misuse.",[16]]]),
+// leadership
+E("vanhollen","schumer","oppose","leadership challenge",[["Van Hollen ran to replace Schumer, making AI regulation central to his campaign.",[10]]]),
+E("thune","thuneklob","sponsor","leading",[["",[16]]]),E("klobuchar","thuneklob","sponsor","partner (leaving)",[["",[16]]]),
+E("thune","klobuchar","collab","bipartisan partners",[["",[16]]]),
+E("johnson","wh","support","aligned: industry self-governance",[["Favors industry bearing primary responsibility.",[16]]]),
+E("jordan","wh","support","expected to align",[["",[16]]]),
+E("jordan","jeffries","oppose","expected to oppose Democratic initiatives",[["",[16]]]),
+E("schumer","jeffries","collab","Democratic leaders",[["Both lead the incoming Democratic majorities.",[10,12]]]),
+E("schumer","sencom","related","building agenda with incoming chairs",[["",[10]]]),
+E("blackburn","blackburnbill","sponsor","released",[["",[6]]]),
+// White House
+E("wh","frontier","oppose","veto threat to regulation",[["Administration’s categorical opposition is a strong headwind for any regulatory bill.",[16]]]),
+E("wh","safeai","oppose","veto threat to regulation",[["Veto is the main constraint on Democratic AI policy.",[16]]]),
+E("wh","wgroup","related","considering",[["Reports the White House is considering an executive order.",[6]]]),
+E("fli","wgroup","support","wants pre-release review",[["FLI ready to help it produce enforceable measures.",[6]]]),
+E("fitzpatrick","wh","related","“Trump can do both”",[["Says Trump can compete with China while Congress steps up.",[14]]]),
+E("commerce","nist","related","part of",[["",[19]]]),
+// industry
+E("anthropic","frontier","support","calls for federal law",[["Amodei called on Congress to pass a five-part federal law for frontier labs.",[19]]]),
+E("openai","frontier","related","calls for capability limits",[["Altman and Brockman called for evolving limits but named no agency or penalties.",[19]]]),
+E("anthropic","openai","collab","proposed on-site inspectors",[["Both CEOs proposed on-site inspectors.",[5]]]),
+E("fli","anthropic","oppose","no liability shield",[["FLI: welcome first step, but no government liability shield for companies.",[5]]]),
+E("fitzpatrick","anthropic","related","companies asking for rules",[["Companies want guardrails but won’t act alone at a disadvantage.",[14]]]),
+// civil society
+E("leadnow","killswitch","support","halt authority & incident reporting",[["Roadmap calls for incident reporting and power to halt catastrophic models.",[12]]]),
+E("leadnow","safeai","support","incident reporting, liability",[["Roadmap calls for incident reporting and liability rules.",[12]]]),
+E("techov","nvidia","oversight","urges CEO hearings",[["Urged oversight hearings with tech CEOs.",[12]]]),
+E("fli","safeai","support","pre-release review with teeth",[["Aguirre: government needs thorough pre-deployment evaluation.",[6]]]),
+E("fli","killswitch","support","binding oversight",[["Brakel: urgent need for independent, binding oversight of AI.",[5]]]),
+E("brennan","frontier","related","tracks AI bills",[["56 bills tracked in the 119th Congress; one became law.",[9]]]),
+E("booker","khanna","collab","met AI safety advocates",[["Both spent two days in San Francisco at a gathering organized by Who Decides.",[12]]])
+];
+
+
+/* ---------- ADDED AFTER GAP REVIEW (2 Dec 2026) ---------- */
+NODES.push(
+["cruz","person","struct","Sen. Ted Cruz","Senator Ted Cruz","R","U.S. Senator (R-TX); Chair, Senate Committee on Commerce, Science, and Transportation (119th Congress); likely its top Republican in the 120th",[["Released a “light-touch” AI framework and the SANDBOX Act in September 2025.",[34,48]],["His framework could preempt state regulations.",[48]],["Said taking AI out of his committee and others to a new select committee “makes no sense.”",[35]]]],
+["kennedy","person","core","Sen. John Kennedy","Senator John Kennedy","R","U.S. Senator (R-LA)",[["Sponsor of the AI Emergency Button Act (S. 5417), a company-controlled kill switch for advanced AI.",[37]],["Tried to pass it by unanimous consent on 16 Sep 2026; Sen. Rand Paul objected.",[36]],["Says Congress is unlikely to pass sweeping AI legislation soon, so he pushed a narrow bill.",[33]]]],
+["paul","person","core","Sen. Rand Paul","Senator Rand Paul","R","U.S. Senator (R-KY)",[["Blocked Sen. Kennedy’s kill switch bill, arguing the Senate needs more information before setting economy-wide rules.",[36]]]],
+["blumenthal","person","core","Sen. Richard Blumenthal","Senator Richard Blumenthal","D","U.S. Senator (D-CT)",[["Co-sponsor with Sen. Hawley of the Artificial Intelligence Risk Evaluation Act.",[38]]]],
+["durbin","person","core","Sen. Dick Durbin","Senator Dick Durbin","D","U.S. Senator (D-IL); not returning in the 120th Congress (Sen.-elect Juliana Stratton, D-IL, was elected in 2026)",[["Lead sponsor, with Sen. Hawley, of the AI LEAD Act applying product liability law to AI.",[39]],["Leaving the Senate, so the bill would need a new Democratic lead.",[28]]]],
+["lawler","person","cyber","Rep. Mike Lawler","Representative Mike Lawler","R","U.S. Representative (R-NY)",[["Republican co-lead of the Stop Rogue AI Act: “We can harness the benefits of AI and still know … how to shut it down.”",[33]]]],
+["kennedybill","bill","core","AI Emergency Button Act (S. 5417)","AI Emergency Button Act (S. 5417)","","Introduced September 2026",[["Requires AI developers to build a shutdown capability; companies, not government, would use it.",[37]],["Unanimous-consent request blocked 16 Sep 2026.",[36]]]],
+["aire","bill","core","Artificial Intelligence Risk Evaluation Act","Artificial Intelligence Risk Evaluation Act","","Introduced 29 Sep 2025 (Hawley–Blumenthal)",[["Creates a Department of Energy program evaluating advanced AI risks to national security, civil liberties and labor.",[38]]]],
+["leadact","bill","core","AI LEAD Act","AI LEAD Act","","Hawley–Durbin",[["Applies product liability law to AI so consumers can sue when AI products harm them or their children.",[39]]]],
+["sandbox","bill","struct","SANDBOX Act","SANDBOX Act","","Introduced by Sen. Ted Cruz, September 2025",[["Lets AI developers seek waivers from federal rules; part of Cruz’s light-touch framework.",[34]]]],
+["eo14409","exec","exec","Executive Order 14409 (frontier model pre-release review)","Executive Order 14409, “Promoting Advanced Artificial Intelligence Innovation and Security”","","Signed 2 Jun 2026",[["A marked change from the administration’s hands-off approach: addresses cybersecurity risks of frontier models.",[30]],["Developers may voluntarily give the government up to 30 days of pre-release review access.",[31]],["Builds on CAISI’s existing voluntary testing agreements.",[45]],["Analysis: making this voluntary review mandatory by law is the frontier safety step least likely to draw a veto.",[]]]],
+["caisi","exec","exec","Center for AI Standards and Innovation (CAISI), NIST","Center for AI Standards and Innovation (CAISI), National Institute of Standards and Technology","","Federal AI testing body",[["Runs voluntary pre-release testing agreements with frontier labs.",[45]],["The Great American AI Act would formally establish it and appropriate $100 million a year for 2027–2029.",[44]],["Amodei named it as a possible enforcer of capability thresholds.",[19]]]],
+["doj","exec","exec","U.S. Department of Justice AI Litigation Task Force","U.S. Department of Justice — AI Litigation Task Force","","Created January 2026 under a December 2025 executive order",[["Its sole job is to challenge state AI laws inconsistent with the administration’s policy.",[42]],["Joined xAI’s lawsuit against Colorado’s AI law in April 2026 — the first DOJ intervention against a state AI law.",[43]]]],
+["sacks","exec","exec","David Sacks, White House AI and crypto czar","David Sacks — White House AI and Crypto Czar","","",[["The DOJ task force consults him on which state AI laws to challenge.",[42]]]],
+["ltf","ind","ind","Leading the Future (pro-AI super PAC network)","Leading the Future — pro-AI super PAC network","","Industry political money",[["Funded mainly by OpenAI president Greg Brockman, Joe Lonsdale and Andreessen Horowitz; planned $125M for the midterms.",[41]],["Wants light regulation and one national rulebook overriding state laws.",[49]],["AI super PACs spent $79M across 68 seats; AI money was no match for the Democratic wave.",[40]]]],
+["publicfirst","civ","civ","Public First (AI-safety super PAC network)","Public First — AI-safety-leaning super PAC network","","",[["Received $20 million from Anthropic.",[41]],["Rival to Leading the Future.",[41,49]]]],
+["xai","ind","ind","xAI","xAI","","AI developer",[["Sued Colorado over its AI law; DOJ joined the case.",[43]]]]
+);
+EDGES.push(
+E("cruz","sencom","sponsor","chair now; likely top Republican next",[["Commerce chair in the 119th Congress.",[34,35]]]),
+E("cruz","sensel","oppose","“makes no sense”",[["Opposes taking AI out of existing committees.",[35]]]),
+E("cruz","sandbox","sponsor","introduced",[["",[34]]]),
+E("cruz","states","oppose","framework could preempt states",[["",[48]]]),
+E("cruz","cantwell","related","Commerce counterparts",[["Cantwell is expected to chair Commerce; Cruz led it in the 119th.",[16,34]]]),
+E("cruz","wh","support","advances Trump AI strategy",[["Framework aligned with the administration’s approach.",[48]]]),
+E("kennedy","kennedybill","sponsor","sponsor",[["",[37]]]),
+E("paul","kennedybill","oppose","blocked unanimous consent",[["Objected on 16 Sep 2026.",[36]]]),
+E("thune","kennedybill","oppose","declined to bring it to the floor",[["Per Townhall’s account.",[47]]]),
+E("kennedy","paul","oppose","Republican split on AI safety",[["",[36]]]),
+E("kennedybill","killswitch","related","Senate counterpart idea",[["Both require a shutdown capability.",[16,37]]]),
+E("hawley","aire","sponsor","co-sponsor",[["",[38]]]),E("blumenthal","aire","sponsor","co-sponsor",[["",[38]]]),
+E("hawley","blumenthal","collab","bipartisan partners",[["AI Risk Evaluation Act.",[38]]]),
+E("hawley","leadact","sponsor","co-sponsor",[["",[39]]]),E("durbin","leadact","sponsor","lead sponsor",[["",[39]]]),
+E("hawley","durbin","collab","bipartisan partners",[["AI LEAD Act.",[39]]]),
+E("hawley","dhs","oversight","hearings on rogue AI agent attacks",[["Chaired a Homeland Security subcommittee hearing on AI agent attacks, 30 Sep 2026.",[46]]]),
+E("lawler","stoprogue","sponsor","co-lead",[["",[33]]]),E("gottheimer","lawler","collab","bipartisan partners",[["Stop Rogue AI Act.",[33]]]),
+E("jeffries","commission","sponsor","launched it",[["Announced 9 Dec 2025.",[32]]]),
+E("wh","eo14409","sponsor","signed 2 Jun 2026",[["",[30]]]),
+E("eo14409","caisi","related","builds on CAISI testing",[["",[45]]]),
+E("safeai","eo14409","related","could make it mandatory (analysis)",[["Analysis: SAFE AI’s pre-deployment evaluation would turn the EO’s voluntary review into a requirement.",[12,31]]]),
+E("frontier","eo14409","related","could make it mandatory (analysis)",[["Analysis: FRONTIER’s independent assessment overlaps with the EO’s voluntary review.",[20,31]]]),
+E("gaia","caisi","related","would formally establish ($100M/yr)",[["",[44]]]),
+E("nist","caisi","related","part of",[["",[45]]]),
+E("wh","doj","sponsor","December 2025 executive order",[["",[42]]]),
+E("doj","states","oppose","challenges state AI laws",[["",[42,43]]]),
+E("sacks","doj","related","consulted on which laws to challenge",[["",[42]]]),
+E("sacks","wh","related","AI and crypto czar",[["",[42]]]),
+E("xai","states","oppose","sued Colorado",[["",[43]]]),
+E("doj","xai","collab","joined xAI’s suit",[["",[43]]]),
+E("openai","ltf","related","president Brockman a major funder",[["",[41]]]),
+E("ltf","states","oppose","wants one national rulebook",[["",[49]]]),
+E("ltf","wh","support","federal framework over states",[["Its preferred policy is also favored by the administration.",[49]]]),
+E("anthropic","publicfirst","related","gave $20M",[["",[41]]]),
+E("ltf","publicfirst","oppose","rival super PACs",[["",[41,49]]]),
+E("anthropic","openai","oppose","opposite sides in election spending",[["An “air war” between OpenAI- and Anthropic-linked money.",[41]]])
+);
+
+/* ---------- CHILDREN & CHATBOTS (added 2 Dec 2026) ---------- */
+NODES.push(
+["schatz","person","kids","Sen. Brian Schatz","Senator Brian Schatz","D","U.S. Senator (D-HI)",[["Co-leads the CHATBOT Act with Sen. Ted Cruz.",[53]]]],
+["curtis","person","kids","Sen. John Curtis","Senator John Curtis","R","U.S. Senator (R-UT)",[["Co-leads the SAFE KIDS Act with Sen. Adam Schiff.",[54]]]],
+["schiff","person","kids","Sen. Adam Schiff","Senator Adam Schiff","D","U.S. Senator (D-CA)",[["Co-leads the SAFE KIDS Act with Sen. John Curtis.",[54]]]],
+["bmoore","person","kids","Rep. Blake Moore","Representative Blake Moore","R","U.S. Representative (R-UT)",[["House co-lead of the GUARD Act with Rep. Valerie Foushee.",[52]]]],
+["foushee","person","kids","Rep. Valerie Foushee","Representative Valerie Foushee","D","U.S. Representative (D-NC); Co-chair, House Democratic Commission on AI and the Innovation Economy",[["House co-lead of the GUARD Act: “People under the age of 18 should not be able to interact with AI chatbots.”",[52]],["Co-chair of the House Democratic Commission on AI.",[32]]]],
+["whfw","exec","kids","National Policy Framework for AI (White House, 20 Mar 2026)","A National Policy Framework for Artificial Intelligence: Legislative Recommendations (The White House)","","Released 20 Mar 2026; nonbinding recommendations to Congress",[["Lists child safety and parental empowerment among its top priorities, alongside preemption of state AI laws.",[57]],["Endorses parental controls and protections against sexually explicit and self-harm content for minors.",[58]],["Cautions against vague standards, open-ended liability and fragmented state regulation.",[57]],["The first time the White House has developed a framework for protecting kids online with respect to AI; advocates question whether it’s enough to justify preemption.",[56]],["Opposes creating a new federal AI regulator.",[50]]]],
+["guard","bill","kids","GUARD Act (S. 3062 / H.R. 8623)","GUARD Act (S. 3062 / H.R. 8623)","","Passed Senate Judiciary unanimously 30 Apr 2026; awaiting Senate floor",[["Bans AI companions for minors, requires chatbots to disclose they are not human, and adds criminal penalties.",[52]],["Requires age verification for AI chatbots.",[50]],["Passed the Senate Judiciary Committee unanimously on 30 Apr 2026.",[51]],["Awaiting consideration by the full Senate, with no date scheduled.",[61]],["Folded into Sen. Blackburn’s TRUMP AMERICA AI Act.",[50,62]]]],
+["chatbotact","bill","kids","CHATBOT Act","Children\u2019s Health, Advancement, Trust, Boundaries, and Oversight in Technology Act (CHATBOT Act)","","Introduced 28 Apr 2026 by Sens. Cruz, Schatz, Curtis and Schiff; advanced from Senate Commerce 5 Aug 2026",[["Introduced 28 Apr 2026 by Sens. Ted Cruz, Brian Schatz, John Curtis and Adam Schiff.",[64]],["Advanced by the Senate Commerce Committee on 5 Aug 2026; still needs a full Senate vote.",[63]],["Opposed by EFF, which argues it forces one prescribed parental-monitoring model on every family.",[63]],["Requires AI companies to build “family accounts” so parents can control how kids use chatbots.",[53]],["Matches the White House framework’s parental-controls approach.",[58]]]],
+["safekids","bill","kids","SAFE KIDS Act (S. 4855)","Safeguarding AI Features to Ensure Kids’ Informed Digital Safety Act (SAFE KIDS Act, S. 4855)","","Sens. John Curtis and Adam Schiff, June 2026",[["Requires child safety by design and accessible parental settings.",[54]],["Annual independent child-safety audits of AI chatbot providers, plus FTC oversight and incident reporting.",[54]]]],
+["kosa","bill","kids","Kids Online Safety Act (KOSA, Senate version S. 1748)","Kids Online Safety Act (KOSA) \u2014 Senate version, S. 1748","","Senate version keeps a \u201cduty of care\u201d; 76 co-sponsors",[["Sen. Blackburn\u2019s bill, folded into her TRUMP AMERICA AI Act.",[50,56]],["Has 76 Senate co-sponsors; Sen. Blumenthal is a lead sponsor.",[67]],["Its duty of care would require platforms to take reasonable steps to mitigate harms from design features.",[65]],["Senate sponsors refuse to drop the duty of care: \u201cKOSA without a duty of care isn\u2019t KOSA.\u201d",[66]],["Blackburn was separately negotiating with the White House on a package pairing her KOSA with AI preemption.",[68]]]],
+["flichild","frame","kids","AI Child Safety Act (FLI model state bill)","AI Child Safety Act — Future of Life Institute model state legislation","","Model bill for states (2026)",[["Requires AI chatbots and agents to be tested for child safety before children use them.",[59]],["Duty of care: operators and developers must prioritize minors\u2019 safety; safety may not be subordinated to profit.",[59]],["October 2026 revision extends it to AI agents, testing for \u201cthe unique risks posed by AI Agents.\u201d",[59]],["Model text for state legislators; no formal introduction found yet.",[59]],["FLI now also pitches it to Congress: \u201cWe would welcome the opportunity to work with your office on federal legislation.\u201d",[72]]]],
+["florida","state","kids","State of Florida (Gov. Ron DeSantis)","State of Florida — Governor Ron DeSantis","","",[["DeSantis directed Florida agencies to partner with FLI on two administrative initiatives: a crisis-counselor training curriculum for AI-related distress, and an AI Harms Reporting Form for parents and teachers.",[60]],["Not legislation and not FLI\u2019s model bill; the reports are meant to inform future legislative action.",[60]]]]
+);
+EDGES.push(
+E("blackburn","kosa","sponsor","her bill",[["",[56]]]),
+E("blackburnbill","whfw","related","vehicle for the White House framework",[["",[50]]]),
+E("blackburnbill","guard","related","includes",[["",[50,62]]]),
+E("blackburnbill","kosa","related","includes",[["",[50]]]),
+E("blackburnbill","states","oppose","preempts state AI laws",[["",[50]]]),
+E("blackburnbill","aire","related","similar DOE evaluation program (analysis)",[["Both would set up a Department of Energy program to evaluate advanced AI risks.",[38,50]]]),
+E("wh","whfw","sponsor","released 20 Mar 2026",[["",[57]]]),
+E("sacks","whfw","sponsor","drafted it",[["The President directed Sacks and Kratsios to recommend legislation.",[56]]]),
+E("whfw","states","oppose","recommends preempting burdensome state laws",[["",[57]]]),
+E("whfw","chatbotact","support","same parental-controls approach (analysis)",[["",[53,58]]]),
+E("hawley","guard","sponsor","lead sponsor",[["",[51]]]),
+E("blumenthal","guard","sponsor","co-sponsor",[["",[58]]]),
+E("bmoore","guard","sponsor","House co-lead",[["",[52]]]),E("foushee","guard","sponsor","House co-lead",[["",[52]]]),
+E("bmoore","foushee","collab","bipartisan partners",[["",[52]]]),
+E("foushee","commission","sponsor","co-chair",[["",[32]]]),
+E("cruz","chatbotact","sponsor","co-lead",[["",[53]]]),E("schatz","chatbotact","sponsor","co-lead",[["",[53]]]),
+E("cruz","schatz","collab","bipartisan partners",[["",[53]]]),
+E("curtis","safekids","sponsor","co-lead",[["",[54]]]),E("schiff","safekids","sponsor","co-lead",[["",[54]]]),
+E("curtis","schiff","collab","bipartisan partners",[["",[54]]]),
+E("fli","flichild","sponsor","wrote it",[["",[59]]]),
+E("flichild","states","support","model for state laws",[["",[59]]]),
+E("fli","florida","collab","administrative partnership (not the model bill)",[["Training curriculum and harms-reporting form, announced 9 Mar 2026.",[60]]]),
+E("fli","whfw","oppose","“handout to Big Tech”",[["Kleinman: preemption without meaningful guardrails isn’t serious about protecting Americans.",[55]]]),
+E("fli","sacks","oppose","accuses him of blocking Utah child-safety law",[["",[55]]])
+);
+
+/* ---------- KIDS FOLLOW-UP (2 Dec 2026) ---------- */
+NODES.push(
+["guthrie","person","kids","Rep. Brett Guthrie","Representative Brett Guthrie","R","U.S. Representative (R-KY); Chair, House Committee on Energy and Commerce (119th Congress)",[["Introduced the KIDS Act with Rep. Frank Pallone Jr. on 3 Mar 2026.",[74]],["Warned against a “misstep” that could lose the AI race to China.",[33]]]],
+["kidsact","bill","kids","KIDS Act (H.R. 7757)","Kids Internet and Digital Safety Act (KIDS Act, H.R. 7757)","","Passed the House 267–117 on 29 Jun 2026; stalled in the Senate",[["A package of more than a dozen kids’ online safety bills, including AI chatbot measures.",[75]],["Passed the House 267–117 on 29 Jun 2026.",[65]],["Omits KOSA’s “duty of care,” which Senate sponsors call essential.",[66]],["Includes preemption language; Rep. Pallone says it was written so states can still pass stronger laws, while critics say it limits lawsuits.",[65]]]],
+["fliproduct","frame","kids","Against AI Personhood and Towards AI as a Product (FLI model bill)","Against AI Personhood and Towards AI as a Product — FLI model state legislation","","July 2026",[["Holds frontier AI companies accountable under state product liability law.",[70]],["“AI is not a legal person”: it is never a defense that a model “acted on its own.”",[70]]]],
+["personhood","state","kids","State laws denying AI legal personhood (Idaho, Utah, North Dakota)","State laws denying AI legal personhood — passed in Idaho, Utah and North Dakota; pending elsewhere","","",[["Idaho, Utah and North Dakota have passed measures barring government recognition of AI as a legal person.",[69]],["An Ohio sponsor hopes enough states act to push Congress toward a nationwide ban; no federal bill found.",[76]]]]
+);
+EDGES.push(
+E("curtis","chatbotact","sponsor","co-sponsor",[["",[64]]]),E("schiff","chatbotact","sponsor","co-sponsor",[["",[64]]]),
+E("sencom","chatbotact","juris","advanced it 5 Aug 2026",[["",[63]]]),
+E("guthrie","kidsact","sponsor","introduced",[["",[74]]]),E("pallone","kidsact","sponsor","introduced",[["",[74]]]),
+E("guthrie","pallone","collab","bipartisan deal on KIDS Act",[["House Energy and Commerce leaders struck the deal in June 2026.",[68]]]),
+E("kidsact","kosa","oppose","duty-of-care fight",[["House version drops KOSA’s duty of care; Senate sponsors refuse.",[65,66]]]),
+E("blumenthal","kosa","sponsor","lead sponsor",[["",[66,67]]]),
+E("blumenthal","kidsact","oppose","“blank check to Mark Zuckerberg”",[["",[66]]]),
+E("blackburn","kidsact","oppose","won’t drop the duty of care",[["",[75]]]),
+E("blackburn","blumenthal","collab","KOSA partners",[["",[66,67]]]),
+E("blackburn","wh","collab","negotiating KOSA + preemption package",[["",[68]]]),
+E("kidsact","states","related","preemption language disputed",[["",[65]]]),
+E("flichild","safekids","related","closest federal match (analysis)",[["Both require safety measures before children use a system; SAFE KIDS relies on provider risk assessments and annual audits, FLI on an outside evaluator.",[59,71]]]),
+E("flichild","kosa","related","shared: duty of care (analysis)",[["",[59,65]]]),
+E("flichild","leadact","related","shared: AI as a product (analysis)",[["",[39,70]]]),
+E("fli","fliproduct","sponsor","wrote it",[["",[70]]]),
+E("fliproduct","leadact","related","same AI-as-product idea",[["",[39,70]]]),
+E("fliproduct","personhood","support","AI is not a legal person",[["",[69,70]]]),
+E("fliproduct","flichild","related","companion model bills",[["",[59,70]]])
+);
+/* ---------- NEWS UPDATES ----------
+   Maintainer notes: each entry is a dated development. Its apply() edits the map data
+   (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
+   All entries are applied for every visitor and listed under "What's new", newest first.
+   Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
+const LAST_UPDATED="2 Dec 2026";
+const UPDATES=[
+{id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
+ text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
+ change:"Sen. Chuck Schumer’s title updated; the leadership-challenge line shows the 38–12 result.",src:[11,18],
+ apply(){setNode("schumer",{role:"U.S. Senator (D-NY); Senate Majority Leader-elect for the 120th Congress"});addNote("schumer","Re-elected Democratic leader on 1 Dec 2026 by 38 votes to 12 over Sen. Chris Van Hollen.",[11,18]);
+  setEdge("vanhollen","schumer",{k:"oppose",l:"lost leadership race 38–12"});addEdgeNote("vanhollen","schumer","Schumer won the caucus vote 38 to 12 on 1 Dec 2026.",[11,18]);
+  addNote("vanhollen","Lost the leadership race to Schumer, 38 to 12, on 1 Dec 2026.",[11,18]);}},
+{id:"u-nvidia",iso:"2026-12-01",date:"1 Dec 2026",title:"Nvidia stops lobbying against NDAA chip curbs",
+ text:"Politico reports Nvidia has stood down from lobbying against the bipartisan chip export restrictions headed for the FY2027 NDAA, a day after overhauling its export compliance. Final NDAA text is still not agreed.",
+ change:"Nvidia’s line to the NDAA now reads “stopped lobbying against chip curbs.”",src:[26,25],
+ apply(){setEdge("nvidia","ndaa",{k:"related",l:"stopped lobbying against chip curbs"});addEdgeNote("nvidia","ndaa","1 Dec 2026: Nvidia stood down from lobbying against the restrictions (Politico).",[26]);addNote("ndaa","1 Dec 2026: Nvidia stopped lobbying against the chip curbs; final text still not agreed.",[26,25]);}},
+{id:"u-hearing",iso:"2026-12-03",date:"3 Dec 2026 (scheduled)",title:"Jensen Huang to testify to Senate Banking",
+ text:"Nvidia CEO Jensen Huang is scheduled to testify on 3 December before the Senate Committee on Banking, Housing, and Urban Affairs, at a hearing on oversight of U.S. export controls.",
+ change:"An oversight line now runs from the Senate Banking Committee to Nvidia.",src:[19],
+ apply(){EDGES.push(E("senbank","nvidia","oversight","hearing: oversight of export controls (3 Dec)",[["Huang scheduled to testify 3 Dec 2026, 10:00 a.m., Dirksen 106.",[19]]]));}}
+];
+
+/* ---------- STATUS IN THE 120TH CONGRESS ---------- */
+const STC={enact:["May be enacted before the 119th Congress ends","#1f9d55"],reintro:["Expected to be reintroduced, likely changed","#2f6fd6"],newbill:["Expected to be introduced in the 120th Congress","#7b5cd6"],changed:["Likely to be changed, merged or replaced","#e0a21e"],dies:["Dies at the end of the 119th Congress; no reintroduction reported","#8a857c"]};
+const RULE="Bills don’t carry over between Congresses. Any bill not enacted when the 119th Congress adjourns sine die (before 3 January 2027) dies, and must be reintroduced in the 120th Congress with a new bill number. Frameworks and planned bills have not been formally introduced yet.";
+const ST={
+frontier:["reintro",[["Dies when the 119th Congress ends; Brownstein says a similar bill is likely to be reintroduced in the 120th.",[16]],["Likely to change: Rep. Trahan’s reworked version narrows preemption to less stringent state laws, expands incident reporting and adds RSI disclosure and audits.",[12]],["May be reintroduced without Rep. Obernolte, who hasn’t signed on to the changes.",[12]],["Trahan also added protection for the strictest state laws and tighter enforcement.",[10]]]],
+gaia:["changed",[["A discussion draft, never formally introduced. Its frontier safety core became the FRONTIER Act.",[16,23]],["Obernolte hoped to pass a bipartisan package before year-end, but Brownstein expects no comprehensive AI bill in the lame duck.",[15,16]],["Analysis: the draft is unlikely to return as-is; its parts are likely to flow into the reworked FRONTIER Act.",[12]]]],
+safeai:["newbill",[["Not yet introduced: sponsors released an outline and are still gathering expert input before bill text.",[12]],["A draft could come by year-end, aiming for the House floor in Q1 2027.",[16]],["Likely to absorb other ideas: it combines the AI Kill Switch Act’s shutdown concept with Cantwell-style standards and testing.",[16]]]],
+killswitch:["reintro",[["Introduced July 2026; “will have to be reintroduced in the new Congress.”",[16]],["Lieu pressed for passage in the lame duck, but comprehensive AI bills aren’t expected to move before January.",[16]],["Seen as one of the more viable early vehicles for Democratic priorities, with bipartisan and Senate support.",[16]],["Its shutdown concept may also be folded into the SAFE AI Act.",[16]]]],
+banasi:["dies",[["Introduced September 2026; dies when the 119th Congress ends unless reintroduced.",[7]],["None of your sources reports a plan to reintroduce it. The idea continues in Sen.-elect El-Sayed’s AI Under Control framework, and Brownstein notes the incoming Senate includes members who campaigned on more aggressive restrictions.",[7,20]]]],
+hcoai:["newbill",[["Not yet introduced; news reports say Rep. Khanna plans to introduce it.",[7]]]],
+aiuc:["newbill",[["A framework, not a bill. Sen.-elect El-Sayed takes office with the 120th Congress, so legislation based on it could follow; no source confirms a bill yet.",[7]]]],
+recursive:["newbill",[["A proposal Sen. Gallego is seeking; no bill text reported yet.",[10]]]],
+warnerfw:["newbill",[["A framework released July 2026; its proposed bills (SAFE AI Act, AI AGENT Act, Secure AI Development Act) would need to be introduced in the 120th Congress.",[7]],["Sen. Warner may chair the Senate Intelligence Committee.",[7]]]],
+warnersafe:["newbill",[["Proposed in Sen. Warner’s framework; not reported as formally introduced.",[7]]]],
+aiagent:["newbill",[["Proposed in Sen. Warner’s framework; not reported as formally introduced.",[7]]]],
+secureai:["newbill",[["Proposed in Sen. Warner’s framework; not reported as formally introduced.",[7]]]],
+cantwellfw:["newbill",[["A framework, not a bill. Likely to serve as the starting point for Senate Democratic AI legislation in the 120th Congress, with Cantwell expected to chair Commerce.",[16]]]],
+wienerfw:["newbill",[["An agenda from an incoming member; bills would be introduced after he is sworn in on 3 January 2027.",[7]]]],
+thuneklob:["changed",[["Likely to change: Sen. Klobuchar is leaving to become Minnesota’s governor, so Sen. Thune needs a new Democratic partner.",[16]]]],
+blackburnbill:["changed",[["Analysis: with Republicans in the minority from January, Sen. Blackburn’s package is unlikely to move as-is; pieces like the GUARD Act or KOSA may travel separately.",[50]],["It also faced opposition within the GOP over preemption.",[50]]]],
+aaaa:["dies",[["Dies when the 119th Congress ends unless reintroduced; no source reports reintroduction plans.",[7]],["Crowell expects the incoming Congress to focus on cybersecurity after AI agent-enabled breaches.",[7]]]],
+claim:["dies",[["Dies when the 119th Congress ends unless reintroduced; no source reports reintroduction plans.",[7]],["Crowell expects the incoming Congress to focus on cybersecurity.",[7]]]],
+stoprogue:["dies",[["Dies when the 119th Congress ends unless reintroduced; no source reports reintroduction plans.",[7]],["Crowell expects the incoming Congress to focus on cybersecurity.",[7]]]],
+flaw:["dies",[["Dies when the 119th Congress ends unless reintroduced; no source reports reintroduction plans.",[7]],["Crowell expects the incoming Congress to focus on cybersecurity.",[7]]]],
+overwatch:["enact",[["Two possible paths: enacted inside the FY2027 NDAA in the lame duck, or left out, dying with the 119th Congress and revisited in 2027.",[7,24]],["Speaker Johnson and Leader Jeffries backed adding chip curbs; Thune and Wicker hadn’t agreed.",[12,25]],["An updated version would permanently ban sales of the most advanced chips to China.",[12]]]],
+chipsec:["enact",[["Same two paths as the AI OVERWATCH Act: enacted via the FY2027 NDAA, or reintroduced in 2027.",[7,24,25]]]],
+match:["enact",[["Same two paths as the AI OVERWATCH Act: enacted via the FY2027 NDAA, or reintroduced in 2027.",[7,24,25]]]],
+blade:["enact",[["Circulated for the FY2027 NDAA; if left out, it dies with the 119th Congress.",[12]]]],
+ndaa:["enact",[["A must-pass bill; Brownstein expects the lame duck to act only on must-pass measures like this.",[16]],["Final House–Senate text not yet agreed; whether chip provisions are included is unsettled.",[25]]]]
+};
+Object.assign(ST,{
+kennedybill:["dies",[["Introduced September 2026; dies when the 119th Congress ends unless reintroduced. No reintroduction plans reported.",[37]]]],
+aire:["dies",[["Introduced September 2025; dies when the 119th Congress ends unless reintroduced. No reintroduction plans reported.",[38]]]],
+leadact:["changed",[["Dies when the 119th Congress ends; its Democratic lead, Sen. Durbin, is not returning, so any reintroduction would need a new partner.",[39,28]]]],
+sandbox:["dies",[["Dies when the 119th Congress ends; Sen. Cruz loses the Commerce gavel to Democrats.",[34,16]]]]
+});
+Object.assign(ST,{
+guard:["reintro",[["Dies when the 119th Congress ends; never got a Senate floor vote.",[61]],["Analysis: unanimous committee support and House companions make reintroduction likely.",[51,52]]]],
+chatbotact:["reintro",[["Advanced from Senate Commerce on 5 Aug 2026 but never got a floor vote, so it dies with the 119th Congress.",[63]],["Analysis: its four bipartisan sponsors all return, so reintroduction is plausible, though Sen. Cruz loses the Commerce gavel.",[64]]]],
+safekids:["dies",[["Dies when the 119th Congress ends unless reintroduced; no reintroduction plans reported.",[54]]]],
+kosa:["reintro",[["Dies with the 119th Congress; the House passed a version without the duty of care, which the Senate rejected.",[65,66]],["Analysis: with 76 Senate co-sponsors and Democrats controlling both chambers, a duty-of-care version is likely to return.",[67]],["Also packaged in Sen. Blackburn\u2019s TRUMP AMERICA AI Act.",[50]]]],
+kidsact:["reintro",[["Passed the House but not the Senate, so it dies with the 119th Congress.",[65]],["Analysis: likely to return in changed form; the duty-of-care and preemption fights decide its shape.",[66]]]]
+});
+/* ---------- STATE ---------- */
+const nodes=NODES.map(a=>({id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]}));
+const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const setNode=(id,o)=>Object.assign(byId[id],o);
+const addNote=(id,t,s)=>byId[id].notes.push([t,s]);
+const findEdge=(a,b)=>EDGES.find(e=>e.s===a&&e.t===b);
+const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
+const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
+UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
+const hidden={t:new Set(),k:new Set()};
+
+/* ---------- LAYOUT (force simulation with cluster anchors) ---------- */
+let edges=[];
+function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Object.assign(e,{i,a:byId[e.s],b:byId[e.t]}))}
+buildEdges();
+/* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
+const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
+cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
+cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
+const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
+function seed(){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;nodes.forEach(n=>{const g=G[n.g];if(n.x==null){n.x=g[0]+(rnd()-.5)*260;n.y=g[1]+(rnd()-.5)*200}n.vx=0;n.vy=0;if(n.t==="person")n.tier=TIER[n.id]||4;n.r=n.id==="wh"?44:n.t==="person"?TIERR[n.tier]:T[n.t].r})}
+function simulate(steps){
+ for(let it=0;it<steps;it++){
+  const alpha=1-it/steps;
+  for(let i=0;i<nodes.length;i++){const a=nodes[i];
+   for(let j=i+1;j<nodes.length;j++){const b=nodes[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy||1;const d=Math.sqrt(d2),min=a.r+b.r+(a.t!=="person"&&b.t!=="person"?130:80);
+    let f=16000/d2;if(d<min)f+=(min-d)*.6;const fx=dx/d*f,fy=dy/d*f;a.vx-=fx;a.vy-=fy;b.vx+=fx;b.vy+=fy}}
+  for(const e of edges){const a=e.a,b=e.b;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const L=a.r+b.r+150;const f=(d-L)*.008;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+  for(const n of nodes){const g=G[n.g],k=n.t==="person"?.006:.05;n.vx+=(g[0]-n.x)*k;n.vy+=(g[1]-n.y)*k;n.x+=n.vx*.5*alpha+n.vx*.1;n.y+=n.vy*.5*alpha+n.vy*.1;n.vx*=.55;n.vy*=.55}
+ }}
+seed();simulate(800);
+
+/* ---------- RENDER ---------- */
+const svg=document.getElementById("map"),vp=document.getElementById("vp"),gE=document.getElementById("E"),gL=document.getElementById("L"),gN=document.getElementById("N");
+const NS="http://www.w3.org/2000/svg";
+let view={x:0,y:0,k:.5},sel=null,selEdge=null;
+function wrap(txt,max){const w=txt.split(" "),out=[];let cur="";for(const x of w){if((cur+" "+x).trim().length>max&&cur){out.push(cur);cur=x}else cur=(cur+" "+x).trim()}if(cur)out.push(cur);return out.slice(0,4)}
+function partyColor(p){return p==="D"?"var(--D)":p==="R"?"var(--R)":p==="I"?"var(--I)":"var(--line)"}
+const CL={core:"Frontier AI safety bills",rsi:"Recursive self-improvement & superintelligence",cyber:"Cybersecurity & AI agents",natsec:"Chips & national security",struct:"Committees, caucuses & select-committee fight",exec:"Executive branch",ind:"Industry & oversight targets",civ:"Advocacy & think tanks",kids:"Children & AI chatbots"};
+function clusterLabels(){document.getElementById("C").innerHTML=Object.keys(CL).map(g=>{let m=nodes.filter(n=>n.g===g&&visibleN(n)&&n.t!=="person");if(!m.length)m=nodes.filter(n=>n.g===g&&visibleN(n));if(!m.length)return"";const x=m.reduce((s,n)=>s+n.x,0)/m.length,y=Math.min(...m.map(n=>n.y))-70;return`<text class="clab" text-anchor="middle" x="${x}" y="${y}">${esc(CL[g])}</text>`}).join("")}
+function render(){
+ gE.innerHTML="";gN.innerHTML="";clusterLabels();
+ for(const e of edges){
+  const k=K[e.k];const g=document.createElementNS(NS,"g");g.dataset.e=e.i;
+  const d=`M${e.a.x},${e.a.y}L${e.b.x},${e.b.y}`;
+  g.innerHTML=`<path class="edge${k.dash?" dash":""}" d="${d}" stroke="${k.c}" stroke-width="${k.w}"/><path class="hit" d="${d}"><title>${esc(e.a.label+" — "+e.l+" — "+e.b.label)}</title></path>`;
+  g.addEventListener("click",ev=>{ev.stopPropagation();openEdge(e)});
+  g.addEventListener("pointerenter",()=>showLabels([e]));g.addEventListener("pointerleave",()=>showLabels(currentLabelEdges()));
+  gE.appendChild(g);e.el=g}
+ for(const n of nodes){
+  const g=document.createElementNS(NS,"g");g.setAttribute("class","node"+(["bill","exec","cmte"].includes(n.t)?" big":""));g.dataset.n=n.id;g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",n.full);
+  const T0=T[n.t];let shape;
+  if(n.id==="wh")shape=`<ellipse rx="70" ry="40" fill="${T0.fill}" stroke="var(--paper)" stroke-width="2"/>`;
+  else if(n.t==="person")shape=`<circle r="${n.r}" fill="var(--paper)" stroke="${partyColor(n.party)}" stroke-width="4"/><text text-anchor="middle" dy="${n.r*.3}" style="font-size:${Math.round(n.r*.7)}px;font-weight:700;stroke:none;fill:${partyColor(n.party)}">${n.party}</text>`;
+  else shape=`<circle r="${n.r}" fill="${T0.fill}" stroke="${n.proposed?"var(--ink)":"var(--paper)"}" stroke-width="2" ${n.proposed?'stroke-dasharray="5 4"':""}/>`;
+  const lines=wrap(n.label,n.t==="person"?24:28);const off=(n.id==="wh"?40:n.r)+15;const fs=n.t==="person"&&n.tier<=2?(n.tier===1?16:13.5):0;
+  if(ST[n.id]){const c=STC[ST[n.id][0]][1];shape+=`<circle cx="${n.r*.78}" cy="${-n.r*.78}" r="8" fill="${c}" stroke="var(--bg)" stroke-width="2.5"><title>${esc(STC[ST[n.id][0]][0])}</title></circle>`}
+  g.innerHTML=shape+lines.map((l,i)=>`<text text-anchor="middle" y="${off+i*(fs?fs+3:15)}"${fs?` style="font-size:${fs}px;font-weight:700"`:""}>${esc(l)}</text>`).join("");
+  g.setAttribute("transform",`translate(${n.x},${n.y})`);
+  g.addEventListener("click",ev=>{ev.stopPropagation();if(!n.dragged)openNode(n)});
+  g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openNode(n)}});
+  g.addEventListener("pointerdown",ev=>startNodeDrag(ev,n));
+  gN.appendChild(g);n.el=g}
+ applyVis();showLabels(currentLabelEdges())}
+function updatePositions(n){n.el.setAttribute("transform",`translate(${n.x},${n.y})`);for(const e of edges)if(e.a===n||e.b===n){const d=`M${e.a.x},${e.a.y}L${e.b.x},${e.b.y}`;e.el.querySelectorAll("path").forEach(p=>p.setAttribute("d",d))}showLabels(currentLabelEdges())}
+function currentLabelEdges(){if(selEdge)return[selEdge];if(sel)return edges.filter(e=>(e.a===sel||e.b===sel)&&visibleE(e));return[]}
+function showLabels(list){gL.innerHTML=list.map(e=>{const x=(e.a.x+e.b.x)/2,y=(e.a.y+e.b.y)/2;return`<text class="elab" text-anchor="middle" x="${x}" y="${y}" style="fill:${K[e.k].c}">${esc(e.l)}</text>`}).join("")}
+const visibleN=n=>!hidden.t.has(n.t);
+const visibleE=e=>!hidden.k.has(e.k)&&visibleN(e.a)&&visibleN(e.b);
+function applyVis(){
+ const nb=new Set();if(sel){nb.add(sel.id);edges.forEach(e=>{if(visibleE(e)&&(e.a===sel||e.b===sel)){nb.add(e.a.id);nb.add(e.b.id)}})}
+ if(selEdge){nb.add(selEdge.a.id);nb.add(selEdge.b.id)}
+ for(const n of nodes){n.el.style.display=visibleN(n)?"":"none";n.el.classList.toggle("dim",nb.size>0&&!nb.has(n.id));n.el.classList.toggle("sel",sel===n)}
+ for(const e of edges){e.el.style.display=visibleE(e)?"":"none";const on=selEdge?e===selEdge:sel?(e.a===sel||e.b===sel):true;e.el.classList.toggle("dim",!on);e.el.querySelector(".edge").style.strokeWidth=(selEdge===e?K[e.k].w+2.5:K[e.k].w)}}
+
+/* ---------- PAN / ZOOM / DRAG ---------- */
+function setView(){vp.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`)}
+function fit(){const W=svg.clientWidth,H=svg.clientHeight;const vis=nodes.filter(visibleN);const xs=vis.map(n=>n.x),ys=vis.map(n=>n.y);const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-110,y1=Math.max(...ys)+(W>700?260:110);view.k=Math.min(W/(x1-x0),H/(y1-y0),1.2);view.x=(W-(x1-x0)*view.k)/2-x0*view.k;view.y=(H-(y1-y0)*view.k)/2-y0*view.k;setView()}
+function zoomAt(f,cx,cy){const k2=Math.max(.15,Math.min(3,view.k*f));view.x=cx-(cx-view.x)*k2/view.k;view.y=cy-(cy-view.y)*k2/view.k;view.k=k2;setView()}
+function center(n){const W=svg.clientWidth,H=svg.clientHeight;const pw=document.getElementById("panel").offsetWidth;const offX=W>700?Math.min(pw,W*.5)/2:0;const offY=W>700?0:H*.25;if(view.k<.8)view.k=.85;view.x=W/2-offX-n.x*view.k;view.y=H/2-offY-n.y*view.k;setView()}
+svg.addEventListener("wheel",ev=>{ev.preventDefault();const r=svg.getBoundingClientRect();zoomAt(ev.deltaY<0?1.12:1/1.12,ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+const ptrs=new Map();let pan=null,pinch=null;
+svg.addEventListener("pointerdown",ev=>{if(ev.target.closest(".node"))return;ptrs.set(ev.pointerId,ev);svg.setPointerCapture(ev.pointerId);
+ if(ptrs.size===1){pan={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y,moved:false};svg.classList.add("drag")}
+ else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),k:view.k};pan=null}});
+svg.addEventListener("pointermove",ev=>{if(!ptrs.has(ev.pointerId))return;ptrs.set(ev.pointerId,ev);
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);const r=svg.getBoundingClientRect();zoomAt(pinch.k*d/pinch.d/view.k,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top)}
+ else if(pan){const dx=ev.clientX-pan.x,dy=ev.clientY-pan.y;if(Math.abs(dx)+Math.abs(dy)>4)pan.moved=true;view.x=pan.vx+dx;view.y=pan.vy+dy;setView()}});
+const endPtr=ev=>{ptrs.delete(ev.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===0){if(pan&&!pan.moved&&ev.type==="pointerup")clearSel();pan=null;svg.classList.remove("drag")}};
+svg.addEventListener("pointerup",endPtr);svg.addEventListener("pointercancel",endPtr);
+function startNodeDrag(ev,n){ev.stopPropagation();n.dragged=false;const sx=ev.clientX,sy=ev.clientY,ox=n.x,oy=n.y;const el=n.el;el.setPointerCapture(ev.pointerId);
+ const mv=e=>{const dx=(e.clientX-sx)/view.k,dy=(e.clientY-sy)/view.k;if(Math.abs(dx)+Math.abs(dy)>3)n.dragged=true;n.x=ox+dx;n.y=oy+dy;updatePositions(n)};
+ const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);setTimeout(()=>n.dragged=false,0)};
+ el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
+document.getElementById("zin").onclick=()=>zoomAt(1.25,svg.clientWidth/2,svg.clientHeight/2);
+document.getElementById("zout").onclick=()=>zoomAt(.8,svg.clientWidth/2,svg.clientHeight/2);
+document.getElementById("zfit").onclick=fit;
+
+/* ---------- PANEL ---------- */
+const panel=document.getElementById("panel"),ptitle=document.getElementById("ptitle"),pbody=document.getElementById("pbody");
+const supF=s=>s&&s.length?`<sup>${s.map(n=>`<button data-f="${n}" aria-label="Source ${n}">${n}</button>`).join("")}</sup>`:"";
+function notesHTML(arr){const a=arr.filter(x=>x[0]);return a.length?`<ul>${a.map(([t,s])=>`<li>${esc(t)}${supF(s)}</li>`).join("")}</ul>`:""}
+function srcHTML(nums){const u=[...new Set(nums)].filter(n=>F[n]).sort((a,b)=>a-b);if(!u.length)return"";return`<h3>Sources</h3>`+u.map(n=>{const f=F[n];return`<p class="src" id="src-${n}"><b>${n}.</b> ${f[2]?`<a href="${esc(f[2])}" target="_blank" rel="noopener">${esc(f[0])}</a>`:esc(f[0])} <span style="color:var(--mute)">— ${esc(f[1])}</span></p>`}).join("")}
+function bindSup(){pbody.querySelectorAll("sup button").forEach(b=>b.onclick=()=>{const el=document.getElementById("src-"+b.dataset.f);if(el){pbody.querySelectorAll(".src.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"nearest"})}})}
+function chipT(n){return`<span class="chip"><span class="sw" style="background:${n.t==="person"?partyColor(n.party):T[n.t].fill}"></span>${esc(n.t==="person"?(n.party==="D"?"Democrat":n.party==="R"?"Republican":"Independent"):T[n.t].name.replace(/s$/,""))}</span>${n.t==="person"?`<span class="chip">Influence: ${esc(TIERN[n.tier])}</span>`:""}${n.proposed?'<span class="chip">Proposed</span>':""}`}
+function openNode(n){sel=n;selEdge=null;applyVis();showLabels(currentLabelEdges());
+ ptitle.textContent=n.full;
+ const conn=edges.filter(e=>visibleE(e)&&(e.a===n||e.b===n));
+ const groups={};conn.forEach(e=>(groups[e.k]=groups[e.k]||[]).push(e));
+ const srcs=n.notes.flatMap(x=>x[1]).concat(ST[n.id]?ST[n.id][1].flatMap(x=>x[1]):[]);
+ const stx=ST[n.id];const stHTML=stx?`<h3>Status in the 120th Congress</h3><p style="margin:6px 0 8px"><span class="chip" style="font-weight:700"><span class="sw" style="background:${STC[stx[0]][1]}"></span>${esc(STC[stx[0]][0])}</span></p>`+notesHTML(stx[1])+`<p class="ft" style="margin-top:6px">${esc(RULE)}</p>`:"";
+ pbody.innerHTML=chipT(n)+(n.role?`<p class="role">${esc(n.role)}</p>`:"")+stHTML+`<h3>From the research</h3>`+notesHTML(n.notes)+
+  `<h3>Connections (${conn.length})</h3>`+(conn.length?Object.keys(K).filter(k=>groups[k]).map(k=>`<p style="margin:10px 0 6px;font-size:13px;display:flex;align-items:center;gap:8px"><span class="ln" style="border-color:${K[k].c}"></span>${K[k].name}</p>`+groups[k].map(e=>{const o=e.a===n?e.b:e.a;return`<button class="conn" data-e="${e.i}"><b>${esc(o.full)}</b><i>${esc(e.l)}</i></button>`}).join("")).join(""):`<p class="empty">No visible connections with the current filters.</p>`)+
+  srcHTML(srcs);
+ pbody.querySelectorAll(".conn").forEach(b=>b.onclick=()=>openEdge(edges[+b.dataset.e]));
+ bindSup();openPanel();center(n)}
+function openEdge(e){selEdge=e;sel=null;applyVis();showLabels([e]);
+ ptitle.textContent=`${e.a.full} → ${e.b.full}`;
+ const srcs=e.n.flatMap(x=>x[1]);
+ pbody.innerHTML=`<span class="chip"><span class="ln" style="border-color:${K[e.k].c}"></span>${K[e.k].name}</span><p class="role">${esc(e.l)}</p>`+
+  `<h3>Between</h3><button class="conn" data-n="${e.a.id}"><b>${esc(e.a.full)}</b><i>${esc(e.a.role||T[e.a.t].name)}</i></button><button class="conn" data-n="${e.b.id}"><b>${esc(e.b.full)}</b><i>${esc(e.b.role||T[e.b.t].name)}</i></button>`+
+  (e.n.some(x=>x[0])?`<h3>What the research says</h3>`+notesHTML(e.n):"")+srcHTML(srcs);
+ pbody.querySelectorAll(".conn").forEach(b=>b.onclick=()=>openNode(byId[b.dataset.n]));
+ bindSup();openPanel();
+ const mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2;center({x:mx,y:my})}
+function openPanel(){panel.classList.add("open");pbody.scrollTop=0}
+function clearSel(){sel=null;selEdge=null;panel.classList.remove("open");applyVis();showLabels([])}
+document.getElementById("pclose").onclick=clearSel;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(modal.classList.contains("on"))closeModal();else clearSel()}});
+
+/* ---------- SEARCH ---------- */
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{const s=q.value.trim().toLowerCase();if(!s){res.style.display="none";return}
+ const hits=nodes.filter(n=>(n.full+" "+n.label+" "+n.role).toLowerCase().includes(s)).slice(0,10);
+ res.innerHTML=hits.length?hits.map(n=>`<button data-n="${n.id}">${esc(n.full)}<small>${esc(n.role||T[n.t].name)}</small></button>`).join(""):`<button disabled>No matches</button>`;
+ res.style.display="block";res.querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>{const n=byId[b.dataset.n];if(!visibleN(n)){hidden.t.delete(n.t);buildFilters();}res.style.display="none";q.value="";openNode(n)})});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=res.querySelector("button[data-n]");if(b)b.click()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none"});
+
+/* ---------- FILTERS & KEY ---------- */
+const fwrap=document.getElementById("filters"),fbtn=document.getElementById("fbtn");
+fbtn.onclick=()=>{const on=fwrap.classList.toggle("on");fbtn.setAttribute("aria-expanded",on)};
+function buildFilters(){
+ fwrap.innerHTML=`<fieldset><legend>Show</legend>${Object.entries(T).map(([k,v])=>`<label><input type="checkbox" data-t="${k}" ${hidden.t.has(k)?"":"checked"}><span class="sw" style="background:${k==="person"?"var(--D)":v.fill}"></span>${v.name}</label>`).join("")}</fieldset>
+ <fieldset><legend>Lines</legend>${Object.entries(K).map(([k,v])=>`<label><input type="checkbox" data-k="${k}" ${hidden.k.has(k)?"":"checked"}><span class="ln" style="border-color:${v.c};${v.dash?"border-top-style:dashed":""}"></span>${v.name}</label>`).join("")}</fieldset>`;
+ fwrap.querySelectorAll("input").forEach(i=>i.onchange=()=>{const set=i.dataset.t?hidden.t:hidden.k,key=i.dataset.t||i.dataset.k;i.checked?set.delete(key):set.add(key);applyVis();if(sel)openNode(sel);else showLabels(currentLabelEdges())});
+ applyVis&&nodes[0].el&&applyVis()}
+document.getElementById("key").innerHTML=Object.entries(K).map(([k,v])=>`<span><span class="ln" style="border-color:${v.c};${v.dash?"border-top-style:dashed":""}"></span>${v.name}</span>`).join("")+`<span><span class="sw" style="background:var(--paper);border:3px solid var(--D)"></span>Democrat</span><span><span class="sw" style="background:var(--paper);border:3px solid var(--R)"></span>Republican</span>${Object.values(STC).map(v=>`<span style="grid-column:1/-1"><span class="sw" style="background:${v[1]}"></span>${v[0]}</span>`).join("")}<span style="grid-column:1/-1;white-space:normal">Bigger member circle = more influence (party leaders largest)</span><button class="keyt" id="keyt">Hide key</button>`;
+{const kk=document.getElementById("key"),kt=document.getElementById("keyt");kt.onclick=()=>{const m=kk.classList.toggle("min");kt.textContent=m?"Show key":"Hide key"}}
+
+/* ---------- WHAT'S NEW ---------- */
+const modal=document.getElementById("modal"),mcard=document.getElementById("mcard"),nbadge=document.getElementById("nbadge");
+const isoDay=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const recent=()=>{const t=new Date();t.setHours(0,0,0,0);return UPDATES.filter(u=>u.iso&&(t-isoDay(u.iso))/864e5<=14)};
+function badge(){const n=recent().length;nbadge.hidden=!n;nbadge.textContent=n}
+function srcLine(s){return s.map(n=>F[n]?(F[n][2]?`<a href="${esc(F[n][2])}" target="_blank" rel="noopener">${esc(F[n][0])}</a>`:esc(F[n][0]))+` (${esc(F[n][1])})`:"").join("; ")}
+function newsList(){const all=[...UPDATES].sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
+ mcard.innerHTML=`<h2>What\u2019s new</h2><p class="date">Recent developments, already reflected on the map. Last updated ${esc(LAST_UPDATED)}.</p>`+
+ (all.length?all.map(u=>`<div style="border-top:1px solid var(--line);padding:10px 0"><p class="date">${esc(u.date)}</p><b>${esc(u.title)}</b><p style="margin:6px 0">${esc(u.text)}</p>${u.change?`<div class="chg"><b>On the map:</b> ${esc(u.change)}</div>`:""}<p class="src">Source: ${srcLine(u.src||[])}</p></div>`).join(""):`<p class="empty">No updates yet.</p>`)+
+ `<div class="row"><button class="btn" id="mc">Close</button></div>`;
+ modal.classList.add("on");const mc=document.getElementById("mc");mc.onclick=closeModal;mc.focus()}
+function closeModal(){modal.classList.remove("on")}
+document.getElementById("nbtn").onclick=newsList;
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+
+/* ---------- START ---------- */
+render();buildFilters();document.getElementById("asof").textContent="Who is behind which bill, and who stands in the way \u00b7 Updated "+LAST_UPDATED;
+requestAnimationFrame(()=>{fit();badge()});
+new ResizeObserver(()=>{}).observe(svg);
+}
+</script>
+</body>
+</html>
