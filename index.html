@@ -100,6 +100,7 @@ sup button{border:0;background:none;color:var(--brick);font-weight:700;font-size
  <div class="search"><input id="q" type="search" placeholder="Search a member, bill, committee…" aria-label="Search the map" autocomplete="off"><div id="results" role="listbox"></div></div>
  <div class="tb">
   <button class="btn" id="fbtn" aria-expanded="false">Filters</button>
+  <button class="btn" id="abtn">About this map</button>
   <button class="btn" id="nbtn">What’s new<span class="badge" id="nbadge" hidden>0</span></button>
  </div>
  <div id="filters"></div>
@@ -851,6 +852,19 @@ function newsList(){const all=[...UPDATES].sort((a,b)=>String(b.iso||"").localeC
 function closeModal(){modal.classList.remove("on")}
 document.getElementById("nbtn").onclick=newsList;
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+
+/* ---------- ABOUT ---------- */
+function aboutBox(){mcard.innerHTML=`<h2>About this map</h2>
+<p>This map outlines the opportunities I see for Congressional legislation to address AI risk over the next two years, in the 120th Congress (2027\u20132028). It shows who is behind which bills, where coalitions are forming, and what stands in the way.</p>
+<div class="chg"><b>Built from public sources.</b> Every note draws on publicly available reporting, legal and policy analysis, and government and congressional documents, and links to its dated source.</div>
+<p><b>Facts and judgment are kept apart.</b> Notes marked \u201cAnalysis\u201d are my own assessment rather than a source\u2019s statement. Bill statuses for the 120th Congress are projections, not predictions of certainty.</p>
+<p><b>Nonpartisan by design.</b> Members of both parties are presented on the same terms. Lines showing support or opposition record what sources report; they are not endorsements of any party, member or bill.</p>
+<p><b>Kept current.</b> The map is updated as news develops; recent changes are listed under \u201cWhat\u2019s new.\u201d Last updated ${esc(LAST_UPDATED)}. It is a snapshot of a fast-moving debate, not a complete record: committee assignments for the 120th Congress are not final until January 2027.</p>
+<p><b>How to read it.</b> Click any person, bill or committee for details, or any line to see how two things connect. Line colors show the kind of connection, larger circles mark more influential members, and the colored dot on each bill shows its likely status. Use the key and filters to focus.</p>
+<p class="date">Built with the help of Claude.</p>
+<div class="row"><button class="btn" id="mc">Close</button></div>`;
+ modal.classList.add("on");const mc=document.getElementById("mc");mc.onclick=closeModal;mc.focus()}
+document.getElementById("abtn").onclick=aboutBox;
 
 /* ---------- START ---------- */
 render();buildFilters();document.getElementById("asof").textContent="Who is behind which bill, and who stands in the way \u00b7 Updated "+LAST_UPDATED;
