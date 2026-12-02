@@ -86,7 +86,10 @@ sup button{border:0;background:none;color:var(--brick);font-weight:700;font-size
 .card .chg{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px}
 .card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .empty{color:var(--mute)}
+#kbtn{display:none;position:absolute;right:14px;bottom:14px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-weight:500}
+.keym{display:grid;gap:8px;margin:12px 0;font-size:14px}.keym span{display:flex;align-items:center;gap:8px}.keym .sw,.keym .ln{flex:none}
 @media(max-width:700px){
+ #kbtn{display:block}
  #panel{top:auto;height:62%;width:100%;border-left:0;border-top:1px solid var(--line);transform:translateY(105%);border-radius:14px 14px 0 0}
  .key{display:none}
  h1{font-size:16px}
@@ -107,6 +110,7 @@ sup button{border:0;background:none;color:var(--brick);font-weight:700;font-size
 </header>
 <main>
  <svg id="map" aria-label="Mind map of AI risk legislation"><g id="vp"><g id="C"></g><g id="E"></g><g id="L"></g><g id="N"></g></g></svg>
+ <button id="kbtn" aria-label="Show the map key">Key</button>
  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit map to screen">⤢</button></div>
  <div class="key" id="key"></div>
  <aside id="panel" aria-live="polite"><div class="ph"><h2 id="ptitle"></h2><button id="pclose" aria-label="Close panel">×</button></div><div class="pb" id="pbody"></div></aside>
@@ -836,6 +840,7 @@ function buildFilters(){
  fwrap.querySelectorAll("input").forEach(i=>i.onchange=()=>{const set=i.dataset.t?hidden.t:hidden.k,key=i.dataset.t||i.dataset.k;i.checked?set.delete(key):set.add(key);applyVis();if(sel)openNode(sel);else showLabels(currentLabelEdges())});
  applyVis&&nodes[0].el&&applyVis()}
 document.getElementById("key").innerHTML=Object.entries(K).map(([k,v])=>`<span><span class="ln" style="border-color:${v.c};${v.dash?"border-top-style:dashed":""}"></span>${v.name}</span>`).join("")+`<span><span class="sw" style="background:var(--paper);border:3px solid var(--D)"></span>Democrat</span><span><span class="sw" style="background:var(--paper);border:3px solid var(--R)"></span>Republican</span>${Object.values(STC).map(v=>`<span style="grid-column:1/-1"><span class="sw" style="background:${v[1]}"></span>${v[0]}</span>`).join("")}<span style="grid-column:1/-1;white-space:normal">Bigger member circle = more influence (party leaders largest)</span><button class="keyt" id="keyt">Hide key</button>`;
+{const kk=document.getElementById("key");document.getElementById("kbtn").onclick=()=>{const items=[...kk.children].filter(c=>c.tagName==="SPAN").map(c=>c.outerHTML).join("");mcard.innerHTML=`<h2>Key</h2><div class="keym">${items}</div><div class="row"><button class="btn" id="mc">Close</button></div>`;modal.classList.add("on");const mc=document.getElementById("mc");mc.onclick=closeModal;mc.focus()}}
 {const kk=document.getElementById("key"),kt=document.getElementById("keyt");kt.onclick=()=>{const m=kk.classList.toggle("min");kt.textContent=m?"Show key":"Hide key"}}
 
 /* ---------- WHAT'S NEW ---------- */
