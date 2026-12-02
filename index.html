@@ -96,7 +96,7 @@ sup button{border:0;background:none;color:var(--brick);font-weight:700;font-size
 </head>
 <body>
 <header>
- <h1>Congressional legislation on AI risk, 2027–2028<small id="asof">Who is behind which bill, and who stands in the way</small></h1>
+ <h1>Congressional legislation on AI risk, 2027–2028<small id="asof"></small></h1>
  <div class="search"><input id="q" type="search" placeholder="Search a member, bill, committee…" aria-label="Search the map" autocomplete="off"><div id="results" role="listbox"></div></div>
  <div class="tb">
   <button class="btn" id="fbtn" aria-expanded="false">Filters</button>
@@ -867,7 +867,7 @@ function aboutBox(){mcard.innerHTML=`<h2>About this map</h2>
 document.getElementById("abtn").onclick=aboutBox;
 
 /* ---------- START ---------- */
-render();buildFilters();document.getElementById("asof").textContent="Who is behind which bill, and who stands in the way \u00b7 Updated "+LAST_UPDATED;
+render();buildFilters();document.getElementById("asof").textContent="Updated "+LAST_UPDATED;
 requestAnimationFrame(()=>{fit();badge()});
 new ResizeObserver(()=>{}).observe(svg);
 }
