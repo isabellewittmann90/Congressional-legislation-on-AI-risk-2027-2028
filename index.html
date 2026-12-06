@@ -252,7 +252,14 @@ const F={
 125:["Deseret News (Emily Walker), “How can we make AI safer?” (SAFE AI Act discussion draft)","2 Dec 2026","https://www.deseret.com/politics/2026/12/02/jacobs-maloy-beyer-address-ai-safety-legislation/"],
 126:["Bloomberg (Maggie Eastland) via Business Standard, “US Congress moves closer to tougher curbs on Nvidia, chip sales to China”","4 Dec 2026","https://www.business-standard.com/world-news/us-congress-moves-closer-to-tougher-curbs-on-nvidia-chip-sales-to-china-126120400074_1.html"],
 127:["Yahoo Finance (Brian Sozzi), “Bill Gates warns Congress AI will soon beat people at most tasks and erase many jobs for good”","4 Dec 2026","https://finance.yahoo.com/technology/article/bill-gates-warns-congress-ai-will-soon-beat-people-at-most-tasks-and-erase-many-jobs-for-good-080200172.html"],
-128:["Business Today (Vidhya Das), “Bill Gates calls on Congress to act on AI, flags job losses, child safety and security risks”","4 Dec 2026","https://www.businesstoday.in/technology/news/story/bill-gates-calls-on-congress-to-act-on-ai-flags-job-losses-child-safety-and-security-risks-571318-2026-12-04"]
+128:["Business Today (Vidhya Das), “Bill Gates calls on Congress to act on AI, flags job losses, child safety and security risks”","4 Dec 2026","https://www.businesstoday.in/technology/news/story/bill-gates-calls-on-congress-to-act-on-ai-flags-job-losses-child-safety-and-security-risks-571318-2026-12-04"],
+129:["Office of Sen. Adam Schiff, “Sen. Schiff Introduces Major AI Safety Package to Place Guardrails on Frontier Development”","3 Dec 2026","https://www.schiff.senate.gov/news/press-releases/news-sen-schiff-introduces-major-ai-safety-package-to-place-guardrails-on-frontier-development/"],
+130:["CASRAI Editorial Board, “Schiff proposes independent monitors and safety plans for frontier AI labs”","4 Dec 2026","https://casrai.org/news/schiff-monitor-act-frontier-ai-independent-monitors-2026"],
+131:["Transformer (Shakeel Hashim, Veronica Irwin and Celia Ford), “The strongest AI bills yet”","4 Dec 2026","https://transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress"],
+132:["Nextgov/FCW (Edward Graham), “Bipartisan House proposal looks to create frontier AI safety requirements”","4 Dec 2026","https://www.nextgov.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417586/"],
+133:["Legis1, “More Chatbot Safeguard Bills For Minors Awaiting Senate Vote”","4 Dec 2026","https://legis1.com/news/youth-ai-privacy-senate-chatbot-safeguards-for"],
+134:["Legis1, “Artificial Intelligence Toy Study Bill Awaits Senate Floor”","1 Dec 2026","https://legis1.com/news/ai-toy-safety-artificial-intelligence-study-bill"],
+135:["Associated Press (Ali Swenson) via BNN Bloomberg, “A sense of urgency grows in U.S. Congress after Huang’s hearing”","4 Dec 2026","https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/04/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -745,8 +752,55 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
    New nodes inside apply() use addNode(...). List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="4 Dec 2026";
+const LAST_UPDATED="6 Dec 2026";
 const UPDATES=[
+{id:"u-monitor",iso:"2026-12-03",date:"3 Dec 2026",title:"Sen. Adam Schiff introduces the MONITOR Act",
+ text:"Sen. Adam Schiff introduced the MONITOR Act, which would create an AI Assurance Office at the Department of Commerce, place licensed independent monitors inside frontier AI developers and require federal approval before the most advanced models are deployed. The bill sets a federal floor that leaves states free to adopt stronger rules.",
+ change:"Added the MONITOR Act with lines from Sen. Schiff (sponsor), to the Department of Commerce, to state AI laws and to the SAFE AI Act and FRONTIER Act; its status reads “Expected to be reintroduced” (analysis).",src:[129,130,131],
+ apply(){addNode(["monitor","bill","core","MONITOR Act (Sen. Schiff)","Mandatory Oversight by Neutral, Independent Third-party Observers and Reviewers Act (MONITOR Act)","","Introduced in the Senate 3 Dec 2026 by Sen. Adam Schiff",[
+   ["Would create an AI Assurance Office in the Department of Commerce, with a NIST body the bill calls CAISSI setting technical standards and running evaluations.",[129,130]],
+   ["Frontier developers would file safety plans with pause conditions, host licensed independent monitors with continuous access (paid from an industry-funded federal fund) and report critical safety incidents within 24 to 72 hours.",[129,130]],
+   ["The most advanced models would need pre-deployment testing for CBRN, cyber, loss-of-control and automated AI R&D risks and Director-level approval before release.",[129]],
+   ["The Director could order a halt to training or a recall; the release cites civil penalties of up to $1 million per violation per day.",[129]],
+   ["Sets a federal floor: states may adopt stronger protections.",[129,130]],
+   ["Endorsed by Americans for Responsible Innovation and Encode AI; no co-sponsors named.",[129]],
+   ["Transformer describes it as a licensing regime and one of the three most serious frontier AI bills so far.",[131]]]]);
+  EDGES.push(E("schiff","monitor","sponsor","introduced (3 Dec 2026)",[["",[129]]]),
+   E("monitor","commerce","related","creates AI Assurance Office in",[["The office would license monitors, approve deployments and enforce the act.",[129,130]]]),
+   E("monitor","states","support","federal floor, not a ceiling",[["States may adopt stronger protections; compliance creates no safe harbor.",[129,130]]]),
+   E("monitor","safeai","related","similar frontier oversight",[["Transformer groups it with the SAFE AI Act and FRONTIER Act: all would set up a Commerce regulator with evaluations and power to block dangerous models, without preempting stronger state laws.",[131]]]),
+   E("monitor","frontier","related","similar frontier oversight",[["Transformer calls the FRONTIER Act the least prescriptive of the three and the MONITOR Act a licensing regime.",[131]]]));
+  addNote("schiff","Introduced the MONITOR Act on 3 Dec 2026, a frontier AI oversight bill with embedded independent monitors and pre-deployment approval.",[129]);
+  Object.assign(ST,{monitor:["reintro",[["Introduced 3 Dec 2026, weeks before the 119th Congress ends; it dies then unless enacted.",[129]],["Analysis: introduction this late suggests it is meant as a marker for the 120th Congress; no source yet confirms reintroduction plans.",[129,131]]]]});}},
+{id:"u-wiener-safeai",iso:"2026-12-04",date:"4 Dec 2026",title:"Rep.-elect Scott Wiener to co-sponsor the SAFE AI Act",
+ text:"Transformer reports that Rep.-elect Scott Wiener said he would co-sponsor the SAFE AI Act. Rep. Don Beyer told Nextgov the bill would not preempt state or local laws, and the sponsors aim to introduce it formally in the 120th Congress.",
+ change:"Added a support line from Rep.-elect Wiener to the SAFE AI Act; added notes on non-preemption and the planned 120th Congress introduction.",src:[131,132],
+ apply(){EDGES.push(E("wiener","safeai","support","plans to co-sponsor",[["Said he would co-sponsor the SAFE AI Act, per Transformer.",[131]]]));
+  addNote("wiener","Said he would co-sponsor the SAFE AI Act (reported 4 Dec 2026).",[131]);
+  addEdgeNote("safeai","states","Rep. Beyer said the bill would not preempt state or local laws.",[132]);
+  addNote("safeai","Sponsors aim for formal introduction in the 120th Congress; most provisions would take effect 18 months after enactment, per Transformer.",[132,131]);}},
+{id:"u-commerce-kids",iso:"2026-12-03",date:"3 Dec 2026",title:"Senate Commerce reports two children’s AI bills",
+ text:"Senate Commerce Chair Ted Cruz reported Sen. Ed Markey’s Youth AI Privacy Act (S. 4199) on 3 Dec 2026, after the committee approved it unanimously in August; it would require chatbots to tell known minors they are not human and ban addictive design features. The committee also reported Sen. Tammy Duckworth’s Children’s Artificial Intelligence Toy Safety Act (S. 5171), a study bill on AI chatbot toys, on 30 Nov; both are on the Senate calendar with no floor date.",
+ change:"Added the Youth AI Privacy Act and the Children’s AI Toy Safety Act with their sponsors, Sens. Ed Markey and Tammy Duckworth, and lines to the Senate Commerce Committee; both bills show as on the Senate calendar.",src:[133,134],
+ apply(){addNode(["markey","person","kids","Sen. Ed Markey","Senator Ed Markey","D","U.S. Senator (D-MA)",[["Sponsor of the Youth AI Privacy Act (S. 4199), reported by Senate Commerce on 3 Dec 2026.",[133]]]]);
+  addNode(["duckworth","person","kids","Sen. Tammy Duckworth","Senator Tammy Duckworth","D","U.S. Senator (D-IL)",[["Sponsor of the Children’s Artificial Intelligence Toy Safety Act (S. 5171), introduced 29 Jul 2026 with Sen. Lisa Murkowski (R-AK).",[134]]]]);
+  addNode(["youthai","bill","kids","Youth AI Privacy Act (S. 4199)","Youth AI Privacy Act (S. 4199)","","Reported by Senate Commerce (3 Dec 2026); on the Senate calendar",[
+   ["Chatbots would disclose to known minors every 30 minutes that they are not human, limit use of personal data to personalize responses, and drop addictive features like badges and push notifications.",[133]],
+   ["Enforced by the FTC, state attorneys general and private suits by parents; Sen. Cruz described preemption terms that let states keep stronger protections.",[133]]]]);
+  addNode(["aitoy","bill","kids","Children’s AI Toy Safety Act (S. 5171)","Children’s Artificial Intelligence Toy Safety Act of 2026 (S. 5171)","","Reported by Senate Commerce (30 Nov 2026); on the Senate calendar",[
+   ["A study bill, not a ban: the National Academies would study risks of AI toys to children under 14, including whether to suspend sales of AI chatbot toys, and the FTC and CPSC would send Congress an action plan.",[134]],
+   ["Co-sponsors include Sens. Lisa Murkowski, John Curtis and Amy Klobuchar.",[134]]]]);
+  EDGES.push(E("markey","youthai","sponsor","sponsor",[["",[133]]]),E("duckworth","aitoy","sponsor","sponsor",[["",[134]]]),
+   E("curtis","aitoy","sponsor","co-sponsor",[["",[134]]]),E("klobuchar","aitoy","sponsor","co-sponsor",[["",[134]]]),
+   E("sencom","youthai","juris","reported (3 Dec 2026)",[["Approved unanimously on 5 Aug 2026; Chair Cruz formally reported it on 3 Dec.",[133]]]),
+   E("sencom","aitoy","juris","reported (30 Nov 2026)",[["Approved on 5 Aug 2026; reported with a substitute amendment on 30 Nov.",[134]]]),
+   E("youthai","chatbotact","related","chatbot safeguards for minors",[["Analysis: both set chatbot safeguards for minors and came out of Senate Commerce on 5 Aug 2026.",[133]]]));
+  Object.assign(ST,{youthai:["dies",[["On the Senate calendar with no floor date; it dies when the 119th Congress ends unless both chambers pass it.",[133]]]],
+   aitoy:["dies",[["On the Senate calendar with no floor date; it dies when the 119th Congress ends unless both chambers pass it.",[134]]]]});}},
+{id:"u-warren-ap",iso:"2026-12-04",date:"4 Dec 2026",title:"Sen. Elizabeth Warren says Congress must legislate on AI",
+ text:"After Jensen Huang’s Senate Banking hearing, Sen. Elizabeth Warren told the AP that tech CEOs cannot reliably police themselves and that Congress has an obligation to pass laws. The AP reports Democrats expect to set AI guardrails when they take control of Congress in January.",
+ change:"Added a note to Sen. Warren.",src:[135],
+ apply(){addNote("warren","4 Dec 2026: told the AP that tech CEOs cannot reliably police themselves and Congress must pass AI laws.",[135]);}},
 {id:"u-safeai-draft",iso:"2026-12-02",date:"2 Dec 2026",title:"SAFE AI Act discussion draft text released",
  text:"Reps. Sara Jacobs, Celeste Maloy and Don Beyer released discussion draft text of the SAFE AI Act, following their 19 November outline. The draft would require the largest frontier developers to publish and follow safety frameworks, report incidents, disclose substantially autonomous AI R&D and undergo pre-deployment evaluations overseen by CAISI.",
  change:"The SAFE AI Act now shows the 2 Dec discussion draft and its main provisions; FLI’s line to the bill notes its endorsement; the bill’s line to state laws notes the sponsors’ federal-baseline framing.",src:[124,125],
@@ -856,12 +910,12 @@ const addNode=a=>{NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={monitor:"S",youthai:"S",aitoy:"S",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
-const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
+const STAGE={monitor:["Introduced in the Senate (3 Dec 2026); bill number not yet confirmed",[129]],youthai:["Reported by Senate Commerce Committee (3 Dec 2026); on the Senate calendar",[133]],aitoy:["Reported by Senate Commerce Committee (30 Nov 2026); on the Senate calendar",[134]],kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
 overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
 ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
@@ -888,7 +942,7 @@ function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Obj
 buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
-tscott:2,cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
+tscott:2,cantwell:2,markey:3,duckworth:3,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
 cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
@@ -898,14 +952,14 @@ const ISSUE={frameworks:400,frontier:1100,rsi:1750,agents:2400,chips:3050,kids:3
 const ISSUE_NAME={frameworks:"Frameworks & preemption",frontier:"Frontier AI safety",rsi:"RSI & superintelligence",agents:"Agents, security & liability",chips:"Chips & national security",kids:"Children & harmful content"};
 /* each bill or framework has one home group (its main purpose) ... */
 const HOME={gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
-frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
+frontier:"frontier",safeai:"frontier",monitor:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
-guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
+guard:"kids",chatbotact:"kids",youthai:"kids",aitoy:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
 const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
-frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
+frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],monitor:["rsi","frameworks"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
 blade:["frontier"],kosa:["frameworks"],guard:["frameworks"],flichild:["agents"]};
