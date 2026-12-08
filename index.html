@@ -259,7 +259,11 @@ const F={
 132:["Nextgov/FCW (Edward Graham), “Bipartisan House proposal looks to create frontier AI safety requirements”","4 Dec 2026","https://www.nextgov.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417586/"],
 133:["Legis1, “More Chatbot Safeguard Bills For Minors Awaiting Senate Vote”","4 Dec 2026","https://legis1.com/news/youth-ai-privacy-senate-chatbot-safeguards-for"],
 134:["Legis1, “Artificial Intelligence Toy Study Bill Awaits Senate Floor”","1 Dec 2026","https://legis1.com/news/ai-toy-safety-artificial-intelligence-study-bill"],
-135:["Associated Press (Ali Swenson) via BNN Bloomberg, “A sense of urgency grows in U.S. Congress after Huang’s hearing”","4 Dec 2026","https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/04/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/"]
+135:["Associated Press (Ali Swenson) via BNN Bloomberg, “A sense of urgency grows in U.S. Congress after Huang’s hearing”","4 Dec 2026","https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/04/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/"],
+136:["Office of Sen. Elissa Slotkin, “Slotkin Rolls Out AI Plan for Critical AI Oversight, an AI Bill of Rights, and Corporate Accountability”","7 Dec 2026","https://www.slotkin.senate.gov/2026/12/07/slotkin-rolls-out-ai-plan-for-critical-ai-oversight-an-ai-bill-of-rights-and-corporate-accountability/"],
+137:["Axios, “Senate panel authorizes Lutnick subpoena if he skips hearing”","3 Dec 2026","https://axios.com/2026/12/03/lutnick-subpoena-nvidia-jensen-huang"],
+138:["The Next Web (Ana-Maria Stanciuc), “Lutnick will face senators under oath on Nvidia on 17 December”","2 Dec 2026","https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview"],
+139:["Falls Church News-Press (Nick Gatz), “Bipartisan SAFE AI Act Draws Support From AI Safety Advocates”","7 Dec 2026","https://www.fcnp.com/2026/12/07/bipartisan-safe-ai-act-draws-support-from-ai-safety-advocates/"],
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -752,8 +756,29 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
    New nodes inside apply() use addNode(...). List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="6 Dec 2026";
+const LAST_UPDATED="8 Dec 2026";
 const UPDATES=[
+
+{id:"u-slotkin",iso:"2026-12-07",date:"7 Dec 2026",title:"Sen. Elissa Slotkin calls for a pause on frontier AI and a joint AI committee",
+ text:"Sen. Elissa Slotkin (D-MI) released an AI plan calling for an immediate pause on frontier AI development and recursive self-improvement, on data-center build-out until states set guardrails, and on sales of the most capable chips to China. She is asking Democratic senators to create a bicameral Joint Select Committee on AI with full legislative authority in the new Congress.",
+ change:"Added Sen. Elissa Slotkin, with lines to the proposed joint committee on AI, the AI OVERWATCH Act and Sen. Sanders.",src:[136],
+ apply(){addNode(["slotkin","person","rsi","Sen. Elissa Slotkin","Senator Elissa Slotkin","D","U.S. Senator (D-MI)",[["7 Dec 2026: released an AI plan calling for an immediate pause on frontier AI development and recursive self-improvement.",[136]],["The plan also seeks a pause on data-center build-out until states create guardrails, and on sales of the highest-capacity chips to China.",[136]],["Also calls for AI safety governance, an AI Bill of Rights and corporate accountability.",[136]]]]);
+  EDGES.push(E("slotkin","jointsel","support","wants a joint AI committee with legislative power",[["Pushing for a bicameral, bipartisan Joint Select Committee on AI with full legislative authority, modeled on the 1946 Joint Committee on Atomic Energy; she is reaching out to Democratic senators to set it up in the new Congress.",[136]],["Analysis: her proposal is broader than CAP’s RSI-only committee.",[136,8]]]),
+   E("slotkin","overwatch","related","wants chip sales to China cut off",[["Her plan calls for pausing sales of the highest-capacity chips to China.",[136]]]),
+   E("slotkin","sanders","related","both call for a pause on advanced AI",[["Analysis: Slotkin’s plan and Sanders’s 2 Dec floor speech both call for pausing advanced AI development; no source reports coordination.",[136,112]]]));
+  addNote("jointsel","7 Dec 2026: Sen. Elissa Slotkin called for a broader Joint Select Committee on AI with full legislative authority.",[136]);}},
+{id:"u-rutinel-safeai",iso:"2026-12-07",date:"7 Dec 2026",title:"Rep.-elect Manny Rutinel pledges to co-sponsor the SAFE AI Act",
+ text:"Rep. Don Beyer’s office says Reps.-elect Scott Wiener and Manny Rutinel have pledged to co-sponsor the SAFE AI Act once they take office.",
+ change:"Added a support line from Rep.-elect Manny Rutinel to the SAFE AI Act.",src:[139],
+ apply(){EDGES.push(E("rutinel","safeai","support","pledged to co-sponsor",[["Pledged to co-sponsor, according to Rep. Beyer’s office.",[139]]]));
+  addEdgeNote("wiener","safeai","Beyer’s office also lists Wiener’s co-sponsorship pledge (7 Dec 2026).",[139]);
+  addNote("rutinel","Pledged to co-sponsor the SAFE AI Act, according to Rep. Beyer’s office (7 Dec 2026).",[139]);}},
+{id:"u-lutnick",iso:"2026-12-03",date:"3 Dec 2026",title:"Senate Banking authorizes a subpoena for Commerce Secretary Lutnick",
+ text:"At the Huang hearing, the Senate Banking Committee voted by voice to let Chair Tim Scott subpoena Commerce Secretary Howard Lutnick if he backs out of testifying on Nvidia chip export oversight. Lutnick agreed to a sworn session on 17 December; reports differ on whether it will be public.",
+ change:"An oversight line now runs from the Senate Banking Committee to the Department of Commerce; notes added to Sen. Tim Scott and Commerce.",src:[137,138],
+ apply(){EDGES.push(E("senbank","commerce","oversight","subpoena authorized for Sec. Lutnick",[["3 Dec 2026: a voice vote lets Chair Tim Scott subpoena Commerce Secretary Howard Lutnick if he fails to appear; Sen. Thom Tillis pushed for it.",[137]],["Lutnick agreed to answer questions under oath on 17 Dec 2026 about Commerce oversight of Nvidia chip exports; Axios says publicly, TNW says a closed-door transcribed interview.",[137,138]]]));
+  addNote("commerce","17 Dec 2026: Secretary Howard Lutnick due to answer Senate Banking questions under oath on Nvidia chip export oversight.",[137,138]);
+  if(byId.tscott)addNote("tscott","3 Dec 2026: the committee authorized him to subpoena Commerce Secretary Lutnick if Lutnick fails to appear.",[137]);}},
 {id:"u-monitor",iso:"2026-12-03",date:"3 Dec 2026",title:"Sen. Adam Schiff introduces the MONITOR Act",
  text:"Sen. Adam Schiff introduced the MONITOR Act, which would create an AI Assurance Office at the Department of Commerce, place licensed independent monitors inside frontier AI developers and require federal approval before the most advanced models are deployed. The bill sets a federal floor that leaves states free to adopt stronger rules.",
  change:"Added the MONITOR Act with lines from Sen. Schiff (sponsor), to the Department of Commerce, to state AI laws and to the SAFE AI Act and FRONTIER Act; its status reads “Expected to be reintroduced” (analysis).",src:[129,130,131],
@@ -942,7 +967,7 @@ function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Obj
 buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
-tscott:2,cantwell:2,markey:3,duckworth:3,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
+tscott:2,slotkin:3,cantwell:2,markey:3,duckworth:3,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
 cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
