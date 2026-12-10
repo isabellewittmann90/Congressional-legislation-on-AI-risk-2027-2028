@@ -247,6 +247,15 @@ const F={
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
+124:["Office of Rep. Don Beyer, “Reps. Sara Jacobs, Celeste Maloy, Don Beyer Release Discussion Draft Text of Bold, Bipartisan AI Safety Legislation”","2 Dec 2026","https://beyer.house.gov/news/documentsingle.aspx?DocumentID=9319"],
+125:["Legis1, “More Chatbot Safeguard Bills For Minors Awaiting Senate Vote”","4 Dec 2026","https://legis1.com/news/youth-ai-privacy-senate-chatbot-safeguards-for"],
+126:["Ecommerce Innovation Alliance, “Two Chatbot Bills Head to the Senate Floor. Don’t Expect Them to Become Law This Year — But Watch Them Closely in 2027”","8 Dec 2026","https://www.ecomm-alliance.org/blog/two-chatbot-bills-head-to-the-senate-floor/"],
+127:["Sen. Katie Britt on X, on bringing the GUARD Act to the Senate floor (via Forth)","8 Dec 2026","https://www.forth.news/lists/ussen-britt/ChpQm1WewYbdXY6Jdy5Dk"],
+128:["Americans for Responsible Innovation, “ARI Applauds NDAA Measures to Strengthen U.S. Chip Export Controls and Close the Remote Access Loophole”","9 Dec 2026","https://ari.us/ari-applauds-ndaa-measures-to-strengthen-u-s-chip-export-controls-and-close-the-remote-access-loophole/"],
+129:["AI Weekly, “Full NDAA Text Bundles AI Overwatch, Chip Security, MATCH and Remote Access Acts, House Vote Days Away”","9 Dec 2026","https://aiweekly.co/alerts/full-ndaa-text-bundles-ai-overwatch-chip-security-match-and-remote-access-acts"],
+130:["Finexus, “Congress Weaves New AI Chip Export Restrictions into Annual Defense Bill Amid Looming Shutdown”","9 Dec 2026","https://api.finexus.net/api/news/events/c8e40859-6998-45f2-ad88-cf428cef8ef9/html"],
+131:["Chip Dispatch, “Congress Bundles Three China Chip Bills Into NDAA After Huang Hearing”","9 Dec 2026","https://chipdispatch.com/articles/congress-bundles-three-china-chip-bills-into-ndaa-after-huang-hearing"],
+132:["Wallstreetcn via Longbridge, “From the July Version to the Final Bicameral Conference Text of the FY27 NDAA: What Changed in the MATCH Act”","10 Dec 2026","https://longbridge.com/en/news/308293719"],
 86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
 };
 
@@ -735,13 +744,57 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
  nd("anthropic")[7].push(["30 Nov 2026: Anthropic delayed pretraining of its next models to January and set its own 14-day wait before a new frontier model can help build successors.",[113]]);
  const jn=EDGES.find(e=>e.s==="jeffries"&&e.t==="ndaa");if(jn)jn.n.push(["30 Nov 2026: pushing for strong chip export restrictions in the NDAA.",[116]]);
 }
+/* ---------- ADDED 10 DEC 2026 (see "What's new") ---------- */
+NODES.push(["markey","person","kids","Sen. Ed Markey","Senator Ed Markey","D","U.S. Senator (D-MA)",[["Sponsor of the Youth AI Privacy Act (S. 4199).",[125]]]],
+ ["youthai","bill","kids","Youth AI Privacy Act (S. 4199)","Youth AI Privacy Act (S. 4199)","","Reported by Senate Commerce 3 Dec 2026; on the Senate calendar",[["Requires a disclosure every 30 minutes that the user is talking to AI, limits using a minor’s data to personalize beyond the current session, and bans addictive features.",[125]],["The FTC would write rules within a year; enforcement by the FTC, state attorneys general and private suits by parents.",[125]],["Sen. John Curtis says priorities from his SAFE KIDS Act, including a ban on ads in AI chatbots, were advanced through this bill.",[125,126]]]]);
 /* ---------- NEWS UPDATES ----------
    Maintainer notes: each entry is a dated development. Its apply() edits the map data
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
    List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+const LAST_UPDATED="10 Dec 2026";
 const UPDATES=[
+{id:"u-ndaatext",iso:"2026-12-08",date:"8 Dec 2026",title:"NDAA text includes four AI chip export bills",
+ text:"House and Senate FY2027 NDAA text released on the evening of 8 December carries identical language from the AI OVERWATCH Act, the Chip Security Act and the MATCH Act, plus provisions of the Remote Access Security Act. Reports say it would block licenses for the most advanced AI chips to China for at least 18 months; floor votes are pending ahead of the 11 December funding deadline.",
+ change:"The AI OVERWATCH, Chip Security and MATCH Act arrows into the NDAA now read “in the NDAA text (8 Dec)”; the NDAA’s formal stage and the three bills’ outlooks were updated.",src:[129,130,128,131,132],
+ apply(){["overwatch","chipsec","match"].forEach(b=>{setEdge(b,"ndaa",{l:"in the NDAA text (8 Dec); not yet law"});addEdgeNote(b,"ndaa","8 Dec 2026: identical language appears in both the House and Senate NDAA text.",[129,130]);
+   ST[b][1].unshift(["Included in the NDAA text released 8 Dec 2026; becomes law only if the NDAA passes both chambers and is signed.",[129,130]]);});
+  addNote("overwatch","The NDAA version would block licenses for Blackwell-class chip sales to China for at least 18 months, per reports.",[131,129]);
+  addNote("match","The NDAA version softens the July text: allies get a 150-day window to align, named Chinese firms were dropped, and servicing licenses lose the presumption of denial.",[132]);
+  addNote("ndaa","8 Dec 2026: House (about 4,110 pages) and Senate (about 3,701 pages) text released with four chip bills, including Remote Access Security Act provisions to close the remote-access loophole.",[129,130,128]);
+  addNote("ndaa","Senate Banking Chairman Tim Scott signed off on the chip package on 3 Dec, per Chip Dispatch.",[131]);
+  addNote("ndaa","The Senate wants to bundle the NDAA with the farm bill and a stopgap funding bill through March; House leaders prefer separate votes. Funding runs out at 11:59 p.m. on 11 Dec.",[130,126]);
+  ST.ndaa[1].unshift(["Text released 8 Dec 2026 with the chip provisions; House Rules was to take it up on 9 Dec, with floor votes expected before the 11 Dec funding deadline.",[129,130]]);
+  ST.blade[1].push(["Analysis: not among the four chip bills that reports say the 8 Dec NDAA text includes.",[129,128]]);
+  addNote("senbank","Commerce Secretary Howard Lutnick is scheduled to testify publicly before the committee on 17 Dec 2026.",[131]);}},
+{id:"u-guarduc",iso:"2026-12-08",date:"8 Dec 2026",title:"Sens. Britt and Hawley seek Senate passage of the GUARD Act",
+ text:"Sen. Katie Britt (R-AL) said she and Sen. Josh Hawley would bring the GUARD Act to the Senate floor and try to pass it by unanimous consent. No outcome had been reported as of 10 December.",
+ change:"Added to the GUARD Act’s and Sen. Hawley’s notes.",src:[127],
+ apply(){addNote("guard","8 Dec 2026: Sen. Katie Britt (R-AL) said she and Sen. Hawley would seek to pass it by unanimous consent; no outcome reported as of 10 Dec.",[127]);
+  addNote("hawley","8 Dec 2026: seeking Senate passage of the GUARD Act by unanimous consent with Sen. Katie Britt.",[127]);}},
+{id:"u-commercerpt",iso:"2026-12-03",date:"3 Dec 2026",title:"Senate Commerce formally reports two chatbot bills for minors",
+ text:"The Senate Commerce Committee formally reported the CHATBOT Act (S. 4407) and Sen. Ed Markey’s Youth AI Privacy Act (S. 4199), placing both on the Senate calendar; both were approved at the 5 August markup. Neither has a floor vote scheduled.",
+ change:"Added the Youth AI Privacy Act and Sen. Ed Markey, with lines to the Senate Commerce Committee and Sen. John Curtis; updated the CHATBOT Act’s title, stage and notes.",src:[125,126],
+ apply(){EDGES.push(E("markey","youthai","sponsor","sponsor",[["",[125]]]),
+   E("sencom","youthai","juris","reported it 3 Dec 2026",[["Ordered reported on 5 Aug 2026 and formally reported on 3 Dec 2026 with a substitute amendment.",[125]]]),
+   E("curtis","youthai","support","SAFE KIDS priorities folded in",[["Curtis says priorities from his SAFE KIDS Act were advanced through Markey’s bill.",[125,126]]]),
+   E("youthai","safekids","related","carries some SAFE KIDS provisions",[["",[125]]]),
+   E("youthai","chatbotact","related","reported together",[["Both were reported by Senate Commerce on 3 Dec 2026 and await floor action.",[126]]]));
+  setNode("chatbotact",{label:"CHATBOT Act (S. 4407)",full:"Children\u2019s Health, Advancement, Trust, Boundaries, and Oversight in Technology Act (CHATBOT Act, S. 4407)",role:"Introduced 28 Apr 2026 by Sens. Cruz, Schatz, Curtis and Schiff; reported by Senate Commerce 3 Dec 2026"});
+  addNote("chatbotact","Formally reported on 3 Dec 2026 and placed on the Senate calendar; Sen. Dave McCormick (R-PA) joined as a co-sponsor in December.",[126]);
+  addNote("chatbotact","At markup, Democrats removed broader preemption language: it now preempts only conflicting state laws and allows stronger state child protections.",[126,125]);
+  addEdgeNote("sencom","chatbotact","Formally reported on 3 Dec 2026.",[126]);
+  addNote("curtis","Says his SAFE KIDS Act priorities were advanced through Sen. Markey’s Youth AI Privacy Act.",[125]);
+  Object.assign(ST,{youthai:["dies",[["On the Senate calendar since 3 Dec 2026 with no floor vote scheduled; dies when the 119th Congress ends unless passed first. No reintroduction plans reported.",[125,126]]]]});
+  ST.chatbotact[1].unshift(["Formally reported 3 Dec 2026, but the Ecommerce Innovation Alliance expects neither chatbot bill to become law this year.",[126]]);}},
+{id:"u-safeaidraft",iso:"2026-12-02",date:"2 Dec 2026",title:"SAFE AI Act discussion draft text released",
+ text:"Reps. Sara Jacobs, Celeste Maloy and Don Beyer released discussion draft text of the SAFE AI Act, two weeks after their outline. It adds civil penalties, developer liability for reasonably foreseeable third-party injuries and whistleblower protections; the sponsors are seeking feedback before formal introduction.",
+ change:"The SAFE AI Act now shows “discussion draft (2 Dec 2026)” as its stage, with new notes on penalties, liability and whistleblowers.",src:[124],
+ apply(){setNode("safeai",{role:"Discussion draft text released 2 Dec 2026; not formally introduced"});
+  addNote("safeai","2 Dec 2026 draft: civil penalties, enhanced for knowing or willful violations; developer liability for reasonably foreseeable third-party injuries; whistleblower protections.",[124]);
+  addNote("safeai","Compliance checked by government-accredited third-party verifiers, with CAISI-assigned evaluators rotated under conflict-of-interest rules.",[124]);
+  addEdgeNote("safeai","claim","Analysis: the 2 Dec draft’s liability for foreseeable third-party injuries overlaps directly with the CLAIM draft.",[124,80]);
+  ST.safeai[1][0]=["Discussion draft text released 2 Dec 2026, after the 19 Nov outline; sponsors are still seeking feedback, and it has not been formally introduced.",[124,12]];}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -820,21 +873,21 @@ const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",youthai:"S",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
 const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
-guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
+guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (3 Dec 2026); on the Senate calendar",[126,63]],youthai:["Reported by Senate Commerce Committee (3 Dec 2026); on the Senate calendar",[125]],
 overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
-ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
+ndaa:["House passed its July version (H.R. 8800); new House and Senate text released 8 Dec 2026, floor votes pending",[104,129,130]],
 frontier:["Introduced (H.R. 9925, 23 Jul 2026); in committee",[23]],killswitch:["Introduced (23 Jul 2026); in committee",[98]],kennedybill:["Introduced in both chambers (Sep 2026); in committee",[86]],
 aire:["Introduced (S. 2938, 29 Sep 2025); in committee",[38]],secureai:["Introduced (S. 5061, Jul 2026); in committee",[79]],aiagent:["Introduced (Jul 2026); in committee",[77]],warnersafe:["Introduced (S. 5057, 21 Jul 2026); in committee",[78]],
 banasi:["Introduced in both chambers (Sep 2026); in committee",[7]],stoprogue:["Introduced (H.R. 10362, 14 Sep 2026); in committee",[101]],flaw:["Introduced (H.R. 9333, 18 Jun 2026); in committee",[89]],
 leadact:["Introduced (S. 2937, 29 Sep 2025); in committee",[39]],sandbox:["Introduced (S. 2750, Sep 2025); in committee",[34]],blade:["Introduced (S. 5252, 5 Aug 2026); in committee",[102]],
 kosa:["Introduced in the Senate (S. 1748); 76 co-sponsors",[67]],safekids:["Introduced (S. 4855, Jun 2026); in committee",[71]],
-gaia:["Not introduced: discussion draft (4 Jun 2026)",[22]],safeai:["Not introduced: outline only (19 Nov 2026)",[12,27]],claim:["Not introduced: discussion draft (7 Oct 2026)",[80]],
+gaia:["Not introduced: discussion draft (4 Jun 2026)",[22]],safeai:["Not introduced: discussion draft (2 Dec 2026)",[124]],claim:["Not introduced: discussion draft (7 Oct 2026)",[80]],
 aaaa:["Not introduced: announced (1 Oct 2026), no text yet",[82,83]],hcoai:["Not introduced: announced (28 Sep 2026)",[85,87]],blackburnbill:["Not introduced: discussion draft (18 Mar 2026)",[96]],
 recursive:["Not a bill: a proposal",[10]],aiuc:["Not a bill: a campaign framework",[7]],cantwellfw:["Not a bill: a framework of principles",[16]],wienerfw:["Not a bill: a policy agenda",[7]],thuneklob:["Not a bill: negotiations reported",[16]],warnerfw:["Not a bill: a package; its bills were introduced in July 2026",[77]],
 fliproduct:["Not federal: a model state bill",[70]],flichild:["Not federal: a model state bill",[59]]};
@@ -853,7 +906,7 @@ buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
-cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
+cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3,markey:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
 const BAND={top:{lead:180,cmte:470,mem:720,mem2:900,evt:1080},mid:1600,bot:2350};
@@ -866,7 +919,7 @@ frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontie
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
-guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
+guard:"kids",chatbotact:"kids",youthai:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
 const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
