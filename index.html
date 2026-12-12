@@ -247,7 +247,14 @@ const F={
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
-86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
+86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"],
+140:["Reuters via GSM Global News, “House Rejects Rule 197–224, Stalling Defense Bill and Its China Chip Curbs”","10 Dec 2026","https://gsmglobalnews.com/article/d20261210-ndaarule1.html"],
+141:["Chip Dispatch, “House Vote 197-224 Leaves China Chip Curbs Stranded in NDAA”","11 Dec 2026","https://chipdispatch.com/articles/house-vote-197-224-leaves-china-chip-curbs-stranded-in-ndaa"],
+142:["Axios, “Bipartisan AI safeguards jammed by Congress”","11 Dec 2026","https://www.axios.com/2026/12/11/bipartisan-ai-safeguards-jammed-by-congress"],
+143:["Government Executive, “Government shutdown averted after Senate passes stopgap funding bill”","11 Dec 2026","https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/"],
+144:["Data Phoenix, “Senate Democrats back proposal for a joint AI committee”","10 Dec 2026","https://dataphoenix.info/news/senate-democrats-advance-joint-ai-committee-proposal"],
+145:["Axios, “Exclusive: Support mounts for SAFE AI Act”","11 Dec 2026","https://www.axios.com/2026/12/11/exclusive-support-mounts-for-safe-ai-act"],
+146:["Wisevoter, “Kids Online Safety Act Awaits Senate Floor Vote”","4 Dec 2026","https://wisevoter.com/world/us/2026/12/04/kids-online-safety-act-s1748-senate-calendar"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -733,6 +740,7 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
  /* recent statements */
  nd("sanders")[7].push(["On 2 Dec 2026 declared AI a national emergency in a Senate floor speech and called for a pause on advanced AI; expected to reintroduce his superintelligence ban next year.",[112,123]]);
  nd("anthropic")[7].push(["30 Nov 2026: Anthropic delayed pretraining of its next models to January and set its own 14-day wait before a new frontier model can help build successors.",[113]]);
+ NODES.push(["slotkin","person","rsi","Sen. Elissa Slotkin","Senator Elissa Slotkin","D","U.S. Senator (D-MI)",[["Proposing a bicameral Joint Select Committee on AI; the incoming Senate Democratic caucus voted to advance it in December 2026.",[144]]]]);
  const jn=EDGES.find(e=>e.s==="jeffries"&&e.t==="ndaa");if(jn)jn.n.push(["30 Nov 2026: pushing for strong chip export restrictions in the NDAA.",[116]]);
 }
 /* ---------- NEWS UPDATES ----------
@@ -740,8 +748,35 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
    List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+const LAST_UPDATED="12 Dec 2026";
 const UPDATES=[
+{id:"u-ndaarule",iso:"2026-12-10",date:"10 Dec 2026",title:"House rejects NDAA rule 197–224, stalling chip export bills",
+ text:"The House voted 197 to 224 against the rule to bring up the FY2027 NDAA (paired with FISA Section 702 renewal), with 14 Republicans joining Democrats; the defeat also stalls the AI OVERWATCH, Chip Security and MATCH Act provisions in the bill. The stopgap funding bill the Senate cleared on 11 December runs through 19 March and leaves out the NDAA, which now needs separate votes before the 119th Congress ends.",
+ change:"The NDAA’s formal stage, status and notes, and the three chip bills’ outlooks, now show the failed 10 Dec rule vote; the lines from the chip bills to the NDAA read “in the NDAA text; stalled after 10 Dec House vote.”",src:[140,141,142,143],
+ apply(){addNote("ndaa","10 Dec 2026: the House rejected the rule for floor debate, 197 to 224, as 14 Republicans joined Democrats; reports tie the defections to Iran war-powers language, not the chip provisions.",[140,141]);
+  addNote("ndaa","11 Dec 2026: the stopgap funding bill (through 19 Mar 2027) left out the NDAA, which now needs separate votes before the new Congress convenes on 3 Jan 2027.",[143]);
+  addNote("ndaa","Sen. Jim Banks (R-IN), author of the AI OVERWATCH Act, said the bill is “not optional”; senators worry the AI provisions will be pushed into 2027.",[142]);
+  ST.ndaa[1].unshift(["Stalled: the House rejected the rule on 10 Dec 2026; leaders can rewrite the rule or the Senate can move first, but little time remains before the 119th Congress ends.",[140,141,143]]);
+  ["overwatch","chipsec","match"].forEach(b=>{setEdge(b,"ndaa",{l:"in the NDAA text; stalled after 10 Dec House vote"});addEdgeNote(b,"ndaa","10 Dec 2026: the House rejected the NDAA rule 197–224, so the chip provisions have not yet received a floor vote.",[140,141]);
+   ST[b][1].unshift(["Rides on the stalled NDAA after the House’s 197–224 rule vote on 10 Dec 2026; if the NDAA is not enacted before 3 Jan 2027, the bill dies and must be reintroduced.",[140,141]]);});}},
+{id:"u-slotkincmte",iso:"2026-12-10",date:"10 Dec 2026",title:"Senate Democrats vote to advance Sen. Slotkin’s joint AI committee proposal",
+ text:"Sen. Elissa Slotkin (D-MI) said the incoming Senate Democratic caucus voted to advance her proposal for an 18-member bicameral Joint Select Committee on AI (10 Democrats, 8 Republicans) through a change to the conference’s rules. It is an internal party step: creating the panel needs both chambers, and she hopes for Republican and House support by early January.",
+ change:"Added Sen. Elissa Slotkin with a support line to the proposed joint select committee, and a note on the caucus vote to the committee.",src:[144],
+ apply(){EDGES.push(E("slotkin","jointsel","support","caucus advanced her joint committee plan (10 Dec)",[["Her proposal: an 18-member House–Senate joint select committee (10 Democrats, 8 Republicans) that could draft legislation for faster consideration but not enact bills itself.",[144]]]));
+  addNote("jointsel","10 Dec 2026: the incoming Senate Democratic caucus voted to advance Sen. Slotkin’s proposal for a broader bicameral Joint Select Committee on AI; it still needs action by both chambers.",[144]);
+  addNote("jointsel","Analysis: Slotkin’s proposal covers AI broadly (economy, national security, cybersecurity, consumer protection), whereas CAP’s version would start with RSI only.",[144,8]);}},
+{id:"u-safeaicoalition",iso:"2026-12-11",date:"11 Dec 2026",title:"33 advocacy groups back the SAFE AI Act",
+ text:"Axios reports a letter from 33 groups, including Americans for Responsible Innovation, Encode, Common Sense Media and Public Citizen, urging incoming congressional leaders to pass the SAFE AI Act. Rep. Don Beyer told Axios the House Energy and Commerce Committee plans to take up AI policy by late January or early February.",
+ change:"Added notes to the SAFE AI Act, Rep. Don Beyer and the House Energy and Commerce Committee.",src:[145],
+ apply(){addNote("safeai","11 Dec 2026: 33 AI safety, child protection and consumer groups wrote to incoming congressional leaders urging passage.",[145]);
+  ST.safeai[1].push(["Rep. Beyer expects House Energy and Commerce to take up AI policy by late January or early February 2027.",[145]]);
+  addNote("beyer","Told Axios (11 Dec 2026) that Energy and Commerce plans to take up AI policy by late January or early February.",[145]);
+  addNote("houseec","Expected to take up AI policy by late January or early February 2027, per Rep. Beyer.",[145]);}},
+{id:"u-kosacal",iso:"2026-12-03",date:"3 Dec 2026",title:"Kids Online Safety Act placed on the Senate calendar",
+ text:"The Senate version of KOSA (S. 1748) was placed on the Senate Legislative Calendar on 3 December with 77 co-sponsors. No floor vote is scheduled, and passage would need 60 votes for cloture.",
+ change:"Updated KOSA’s stage and co-sponsor count.",src:[146],
+ apply(){setNode("kosa",{role:"Senate version keeps a \u201cduty of care\u201d; 77 co-sponsors; on the Senate calendar"});
+  addNote("kosa","3 Dec 2026: placed on the Senate Legislative Calendar with 77 co-sponsors (34 Democrats, 42 Republicans, 1 independent); no floor vote scheduled.",[146]);}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -828,12 +863,12 @@ fliproduct:"ST",flichild:"ST"};
 const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
 overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
-ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
+ndaa:["House passed its version (H.R. 8800); House rejected the rule for floor debate on the final text, 197–224 (10 Dec 2026)",[104,140,141]],
 frontier:["Introduced (H.R. 9925, 23 Jul 2026); in committee",[23]],killswitch:["Introduced (23 Jul 2026); in committee",[98]],kennedybill:["Introduced in both chambers (Sep 2026); in committee",[86]],
 aire:["Introduced (S. 2938, 29 Sep 2025); in committee",[38]],secureai:["Introduced (S. 5061, Jul 2026); in committee",[79]],aiagent:["Introduced (Jul 2026); in committee",[77]],warnersafe:["Introduced (S. 5057, 21 Jul 2026); in committee",[78]],
 banasi:["Introduced in both chambers (Sep 2026); in committee",[7]],stoprogue:["Introduced (H.R. 10362, 14 Sep 2026); in committee",[101]],flaw:["Introduced (H.R. 9333, 18 Jun 2026); in committee",[89]],
 leadact:["Introduced (S. 2937, 29 Sep 2025); in committee",[39]],sandbox:["Introduced (S. 2750, Sep 2025); in committee",[34]],blade:["Introduced (S. 5252, 5 Aug 2026); in committee",[102]],
-kosa:["Introduced in the Senate (S. 1748); 76 co-sponsors",[67]],safekids:["Introduced (S. 4855, Jun 2026); in committee",[71]],
+kosa:["On the Senate calendar (S. 1748, 3 Dec 2026); 77 co-sponsors; no floor vote scheduled",[146]],safekids:["Introduced (S. 4855, Jun 2026); in committee",[71]],
 gaia:["Not introduced: discussion draft (4 Jun 2026)",[22]],safeai:["Not introduced: outline only (19 Nov 2026)",[12,27]],claim:["Not introduced: discussion draft (7 Oct 2026)",[80]],
 aaaa:["Not introduced: announced (1 Oct 2026), no text yet",[82,83]],hcoai:["Not introduced: announced (28 Sep 2026)",[85,87]],blackburnbill:["Not introduced: discussion draft (18 Mar 2026)",[96]],
 recursive:["Not a bill: a proposal",[10]],aiuc:["Not a bill: a campaign framework",[7]],cantwellfw:["Not a bill: a framework of principles",[16]],wienerfw:["Not a bill: a policy agenda",[7]],thuneklob:["Not a bill: negotiations reported",[16]],warnerfw:["Not a bill: a package; its bills were introduced in July 2026",[77]],
@@ -852,7 +887,7 @@ function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Obj
 buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
-cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
+slotkin:3,cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
 cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
