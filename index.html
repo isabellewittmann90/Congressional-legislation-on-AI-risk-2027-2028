@@ -246,6 +246,13 @@ const F={
 121:["The Hill, “Live updates: Jensen Huang takes fire at tense Senate Banking hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6255842-live-updates-trump-jensen-huang-senate/"],
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
+147:["Matt Gonzales, TechRepublic, “Microsoft Calls for Government Safety Tests Before Top AI Models Launch”","8 Dec 2026","https://www.techrepublic.com/article/news-microsoft-ai-safety-government-testing/"],
+148:["Aminu Abdullahi, eSecurity Planet, “Microsoft Urges Congress to Pass AI Safety Legislation in Early 2027”","9 Dec 2026","https://www.esecurityplanet.com/artificial-intelligence/news-microsoft-ai-safety-legislation-frontier-models/"],
+149:["John Chen, Crypto Briefing, “Gottheimer and Moolenaar introduce TRACE Act to require identity checks on open-source AI platforms”","9 Dec 2026","https://cryptobriefing.com/trace-act-open-source-ai-identity-verification/"],
+150:["ID Tech, “TRACE Act Would Require AI Model Platforms to Collect IDs From Uploaders and Register Downloaders”","11 Dec 2026","https://idtechwire.com/trace-act-would-require-ai-model-platforms-to-collect-ids-from-uploaders-and-register-downloaders/"],
+151:["Avani Kalra and Chase Pellegrini de Paur, The Washington Sun (NOTUS), “Senate Democrats’ AI Proposal Lands With a Thud”","11 Dec 2026","https://www.washingtonsun.com/congress/senate-democrats-ai-proposal-lands-with-a-thud"],
+152:["Ana-Maria Stanciuc, The Next Web, “Senate Democrats back a joint AI committee, but the House is cool on it”","11 Dec 2026","https://thenextweb.com/news/joint-ai-committee-senate-democrats-slotkin-house"],
+153:["Fox News Digital via Jammin 99.9, “Mom who lost son to AI sextortion calls out Congress as child safety bill stalls”","14 Dec 2026","https://www.jammin999fm.com/2026/12/14/mom-who-lost-son-to-ai-sextortion-calls-out-congress-as-child-safety-bill-stalls/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
 86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
 };
@@ -739,9 +746,49 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    Maintainer notes: each entry is a dated development. Its apply() edits the map data
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
-   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change.
+   New nodes inside apply() use addNode(...); new bills also need entries in CHAMBER, STAGE and HOME below, and new members in TIER. */
+const LAST_UPDATED="14 Dec 2026";
 const UPDATES=[
+{id:"u-kosapaul",iso:"2026-12-14",date:"14 Dec 2026",title:"Kids Online Safety Act still stalled after Sen. Rand Paul’s objection",
+ text:"Fox News Digital reports KOSA still awaits Senate passage with weeks left in the 119th Congress, after Sen. Rand Paul objected on 18 Nov to Sen. Marsha Blackburn’s request to pass it by unanimous consent, arguing its duty of care could lead to censorship. A mother whose son died after a sextortion scheme criticized Congress for the delay.",
+ change:"Added an opposition line from Sen. Rand Paul to KOSA, and notes on the 18 Nov objection to KOSA, Sen. Paul and Sen. Blackburn’s sponsor line.",src:[153],
+ apply(){EDGES.push(E("paul","kosa","oppose","objected to unanimous consent (18 Nov)",[["Objected on 18 Nov 2026 when Sen. Blackburn sought to pass KOSA by unanimous consent; he argued the duty of care could lead to censorship.",[153]]]));
+  addNote("kosa","18 Nov 2026: Sen. Rand Paul objected to passing it by unanimous consent; as of 14 Dec it still awaited Senate passage with weeks left in the 119th Congress.",[153]);
+  addNote("paul","Objected on 18 Nov 2026 to passing KOSA by unanimous consent, citing censorship concerns about its duty of care.",[153]);
+  addEdgeNote("blackburn","kosa","Sought unanimous consent to pass it on 18 Nov 2026; Sen. Paul objected.",[153]);
+  ST.kosa[1].unshift(["Sen. Paul blocked a unanimous-consent request on 18 Nov 2026; unless the Senate passes it before the 119th Congress ends, it dies and must be reintroduced.",[153]]);}},
+{id:"u-jointreaction",iso:"2026-12-11",date:"11 Dec 2026",title:"House leaders cool to the Senate Democrats’ joint AI committee plan",
+ text:"After Senate Democrats backed Sen. Elissa Slotkin’s proposal for a bicameral Joint Select Committee on AI, Rep. Hakeem Jeffries said House Democrats would discuss the best path after taking the majority on 3 January, and Rep. Ted Lieu said no one had talked to him about it. Sen. Josh Hawley called the plan too bureaucratic; Microsoft’s Brad Smith called it a possible first step.",
+ change:"Added notes to the proposed joint committee, Rep. Jeffries and Rep. Lieu; new lines show Sen. Hawley’s opposition and Microsoft’s support.",src:[151,152],
+ apply(){setNode("jointsel",{role:"Proposed by the Center for American Progress; a broader version from Sen. Elissa Slotkin was backed by Senate Democrats in December 2026"});
+  addNote("jointsel","Dec 2026: Senate Democrats backed in caucus Sen. Elissa Slotkin’s proposal for a broader bicameral Joint Select Committee on AI. Creating it needs both chambers; House Democrats and Senate Republicans had not signed on as of 11 Dec.",[151,152]);
+  addNote("jeffries","11 Dec 2026: on Sen. Slotkin’s joint AI committee, said House Democrats would decide the “best path forward” after taking the majority on 3 Jan.",[151]);
+  addNote("lieu","11 Dec 2026: said he learned of the Senate joint AI committee proposal from press reports and no one had talked to him about it.",[151]);
+  EDGES.push(E("hawley","jointsel","oppose","called it too bureaucratic (11 Dec)",[["Said a better step would be a commitment to “put AI bills on the floor and vote on them.”",[152]]]),
+   E("microsoft","jointsel","support","Smith: could be an important first step",[["Brad Smith posted that a joint AI committee could be an important first step toward binding federal safety standards.",[151,152]]]));}},
+{id:"u-trace",iso:"2026-12-09",date:"9 Dec 2026",title:"Reps. Josh Gottheimer and John Moolenaar introduce the TRACE Act",
+ text:"The bipartisan bill would require platforms that distribute AI models, such as Hugging Face and GitHub, to verify the identity of people who upload or download covered AI models, agents and hacking tools tied to foreign adversaries, with the Commerce Secretary setting which models are covered. Platforms could face fines of up to $50,000 per violation.",
+ change:"Added the TRACE Act and Rep. John Moolenaar, with sponsor lines from him and Rep. Josh Gottheimer and a related line from Microsoft.",src:[149,150],
+ apply(){addNode(["trace","bill","natsec","TRACE Act (Reps. Gottheimer and Moolenaar)","TRACE Act","","Introduced in the House 9 Dec 2026 by Reps. Josh Gottheimer and John Moolenaar",[
+   ["Would require platforms such as Hugging Face and GitHub to collect identity information from people who upload or download covered AI models, agents and hacking tools linked to a “foreign entity of concern.”",[149,150]],
+   ["The Commerce Secretary would set which foundation models are covered, including by a size threshold, and would have one year to implement the rules.",[150]],
+   ["Limits use of the collected data and caps fines at $50,000 per violation for platforms and $10,000 for users who knowingly give false information.",[150]]]]);
+  addNode(["moolenaar","person","natsec","Rep. John Moolenaar","Representative John Moolenaar","R","U.S. Representative (R-MI); Chair, House Select Committee on China",[["Co-introduced the TRACE Act with Rep. Josh Gottheimer on 9 Dec 2026.",[149,150]],["With Gottheimer, introduced the Cloud Security Act in June 2026.",[149]]]]);
+  EDGES.push(E("gottheimer","trace","sponsor","co-introduced (9 Dec)",[["",[149,150]]]),E("moolenaar","trace","sponsor","co-introduced (9 Dec)",[["",[149,150]]]),
+   E("gottheimer","moolenaar","collab","bipartisan partners",[["TRACE Act (Dec 2026) and Cloud Security Act (June 2026).",[149]]]),
+   E("microsoft","trace","related","both seek identity checks for AI access",[["Crypto Briefing notes Brad Smith called for risk-based identity checks a day earlier; Microsoft owns GitHub, one of the platforms the bill names.",[149]]]));
+  addNote("gottheimer","9 Dec 2026: introduced the TRACE Act with Rep. John Moolenaar.",[149]);
+  Object.assign(ST,{trace:["dies",[["Introduced on 9 Dec 2026, weeks before the 119th Congress ends; it dies then unless reintroduced, and no reintroduction plans have been reported.",[149,150]],["Analysis: a bill introduced this late usually serves as a marker for the next Congress, so reintroduction in the 120th is plausible.",[149]]]]});}},
+{id:"u-microsoft",iso:"2026-12-08",date:"8 Dec 2026",title:"Microsoft asks Congress for an AI safety law in the first half of 2027",
+ text:"In a blog post and policy paper, Microsoft President Brad Smith urged Congress to pass bipartisan AI safety legislation in the first half of 2027. The plan calls for mandatory government testing of the most advanced models before release, legal authority to halt or delay dangerous releases, know-your-customer checks for cloud compute, faster incident reporting and bans on AI built to break encryption or improve itself without human oversight.",
+ change:"Added Microsoft (President Brad Smith) with its five-point plan.",src:[147,148],
+ apply(){addNode(["microsoft","ind","ind","Microsoft (President Brad Smith)","Microsoft — President and Vice Chair Brad Smith","","AI developer and cloud provider",[
+   ["8 Dec 2026: urged Congress to pass bipartisan AI safety legislation in the first half of 2027.",[147,148]],
+   ["Five steps: legal limits on the most dangerous capabilities, government testing of frontier models, know-your-customer duties for cloud providers, incident readiness and international cooperation.",[148]],
+   ["Wants government testing before the most advanced models go public, with authority to halt or delay a release deemed too dangerous.",[148]],
+   ["Proposes reporting critical frontier AI incidents to the government within 72 hours.",[147]],
+   ["Analysis: its call for mandatory pre-release testing goes further than the voluntary White House Accord on Super Intelligence.",[148,111]]]]);}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -817,15 +864,16 @@ const addNote=(id,t,s)=>byId[id].notes.push([t,s]);
 const findEdge=(a,b)=>EDGES.find(e=>e.s===a&&e.t===b);
 const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
 const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
+const addNode=a=>{NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]};nodes.push(n);byId[n.id]=n};
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={trace:"H",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
-const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
+const STAGE={trace:["Introduced in the House (9 Dec 2026); no bill number reported",[149,150]],kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
 overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
 ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
@@ -851,7 +899,7 @@ let edges=[];
 function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Object.assign(e,{i,a:byId[e.s],b:byId[e.t]}))}
 buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
-const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
+const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,moolenaar:2,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
 cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
@@ -861,14 +909,14 @@ const COL={house:850,senate:2150,exec:3400};
 const ISSUE={frameworks:400,frontier:1100,rsi:1750,agents:2400,chips:3050,kids:3750};
 const ISSUE_NAME={frameworks:"Frameworks & preemption",frontier:"Frontier AI safety",rsi:"RSI & superintelligence",agents:"Agents, security & liability",chips:"Chips & national security",kids:"Children & harmful content"};
 /* each bill or framework has one home group (its main purpose) ... */
-const HOME={gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
+const HOME={trace:"chips",gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
 frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
 guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
-const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
+const ALSO={trace:["agents"],gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
