@@ -247,7 +247,15 @@ const F={
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
-86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
+86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"],
+154:["PYMNTS, “Senate Bill Would Give Washington Power to Pause Frontier AI Models”","14 Dec 2026","https://www.pymnts.com/news/artificial-intelligence/2026/senate-bill-would-give-washington-power-to-pause-frontier-ai-models/"],
+155:["Crypto Briefing (John Chen), “Bipartisan Senate bill would let Commerce halt risky frontier AI work for up to 30 days”","14 Dec 2026","https://cryptobriefing.com/senate-bill-commerce-halt-frontier-ai/"],
+156:["AI Chat Daily (Jaeden Schafer), “Senators Banks and Kim introduce Frontier Model Visibility Act for top AI labs”","14 Dec 2026","https://www.aichatdaily.com/ai-security/senators-banks-kim-introduce-frontier-model-visibility-act"],
+157:["Office of Rep. Sam Liccardo, “Bipartisan Coalition Introduces the International AI Safety Act”","14 Dec 2026","https://liccardo.house.gov/media/press-releases/bipartisan-coalition-introduces-international-ai-safety-act"],
+158:["ABC News, “House again fails to advance crucial defense spending bill”","15 Dec 2026","https://abcnews.com/Politics/house-fails-advance-crucial-defense-spending-bill/story?id=138957136"],
+159:["Daily Caller News Foundation, “House’s Attempt To Advance Major Defense Bill Fails”","15 Dec 2026","https://dailycallernewsfoundation.org/2026/12/15/houses-attempt-to-advance-major-defense-bill-fails/"],
+160:["Akin Gump, “White House Issues New Cybersecurity Memorandum Addressing AI-Enabled Threats”","15 Dec 2026","https://www.akingump.com/en/insights/alerts/white-house-issues-new-cybersecurity-memorandum-addressing-ai-enabled-threats"],
+161:["Federal News Network via Maryland Matters, “Trump directs agencies to take fast action on cyber gaps in response to AI threats”","14 Dec 2026","https://marylandmatters.org/2026/12/14/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -739,9 +747,64 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    Maintainer notes: each entry is a dated development. Its apply() edits the map data
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
-   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change.
+   New nodes inside apply() use addNode(...); new bills also need entries in CHAMBER, STAGE and HOME below, and new members in TIER. */
+const LAST_UPDATED="16 Dec 2026";
 const UPDATES=[
+{id:"u-ndaa1215",iso:"2026-12-15",date:"15 Dec 2026",title:"House again fails to advance the FY2027 NDAA",
+ text:"The House rejected the rule for the FY2027 NDAA 212 to 216, its second failed procedural vote on the bill in a week; four Republicans joined all Democrats present, who object that the bill lacks limits on military operations in Iran. ABC News reports this makes it more likely Congress leaves for the holidays with no defense bill enacted, which would leave the chip export provisions attached to it unresolved.",
+ change:"The NDAA’s notes and status now record the 15 Dec failed rule vote; the chip bills riding on it carry the same caveat.",src:[158,159],
+ apply(){addNote("ndaa","15 Dec 2026: the House rejected the rule to bring up the bill, 212–216 — its second failed procedural vote in a week.",[158,159]);
+  addNote("ndaa","Democrats objected to the lack of limits on operations in Iran; four Republicans also voted no.",[158,159]);
+  ST.ndaa[1].push(["15 Dec 2026: a second failed House rule vote makes it more likely Congress leaves for the holidays without enacting the bill (ABC News).",[158]]);
+  ["overwatch","chipsec","match"].forEach(b=>ST[b][1].push(["Their vehicle, the FY2027 NDAA, failed a House rule vote again on 15 Dec 2026; if the NDAA is not enacted before the 119th Congress ends, these bills die and must be reintroduced.",[158]]));}},
+{id:"u-fmva",iso:"2026-12-14",date:"14 Dec 2026",title:"Sens. Jim Banks and Andy Kim introduce the Frontier Model Visibility Act",
+ text:"The bipartisan bill would require the largest closed-model AI developers to report to the Commerce Department at least quarterly and to notify it within 72 hours of an acute national security risk. Commerce could examine developers and issue temporary cease-and-desist orders of up to 30 days; open-weight models are excluded.",
+ change:"Added the Frontier Model Visibility Act and Sens. Jim Banks (R-IN) and Andy Kim (D-NJ), with sponsor lines and links to Commerce, the AI OVERWATCH Act and the FRONTIER Act.",src:[154,155,156],
+ apply(){addNode(["banks","person","natsec","Sen. Jim Banks","Senator Jim Banks","R","U.S. Senator (R-IN)",[["Senate sponsor of the AI OVERWATCH Act (S. 4456); says he secured it in the Senate’s FY2027 NDAA.",[99,91]],["Introduced the Frontier Model Visibility Act with Sen. Andy Kim on 14 Dec 2026.",[154,156]]]]);
+  addNode(["akim","person","core","Sen. Andy Kim","Senator Andy Kim","D","U.S. Senator (D-NJ)",[["Introduced the Frontier Model Visibility Act with Sen. Jim Banks on 14 Dec 2026.",[154,156]]]]);
+  addNode(["fmva","bill","core","Frontier Model Visibility Act","Frontier Model Visibility Act","","Introduced 14 Dec 2026 by Sens. Jim Banks and Andy Kim; no bill number reported",[
+   ["Covers closed-model developers with at least $500 million in annual revenue or $1 billion a year spent on frontier model development; open-weight models are excluded.",[154,156]],
+   ["Covered developers report to Commerce at least quarterly on cybersecurity, insider threats, incident response and model evaluations.",[155,156]],
+   ["Developers must notify Commerce within 72 hours of an acute national security risk; Commerce then alerts congressional committees within 48 hours.",[154,155]],
+   ["Commerce may run targeted examinations and issue temporary cease-and-desist orders, each lasting up to 30 days, which could halt a model’s testing or rollout.",[156,155]],
+   ["Reports differ on judicial review: one says each order is reviewable, another says renewals are.",[155,156]],
+   ["Recognizes existing voluntary testing programs; eight groups, including Encode AI and the Institute for Progress, endorse it.",[155,156]]]]);
+  EDGES.push(E("banks","fmva","sponsor","co-lead",[["",[154,156]]]),E("akim","fmva","sponsor","co-lead",[["",[154,156]]]),
+   E("banks","akim","collab","bipartisan partners",[["Frontier Model Visibility Act.",[154]]]),
+   E("banks","overwatch","sponsor","Senate sponsor (S. 4456)",[["",[99,91]]]),
+   E("fmva","commerce","related","gives reporting and halt powers to",[["Commerce receives reports and may issue temporary cease-and-desist orders of up to 30 days.",[154,156]]]),
+   E("fmva","frontier","related","similar Commerce emergency power (analysis)",[["Analysis: both would let the Commerce Department suspend or restrict a frontier model in an emergency; the Senate bill is narrower, centered on national security reporting.",[7,154]]]),
+   E("fmva","eo14409","related","builds on voluntary testing",[["The bill explicitly recognizes existing voluntary testing programs.",[155]]]));}},
+{id:"u-intlsafety",iso:"2026-12-14",date:"14 Dec 2026",title:"Bipartisan International AI Safety Act introduced in the House",
+ text:"Reps. Sam Liccardo, Nathaniel Moran, Kevin Kiley and Yassamin Ansari introduced a bill directing the State Department to seek U.S.–China talks on verifiable frontier AI safeguards and a direct government hotline for AI incidents. It would also authorize $20 million for CAISI to develop common testing and verification standards.",
+ change:"Added the International AI Safety Act and Reps. Sam Liccardo, Kevin Kiley and Yassamin Ansari, with sponsor lines (including Rep. Moran) and links to CAISI and the BLADE Act.",src:[157],
+ apply(){addNode(["liccardo","person","rsi","Rep. Sam Liccardo","Representative Sam Liccardo","D","U.S. Representative (D-CA)",[["Lead sponsor of the International AI Safety Act, introduced 14 Dec 2026 with Rep. Nathaniel Moran as co-lead.",[157]],["Floated the U.S.–China framework with Rep. Kevin Kiley in September 2026.",[157]]]]);
+  addNode(["kiley","person","rsi","Rep. Kevin Kiley","Representative Kevin Kiley","I","U.S. Representative (I-CA, as listed by Rep. Liccardo’s office)",[["Co-sponsor of the International AI Safety Act.",[157]]]]);
+  addNode(["ansari","person","rsi","Rep. Yassamin Ansari","Representative Yassamin Ansari","D","U.S. Representative (D-AZ-03)",[["Co-sponsor of the International AI Safety Act.",[157]]]]);
+  addNode(["intlsafety","bill","rsi","International AI Safety Act","International AI Safety Act","","Introduced 14 Dec 2026 by Reps. Sam Liccardo, Nathaniel Moran, Kevin Kiley and Yassamin Ansari; no bill number reported",[
+   ["Directs the State Department to seek engagement with China on model testing, third-party auditing, incident reporting and compliance verification.",[157]],
+   ["Focuses on loss of control and alignment failures, AI-enabled chemical, biological, radiological and nuclear threats, and major cyber risks.",[157]],
+   ["Creates a direct U.S.–China government hotline for critical AI incidents.",[157]],
+   ["Lets U.S. experts engage Chinese counterparts under State registration and observation, without sharing proprietary or distillation-enabling information.",[157]],
+   ["Authorizes $20 million for CAISI for common testing, evaluation and verification standards; State and Commerce must update Congress monthly.",[157]]]]);
+  addNote("moran","Co-leads the International AI Safety Act with Rep. Sam Liccardo (14 Dec 2026).",[157]);
+  EDGES.push(E("liccardo","intlsafety","sponsor","lead sponsor",[["",[157]]]),E("moran","intlsafety","sponsor","co-lead",[["",[157]]]),
+   E("kiley","intlsafety","sponsor","co-sponsor",[["",[157]]]),E("ansari","intlsafety","sponsor","co-sponsor",[["",[157]]]),
+   E("liccardo","moran","collab","bipartisan partners",[["International AI Safety Act.",[157]]]),
+   E("intlsafety","caisi","related","$20M for common testing standards",[["",[157]]]),
+   E("intlsafety","blade","related","shared: protection against distillation (analysis)",[["Analysis: both address foreign model distillation; the House bill directs State to pursue protections in talks, while BLADE targets the entities behind it.",[157,102]]]),
+   E("fli","intlsafety","related","FLI urges U.S.–China verification (analysis)",[["Analysis: FLI has called for investment in hardware verification to enable a U.S.–China AI deal, the same aim as the bill’s verifiable safeguards.",[5,157]]]));}},
+{id:"u-nspm19",iso:"2026-12-11",date:"11 Dec 2026",title:"White House orders agencies to use AI against cyber weak spots (NSPM-19)",
+ text:"President Trump issued National Security Presidential Memorandum 19, directing federal agencies to use AI tools to find and fix weaknesses in internet-facing systems, with deadlines from 15 days to 12 months. Federal News Network reports it does not say how the upgrades will be funded.",
+ change:"Added NSPM-19 to the executive branch, signed by the White House and tasking DHS’s cybersecurity agency.",src:[160,161],
+ apply(){addNode(["nspm19","exec","exec","NSPM-19 (AI-era federal cybersecurity memo)","National Security Presidential Memorandum 19 (NSPM-19) on AI-enabled cyber threats","","Issued 11 Dec 2026",[
+   ["Directs agencies to use AI tools to inventory and fix weaknesses in internet-facing IT and operational-technology systems.",[160,161]],
+   ["Deadlines run from 15 days (name a responsible official) to 12 months (retire or replace end-of-life systems, subject to funding).",[160]],
+   ["CISA is to run outreach on secure AI test environments within 60 days.",[160,161]],
+   ["Follows increased congressional scrutiny of AI-enabled cyber threats; it provides no new funding for the upgrades.",[160,161]]]]);
+  EDGES.push(E("wh","nspm19","sponsor","issued 11 Dec 2026",[["",[160]]]),
+   E("nspm19","dhs","related","tasks CISA",[["CISA leads outreach and works on the system-replacement plan.",[160,161]]]));}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -796,6 +859,8 @@ blade:["enact",[["Circulated for the FY2027 NDAA; if left out, it dies with the 
 ndaa:["enact",[["A must-pass bill; Brownstein expects the lame duck to act only on must-pass measures like this.",[16]],["Final House–Senate text not yet agreed; whether chip provisions are included is unsettled.",[25]]]]
 };
 Object.assign(ST,{
+fmva:["dies",[["Introduced 14 Dec 2026, weeks before the 119th Congress ends, so it dies unless reintroduced; no reintroduction plans reported yet.",[154,156]],["Analysis: introduced this late, it reads as a marker for the 120th Congress; both sponsors return in January.",[154]]]],
+intlsafety:["dies",[["Introduced 14 Dec 2026, weeks before the 119th Congress ends, so it dies unless reintroduced; no reintroduction plans reported yet.",[157]],["Analysis: its sponsors all return in the 120th Congress, so reintroduction is plausible.",[157]]]],
 kennedybill:["dies",[["Introduced September 2026; dies when the 119th Congress ends unless reintroduced. No reintroduction plans reported.",[37]]]],
 aire:["dies",[["Introduced September 2025; dies when the 119th Congress ends unless reintroduced. No reintroduction plans reported.",[38]]]],
 leadact:["changed",[["Dies when the 119th Congress ends; its Democratic lead, Sen. Durbin, is not returning, so any reintroduction would need a new partner.",[39,28]]]],
@@ -817,18 +882,19 @@ const addNote=(id,t,s)=>byId[id].notes.push([t,s]);
 const findEdge=(a,b)=>EDGES.find(e=>e.s===a&&e.t===b);
 const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
 const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
+const addNode=a=>{NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]};nodes.push(n);byId[n.id]=n};
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={intlsafety:"H",fmva:"S",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
-const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
+const STAGE={fmva:["Introduced in the Senate (14 Dec 2026); no bill number reported",[154,156]],intlsafety:["Introduced in the House (14 Dec 2026); no bill number reported",[157]],kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
 overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
-ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
+ndaa:["House passed its version (H.R. 8800); the House rejected a rule for the final bill on 15 Dec 2026",[104,158]],
 frontier:["Introduced (H.R. 9925, 23 Jul 2026); in committee",[23]],killswitch:["Introduced (23 Jul 2026); in committee",[98]],kennedybill:["Introduced in both chambers (Sep 2026); in committee",[86]],
 aire:["Introduced (S. 2938, 29 Sep 2025); in committee",[38]],secureai:["Introduced (S. 5061, Jul 2026); in committee",[79]],aiagent:["Introduced (Jul 2026); in committee",[77]],warnersafe:["Introduced (S. 5057, 21 Jul 2026); in committee",[78]],
 banasi:["Introduced in both chambers (Sep 2026); in committee",[7]],stoprogue:["Introduced (H.R. 10362, 14 Sep 2026); in committee",[101]],flaw:["Introduced (H.R. 9333, 18 Jun 2026); in committee",[89]],
@@ -852,6 +918,7 @@ function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Obj
 buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
+banks:3,akim:3,liccardo:4,kiley:4,ansari:4,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
 cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
@@ -861,14 +928,14 @@ const COL={house:850,senate:2150,exec:3400};
 const ISSUE={frameworks:400,frontier:1100,rsi:1750,agents:2400,chips:3050,kids:3750};
 const ISSUE_NAME={frameworks:"Frameworks & preemption",frontier:"Frontier AI safety",rsi:"RSI & superintelligence",agents:"Agents, security & liability",chips:"Chips & national security",kids:"Children & harmful content"};
 /* each bill or framework has one home group (its main purpose) ... */
-const HOME={gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
+const HOME={fmva:"frontier",intlsafety:"frontier",gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
 frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
 guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
-const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
+const ALSO={fmva:["chips"],intlsafety:["rsi","chips"],gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
