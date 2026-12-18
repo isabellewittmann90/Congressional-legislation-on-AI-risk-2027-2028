@@ -247,7 +247,15 @@ const F={
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
-86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
+86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"],
+162:["Roll Call, “NDAA is knocked down again in the House”","17 Dec 2026","https://www.rollcall.com/2026/12/17/ndaa-is-knocked-down-again-in-the-house"],
+163:["The Hill (via Yahoo News), “Senate scrambles to save NDAA after House’s triple flop”","17 Dec 2026","https://www.yahoo.com/news/politics/articles/senate-scrambles-save-ndaa-house-222949594.html"],
+164:["Senate Democrats, “Leader Schumer Announces Committee Chairmanships For The 120th Congress”","16 Dec 2026","https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress"],
+165:["Office of the Democratic Leader, “Speaker-Designate Jeffries, House Democratic Commission on AI and the Innovation Economy Release AI Bill of Rights”","16 Dec 2026","https://democraticleader.house.gov/media/press-releases/speaker-designate-jeffries-house-democratic-commission-ai-and-innovation"],
+166:["Roll Call, “Jeffries unveils Democrats’ AI ‘bill of rights’ framework”","16 Dec 2026","https://www.rollcall.com/2026/12/16/jeffries-unveils-democrats-ai-bill-of-rights-framework"],
+167:["Broadband Breakfast, “Rep. Ted Lieu Carries an AI Kill Switch Bill Into House Democratic Leadership”","26 Nov 2026","https://broadbandbreakfast.com/rep-ted-lieu-carries-an-ai-kill-switch-bill-into-house-democratic-leadership/"],
+168:["Al Jazeera, “US states seek moratorium on AI development without safeguards”","16 Dec 2026","https://www.aljazeera.com/news/2026/12/16/us-states-seek-moratorium-on-ai-development-without-safeguards"],
+169:["Future of Life Institute, “AI Safety Index — Winter 2026”","Dec 2026","https://futureoflife.org/ai-safety-index-winter-2026/"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -739,9 +747,58 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    Maintainer notes: each entry is a dated development. Its apply() edits the map data
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
-   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change.
+   New nodes inside apply() use addNode(...); new bills also need entries in CHAMBER, STAGE and HOME below, and new members in TIER. */
+const LAST_UPDATED="18 Dec 2026";
 const UPDATES=[
+
+{id:"u-ndaa-fail3",iso:"2026-12-16",date:"16 Dec 2026",title:"House rejects the NDAA a third time",
+ text:"The House failed to pass the FY2027 NDAA under suspension of the rules on 16 December, 205 to 216, its third failed vote on the bill this month. The Senate had not scheduled a vote as of 17 December; Roll Call reports that if no NDAA clears, the decision passes to the 120th Congress.",
+ change:"Notes added to the NDAA, including its status in the 120th Congress.",src:[162,163],
+ apply(){addNote("ndaa","16 Dec 2026: failed in the House 205–216 under suspension of the rules, the third failed House vote this month. The Senate had not scheduled a vote as of 17 Dec.",[162,163]);
+  addNote("ndaa","Fallbacks reported: a slimmed-down NDAA, or leaving the bill to the 120th Congress.",[162,163]);
+  ST.ndaa[1].unshift(["After three failed House votes in December, enactment before 3 January is uncertain; if no NDAA clears, the 120th Congress decides.",[162]]);}},
+{id:"u-chairs",iso:"2026-12-16",date:"16 Dec 2026",title:"Senate Democrats name committee chairs for the 120th Congress",
+ text:"Leader Chuck Schumer announced Democratic committee chairs after caucus elections, including Sen. Maria Cantwell (Commerce), Sen. Elizabeth Warren (Banking), Sen. Mark Warner (Intelligence), Sen. Jack Reed (Armed Services), Sen. Sheldon Whitehouse (Judiciary), Sen. Maggie Hassan (Homeland Security) and Sen. Bernie Sanders (HELP).",
+ change:"Titles updated for Sens. Cantwell, Warren, Warner, Reed, Sanders, Wyden, Coons and Blumenthal (now shown as committee chairs); notes added to the Commerce, Intelligence and Banking committees.",src:[164],
+ apply(){const c="Chair-designate for the 120th Congress, ";
+  setNode("cantwell",{role:"U.S. Senator (D-WA); "+c+"Senate Committee on Commerce, Science, and Transportation"});
+  setNode("warren",{role:"U.S. Senator (D-MA); "+c+"Senate Committee on Banking, Housing, and Urban Affairs"});
+  setNode("warner",{role:"U.S. Senator (D-VA); "+c+"Senate Select Committee on Intelligence"});
+  setNode("reed",{role:"U.S. Senator (D-RI); "+c+"Senate Committee on Armed Services"});
+  setNode("sanders",{role:"U.S. Senator (I-VT); "+c+"Senate Committee on Health, Education, Labor, and Pensions"});
+  setNode("wyden",{role:"U.S. Senator (D-OR); "+c+"Senate Committee on Finance"});
+  setNode("coons",{role:"U.S. Senator (D-DE); "+c+"Senate Committee on Foreign Relations"});
+  setNode("blumenthal",{role:"U.S. Senator (D-CT); "+c+"Senate Committee on Veterans’ Affairs"});
+  addNote("sencom","Sen. Maria Cantwell named chair for the 120th Congress on 16 Dec 2026.",[164]);
+  addNote("senintel","Sen. Mark Warner named chair for the 120th Congress on 16 Dec 2026.",[164]);
+  addNote("senbank","Sen. Elizabeth Warren named chair for the 120th Congress on 16 Dec 2026.",[164]);
+  addNote("reed","Analysis: as Armed Services chair from January, he would lead the Senate side of any NDAA left to the 120th Congress.",[164,162]);}},
+{id:"u-aibor",iso:"2026-12-16",date:"16 Dec 2026",title:"House Democrats release an AI Bill of Rights",
+ text:"Speaker-designate Hakeem Jeffries and the House Democratic Commission on AI and the Innovation Economy released a 10-point AI Bill of Rights, to be voted on as a House resolution early in the 120th Congress. Roll Call reports it calls for mandatory, time-bound government review before frontier models are deployed, regulation of recursive self-improvement, the ability to shut down models, and a ban on AI companions for minors.",
+ change:"Added the AI Bill of Rights as a framework, linked to Leader Jeffries, the commission and its co-chairs; Rep. Ted Lieu’s title updated to House Democratic Caucus Chair-elect.",src:[165,166,167],
+ apply(){addNode(["aibor","frame","core","House Democrats’ AI Bill of Rights","AI Bill of Rights (Speaker-designate Hakeem Jeffries and the House Democratic Commission on AI and the Innovation Economy)","","Released 16 Dec 2026; to be offered as a House resolution",[["The House will vote on it as a resolution early in the 120th Congress; Jeffries says it will inform legislation from 3 January.",[165]],["Calls for mandatory, time-bound review by qualified government officials before frontier models are deployed, covering nuclear, biological and chemical weapons risks.",[166]],["Calls for regulating potentially dangerous recursive self-improvement, and for developers to keep the ability to pause or shut down models and agents.",[166]],["Also calls for banning AI companions for minors, AI whistleblower protections and local control over data centers.",[166]],["No bills were released with it, and it names no agency or timeline.",[166]]]]);
+  EDGES.push(E("jeffries","aibor","sponsor","released 16 Dec 2026",[["",[165]]]),E("commission","aibor","sponsor","developed it",[["",[165,166]]]),
+   E("lieu","aibor","sponsor","commission co-chair",[["",[165,166]]]),E("gottheimer","aibor","sponsor","commission co-chair",[["",[165]]]),E("foushee","aibor","sponsor","commission co-chair",[["",[165]]]),
+   E("aibor","killswitch","related","similar shutdown requirement",[["Analysis: its call for developers to keep the ability to shut down models matches the AI Kill Switch Act, led by Lieu; the framework does not name the bill.",[166,167]]]),
+   E("aibor","guard","related","ban on AI companions for minors",[["Analysis: the GUARD Act would also ban AI companions for minors.",[166,52]]]));
+  setNode("lieu",{role:"U.S. Representative (D-CA-36); House Democratic Caucus Chair-elect; Co-chair, House Democratic Commission on AI and the Innovation Economy"});
+  addNote("lieu","Elected House Democratic Caucus chair by acclamation on 18 Nov 2026.",[167]);
+  addNote("commission","Co-chairs: Reps. Ted Lieu, Josh Gottheimer and Valerie Foushee; Reps. Zoe Lofgren and Frank Pallone Jr. are ex officio co-chairs.",[165]);
+  addNote("commission","Released the AI Bill of Rights on 16 Dec 2026.",[165]);
+  ST.aibor=["newbill",[["A framework, not a bill; House Democrats plan to vote on it as a resolution early in the 120th Congress.",[165]]]];}},
+{id:"u-statesuit",iso:"2026-12-16",date:"16 Dec 2026",title:"Four states sue AI companies seeking a pause on high-risk AI",
+ text:"Rhode Island, Kentucky, New Mexico and New Hampshire sued OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba and DeepSeek, asking a federal judge to halt training and release of new high-risk AI until the models are independently shown to be reasonably safe. The suit came a day after President Trump criticized state-level AI restrictions.",
+ change:"Added the four-state lawsuit under States, with lines to the U.S. companies named as defendants.",src:[168],
+ apply(){addNode(["statesuit","state","state","Four-state AI safety lawsuit (RI, KY, NM, NH)","Lawsuit by Rhode Island, Kentucky, New Mexico and New Hampshire against frontier AI companies","","Filed 16 Dec 2026",[["Asks a federal judge to halt training and release of new high-risk AI until companies show, with independent verification, that models are reasonably safe.",[168]],["Also seeks court-approved, company-funded monitors, public disclosure of safety incidents and near misses, and strict liability for harms.",[168]],["Defendants: OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba and DeepSeek.",[168]],["Anthropic said it agrees independent evaluation should be required by law but disputes the suit’s claims.",[168]]]]);
+  [["openai","sued"],["anthropic","sued"],["google","sued"],["meta","sued"],["spacexsi","sued (as SpaceX)"]].forEach(([c,l])=>EDGES.push(E("statesuit",c,"oppose",l,[["",[168]]])));
+  EDGES.push(E("statesuit","states","related","state action on frontier AI",[["",[168]]]));
+  addNote("wh","15 Dec 2026: criticized state-level AI restrictions, a day before four states sued AI companies.",[168]);}},
+{id:"u-fliindex",iso:"2026-12-11",date:"Dec 2026",title:"FLI publishes its Winter 2026 AI Safety Index",
+ text:"FLI’s fifth AI Safety Index graded 11 AI companies; Anthropic scored highest with a C, and no company scored above D- on existential safety. It found the top three companies had retreated from earlier commitments to pause if risk thresholds were crossed.",
+ change:"Index findings added to FLI’s notes and to the graded companies on the map.",src:[169],
+ apply(){addNote("fli","Winter 2026 AI Safety Index (Dec 2026): no company scored above D- on existential safety; the top three retreated from earlier pause commitments.",[169]);
+  [["anthropic","C"],["openai","D+"],["google","D+ (Google DeepMind)"],["meta","D"],["spacexsi","F"]].forEach(([c,g])=>addNote(c,"FLI Winter 2026 AI Safety Index overall grade: "+g+".",[169]));}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -817,10 +874,11 @@ const addNote=(id,t,s)=>byId[id].notes.push([t,s]);
 const findEdge=(a,b)=>EDGES.find(e=>e.s===a&&e.t===b);
 const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
 const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
+const addNode=a=>{NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]};nodes.push(n);byId[n.id]=n};
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={aibor:"H",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
@@ -836,7 +894,7 @@ leadact:["Introduced (S. 2937, 29 Sep 2025); in committee",[39]],sandbox:["Intro
 kosa:["Introduced in the Senate (S. 1748); 76 co-sponsors",[67]],safekids:["Introduced (S. 4855, Jun 2026); in committee",[71]],
 gaia:["Not introduced: discussion draft (4 Jun 2026)",[22]],safeai:["Not introduced: outline only (19 Nov 2026)",[12,27]],claim:["Not introduced: discussion draft (7 Oct 2026)",[80]],
 aaaa:["Not introduced: announced (1 Oct 2026), no text yet",[82,83]],hcoai:["Not introduced: announced (28 Sep 2026)",[85,87]],blackburnbill:["Not introduced: discussion draft (18 Mar 2026)",[96]],
-recursive:["Not a bill: a proposal",[10]],aiuc:["Not a bill: a campaign framework",[7]],cantwellfw:["Not a bill: a framework of principles",[16]],wienerfw:["Not a bill: a policy agenda",[7]],thuneklob:["Not a bill: negotiations reported",[16]],warnerfw:["Not a bill: a package; its bills were introduced in July 2026",[77]],
+recursive:["Not a bill: a proposal",[10]],aiuc:["Not a bill: a campaign framework",[7]],cantwellfw:["Not a bill: a framework of principles",[16]],aibor:["Not a bill: a framework, to be offered as a House resolution",[165]],wienerfw:["Not a bill: a policy agenda",[7]],thuneklob:["Not a bill: negotiations reported",[16]],warnerfw:["Not a bill: a package; its bills were introduced in July 2026",[77]],
 fliproduct:["Not federal: a model state bill",[70]],flichild:["Not federal: a model state bill",[59]]};
 const CHN={H:"House",S:"Senate",HS:"Both chambers",ST:"Model state bill"},CHB={H:"H",S:"S",HS:"H+S",ST:"State"};
 let issue=null,chamber=null,billOnly=false;
@@ -853,7 +911,7 @@ buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
-cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
+cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:2,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:2,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:2,coons:2,reed:2,lieu:1,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
 const BAND={top:{lead:180,cmte:470,mem:720,mem2:900,evt:1080},mid:1600,bot:2350};
@@ -861,14 +919,14 @@ const COL={house:850,senate:2150,exec:3400};
 const ISSUE={frameworks:400,frontier:1100,rsi:1750,agents:2400,chips:3050,kids:3750};
 const ISSUE_NAME={frameworks:"Frameworks & preemption",frontier:"Frontier AI safety",rsi:"RSI & superintelligence",agents:"Agents, security & liability",chips:"Chips & national security",kids:"Children & harmful content"};
 /* each bill or framework has one home group (its main purpose) ... */
-const HOME={gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
+const HOME={aibor:"frameworks",gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
 frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
 guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
-const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
+const ALSO={aibor:["frontier","rsi","kids"],gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
