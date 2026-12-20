@@ -247,7 +247,15 @@ const F={
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
-86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
+86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"],
+170:["Office of Rep. Rob Menendez, “Congressman Rob Menendez Introduces Legislation to Create First-of-its-kind Independent AI Safety Commission”","16 Dec 2026","https://menendez.house.gov/media/press-releases/congressman-rob-menendez-introduces-legislation-to-create-first-of-its-kind-independent-ai-safety-commission"],
+171:["Hudson County View, “Rep. Rob Menendez introduces bill to create 5-member AI Safety Commission”","16 Dec 2026","https://hudsoncountyview.com/rep-rob-menendez-introduces-bill-to-create-5-member-ai-safety-commission/"],
+172:["Newsmax (via Yahoo News), “House Panel’s Bipartisan Leaders Oppose Joint AI Committee”","15 Dec 2026","https://www.yahoo.com/news/politics/articles/house-panels-bipartisan-leaders-oppose-225453256.html"],
+173:["Nextgov/FCW, “House lawmakers call for creation of a joint AI committee”","16 Dec 2026","https://www.nextgov.com/artificial-intelligence/2026/12/house-lawmakers-call-creation-joint-ai-committee/417832/"],
+174:["Bloomberg Government, “House Democrat Planning Hearing With Top AI CEOs Next Congress”","16 Dec 2026","https://news.bgov.com/bloomberg-government-news/house-democrat-planning-hearing-with-top-ai-ceos-next-congress"],
+175:["The Hill (via Yahoo News), “Senate makes last-ditch effort to pass chip bills”","19 Dec 2026","https://www.yahoo.com/news/politics/articles/senate-makes-last-ditch-effort-110000443.html"],
+176:["Political Wire, “House Sets Monday Votes On Chip Export Controls”","18 Dec 2026","https://politicalwire.com/2026/12/18/house-sets-monday-votes-on-chip-export-controls/"],
+177:["StockAnalysis, “House lines up fast-track votes on five chip export control bills after Nvidia scandal”","20 Dec 2026","https://stockanalysis.com/news/house-votes-five-chip-export-bills/"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -739,9 +747,56 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    Maintainer notes: each entry is a dated development. Its apply() edits the map data
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
-   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+   List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change.
+   New nodes inside apply() use addNode(...); new bills also need entries in CHAMBER, STAGE and HOME below, and new members in TIER. */
+const LAST_UPDATED="20 Dec 2026";
 const UPDATES=[
+
+{id:"u-chipsuc",iso:"2026-12-19",date:"19 Dec 2026",title:"Senators seek unanimous consent for three chip export bills",
+ text:"With the FY2027 NDAA stalled, senators began trying to pass the MATCH Act, AI OVERWATCH Act and Chip Security Act as standalone bills by unanimous consent, which fails if any senator objects. Sen. Thom Tillis said many were surprised the bills were moving that way; the bills would also need to pass the House.",
+ change:"Notes added to the three chip bills and the NDAA; new lines show Sen. Elizabeth Warren as a lead sponsor of the AI OVERWATCH Act and Sen. Chuck Schumer as a co-sponsor of the MATCH Act; the bills’ status notes now describe a standalone path.",src:[175,176],
+ apply(){addNote("overwatch","19 Dec 2026: senators sought to pass it by unanimous consent after the NDAA stalled; Sen. Elizabeth Warren is a lead sponsor.",[175]);
+  addNote("match","19 Dec 2026: senators sought to pass it by unanimous consent; sponsors include Sens. Andy Kim, Chuck Schumer, Pete Ricketts and Jim Risch.",[175]);
+  addNote("chipsec","19 Dec 2026: senators sought to pass it by unanimous consent; Sen. Tom Cotton is the sponsor.",[175]);
+  addNote("ndaa","19 Dec 2026: with the NDAA stalled, senators tried to pass the three chip bills separately by unanimous consent; Sen. Thom Tillis questioned the approach.",[175]);
+  EDGES.push(E("warren","overwatch","sponsor","lead Senate sponsor",[["",[175]]]),E("schumer","match","sponsor","co-sponsor",[["",[175]]]));
+  addNote("schumer","Dec 2026: co-sponsor of the MATCH Act, which senators sought to pass by unanimous consent on 19 Dec.",[175]);
+  ["overwatch","chipsec","match"].forEach(b=>ST[b][1].unshift(["A third path emerged in December: standalone passage, with House votes under suspension of the rules set for 21 Dec and a Senate unanimous-consent attempt. If both chambers don’t pass it before 3 January, it dies.",[175,176]]));}},
+{id:"u-chiphouse",iso:"2026-12-18",date:"18 Dec 2026",title:"House schedules suspension votes on chip export bills for 21 December",
+ text:"Politico reports the House will vote on Monday, 21 December, on five bills tightening export controls on advanced chips, under suspension of the rules, which requires a two-thirds majority. Citing Semafor, StockAnalysis reports that House Foreign Affairs Chair Brian Mast plans to bring up the Chip Security Act, AI OVERWATCH Act, MATCH Act and two related bills, including one sanctioning foreign theft of U.S. AI models.",
+ change:"Notes added to the AI OVERWATCH Act, Chip Security Act, MATCH Act and the NDAA.",src:[176,177],
+ apply(){["overwatch","chipsec","match"].forEach(b=>addNote(b,"House vote under suspension of the rules scheduled for 21 Dec 2026 (needs two-thirds of those voting).",[176,177]));
+  addNote("ndaa","18 Dec 2026: the House scheduled separate suspension votes on five chip export bills for 21 Dec, after the NDAA stalled.",[176,177]);}},
+{id:"u-pallonehearing",iso:"2026-12-16",date:"16 Dec 2026",title:"Rep. Frank Pallone plans a hearing with frontier AI CEOs",
+ text:"Rep. Frank Pallone Jr., the incoming chair of the House Energy and Commerce Committee, said he plans a hearing early in 2027 with the CEOs of leading AI companies. He did not announce a date or witness list.",
+ change:"Added to the notes for Rep. Pallone and the House Energy and Commerce Committee.",src:[174],
+ apply(){addNote("pallone","16 Dec 2026: announced plans for a hearing with the CEOs of leading frontier AI companies early in 2027; no date or witnesses named.",[174]);
+  addNote("houseec","Incoming chair Pallone plans a hearing with frontier AI company CEOs early in 2027.",[174]);}},
+{id:"u-ecjoint",iso:"2026-12-15",date:"14–15 Dec 2026",title:"Energy and Commerce leaders oppose a joint AI committee as 66 House members back one",
+ text:"On 14 December, Rep. Brett Guthrie and Rep. Frank Pallone Jr., the current and incoming chairs of House Energy and Commerce, said Congress does not need a new committee for AI and pledged to work toward national AI legislation with enforceable guardrails in 2027. On 15 December, 66 House members and members-elect, led by Reps. Chrissy Houlahan and Chris Deluzio and including Rep. Jay Obernolte, wrote to Speaker-designate Hakeem Jeffries urging a joint select committee on AI with legislative power.",
+ change:"New lines show Reps. Guthrie and Pallone opposing a joint AI committee and Rep. Obernolte supporting one; notes added to the proposed committee, Leader Jeffries and Reps. Guthrie and Pallone.",src:[172,173],
+ apply(){EDGES.push(E("pallone","jointsel","oppose","says no new committee is needed",[["Joint statement with Rep. Guthrie on 14 Dec 2026.",[172,173]]]),
+   E("guthrie","jointsel","oppose","says no new committee is needed",[["Joint statement with Rep. Pallone on 14 Dec 2026.",[172,173]]]),
+   E("obernolte","jointsel","support","signed House letter backing one",[["",[173]]]));
+  addNote("jointsel","15 Dec 2026: 66 House members and members-elect, including incoming House Intelligence chair Jim Himes and Rep. Jay Obernolte, urged Speaker-designate Jeffries to back a bicameral joint select committee on AI with legislative power.",[173]);
+  addNote("jointsel","Analysis: the House letter and Sen. Slotkin’s plan describe a broader joint committee on AI than the RSI-focused proposal this node started from; the map shows them here together.",[173]);
+  addNote("jeffries","15 Dec 2026: received a letter from 66 House members and members-elect urging him to back a joint select committee on AI.",[173]);
+  addNote("pallone","14 Dec 2026: with Rep. Guthrie, said Congress doesn’t need a new AI committee and should pass national AI legislation with enforceable guardrails in 2027.",[172,173]);
+  addNote("guthrie","14 Dec 2026: with Rep. Pallone, opposed a joint AI committee and backed national AI legislation in 2027.",[172,173]);}},
+{id:"u-menendez",iso:"2026-12-15",date:"15 Dec 2026",title:"Rep. Rob Menendez introduces the AI Safety Commission Act",
+ text:"Rep. Rob Menendez (D-NJ-8) introduced a bill to create a five-member, Senate-confirmed AI Safety Commission that could set and enforce safety, testing and transparency requirements, fine companies, and impose emergency restrictions on AI systems posing catastrophic risks. The bill would keep state AI laws from being preempted and let state attorneys general enforce federal standards.",
+ change:"Added the AI Safety Commission Act and Rep. Rob Menendez, with lines to CAISI and state AI laws; status: dies with the 119th Congress unless reintroduced.",src:[170,171],
+ apply(){addNode(["menendez","person","core","Rep. Rob Menendez","Representative Rob Menendez","D","U.S. Representative (D-NJ-8); Member, House Committee on Energy and Commerce",[["Introduced the AI Safety Commission Act on 15 Dec 2026.",[170]]]]);
+  addNode(["aisc","bill","core","AI Safety Commission Act","AI Safety Commission Act (Rep. Rob Menendez)","","Introduced 15 Dec 2026; no bill number reported",[
+   ["Creates an independent five-member AI Safety Commission, appointed by the President with Senate consent; no more than three members from one party.",[170,171]],
+   ["Could set and enforce requirements for AI safety, security, testing, transparency and accountability, stop harmful practices and fine companies.",[170]],
+   ["Requires enhanced safety testing and independent audits of high-risk advanced models, and authorizes emergency restrictions on systems posing catastrophic risks.",[170]],
+   ["Uses NIST’s CAISI as its main technical resource and reports to Congress annually.",[170]],
+   ["Protects state and local AI laws from federal preemption and lets state attorneys general enforce federal AI standards.",[170]]]]);
+  EDGES.push(E("menendez","aisc","sponsor","introduced 15 Dec 2026",[["",[170]]]),
+   E("aisc","caisi","related","main technical resource",[["",[170]]]),
+   E("aisc","states","support","would protect state laws from preemption",[["",[170]]]));
+  ST.aisc=["dies",[["Introduced 15 Dec 2026, less than three weeks before the 119th Congress ends; it dies then unless reintroduced. No reintroduction plans reported.",[170]]]];}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -817,15 +872,16 @@ const addNote=(id,t,s)=>byId[id].notes.push([t,s]);
 const findEdge=(a,b)=>EDGES.find(e=>e.s===a&&e.t===b);
 const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
 const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
+const addNode=a=>{NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]};nodes.push(n);byId[n.id]=n};
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={aisc:"H",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
-const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
+const STAGE={aisc:["Introduced in the House (15 Dec 2026); no bill number reported",[170,171]],kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
 overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
 ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
@@ -853,7 +909,7 @@ buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
-cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
+cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3,menendez:4};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
 const BAND={top:{lead:180,cmte:470,mem:720,mem2:900,evt:1080},mid:1600,bot:2350};
@@ -862,13 +918,13 @@ const ISSUE={frameworks:400,frontier:1100,rsi:1750,agents:2400,chips:3050,kids:3
 const ISSUE_NAME={frameworks:"Frameworks & preemption",frontier:"Frontier AI safety",rsi:"RSI & superintelligence",agents:"Agents, security & liability",chips:"Chips & national security",kids:"Children & harmful content"};
 /* each bill or framework has one home group (its main purpose) ... */
 const HOME={gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
-frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
+frontier:"frontier",aisc:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
 guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
-const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
+const ALSO={aisc:["frameworks"],gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
