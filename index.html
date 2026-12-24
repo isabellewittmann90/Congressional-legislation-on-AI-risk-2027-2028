@@ -265,7 +265,13 @@ const F={
 138:["Export Compliance Daily, “Congress Eyes Including New Chip-Related Export Controls, Higher Export Fines in Final NDAA”","10 Dec 2026","https://exportcompliancedaily.com/article/2026/12/10/congress-eyes-including-new-chiprelated-export-controls-higher-export-fines-in-final-ndaa-2612090045"],
 139:["The Defense Post, “US Senate Blocks Annual Defense Policy Bill in 56-42 Vote”","21 Dec 2026","https://thedefensepost.com/2026/12/21/us-senate-blocks-defense-bill/"],
 140:["OPB (States Newsroom), “Democrats name US Senate committee chairs for next Congress”","17 Dec 2026","https://www.opb.org/article/2026/12/17/democrats-name-us-senate-committee-chairs-for-next-congress/"],
-141:["Roll Call, “Senate Democrats leadership team expands with new faces and roles”","3 Dec 2026","https://rollcall.com/2026/12/03/senate-democrats-leadership-team-expands-with-new-faces-and-roles"]
+141:["Roll Call, “Senate Democrats leadership team expands with new faces and roles”","3 Dec 2026","https://rollcall.com/2026/12/03/senate-democrats-leadership-team-expands-with-new-faces-and-roles"],
+142:["ABC News, “‘We’ll see’: Trump noncommittal on signing chip export control bill that Congress passed unanimously”","22 Dec 2026","https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170"],
+143:["The Washington Sun, “Trump Signals Hesitation About Signing Bill Restricting Chip Exports”","23 Dec 2026","https://www.washingtonsun.com/whitehouse/trump-veto-chip-export-controls-modernization-act-china-nvidia-jensen-huang"],
+144:["Office of Rep. Pat Ryan, “As AI rapidly advances, Congressmen Pat Ryan and Pat Harrigan introduce bipartisan bill to supercharge the federal government’s ability to evaluate AI models”","18 Dec 2026","https://patryan.house.gov/media/press-releases/ai-rapidly-advances-congressmen-pat-ryan-and-pat-harrigan-introduce-bipartisan"],
+145:["CDO Magazine, “Bipartisan Bill Seeks $400 Million a Year for Federal AI Model Evaluation”","21 Dec 2026","https://www.cdomagazine.tech/us-federal-news-bureau/bipartisan-bill-seeks-400-million-a-year-for-federal-ai-model-evaluation"],
+146:["Los Angeles Times via The Spokesman-Review, “Fears of out-of-control AI mount as lawmakers head home for holidays without acting”","23 Dec 2026","https://www.spokesman.com/stories/2026/dec/23/fears-of-out-of-control-ai-mount-as-lawmakers-head/"],
+147:["LegiStorm (Office of Rep. Pat Harrigan), “Congressman Pat Harrigan Co-Leads Bipartisan Bill to Track Self-Improving AI”","31 Aug 2026","https://www.legistorm.com/stormfeed/view_rss/2803440/member/3735/title/congressman-pat-harrigan-co-leads-bipartisan-bill-to-track-self-improving-ai.html"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -757,10 +763,42 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    Maintainer notes: each entry is a dated development. Its apply() edits the map data
    (setNode, addNote, setEdge, addEdgeNote, addNode, EDGES.push, Object.assign(ST,...)).
    New bills also need entries in CHAMBER, STAGE, HOME and ALSO below; new members need a TIER.
-   All entries are applied for every visitor and listed under "What's new", newest first.
+   All entries are applied for every visitor, oldest first by iso date (so later entries override earlier ones), and listed under "What's new", newest first.
    List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="22 Dec 2026";
+const LAST_UPDATED="24 Dec 2026";
 const UPDATES=[
+{id:"u-chipsign",iso:"2026-12-23",date:"23 Dec 2026",title:"President Trump undecided on signing the chip export package",
+ text:"Asked on 22 December whether he would sign the Export Controls Modernization Act, President Trump said “We’ll see, I’m looking at it now,” and he later told reporters he worried it could hurt chip stocks and trade with China. The Washington Sun puts his deadline at 2 January; Rep. Gregory Meeks said Democrats would pass it again in the 120th Congress if it is vetoed.",
+ change:"The AI OVERWATCH, Chip Security and MATCH Acts now note the President’s hesitation and the 2 January deadline; the White House has a new note, and Rep. Gregory Meeks was added with a support line to the AI OVERWATCH Act.",src:[142,143],
+ apply(){["overwatch","chipsec","match"].forEach(id=>{addNote(id,"22–23 Dec 2026: President Trump said he had just received the package and was undecided; reported deadline to act is 2 Jan 2027.",[142,143]);setNode(id,{role:"Passed Congress in a standalone chip package; the President is undecided on signing"})});
+  addNote("wh","22–23 Dec 2026: undecided on the chip export package; said it could drive chip stocks down and risk a wider trade war with China, while favoring some limits such as withholding Blackwell chips.",[142,143]);
+  addNote("overwatch","Sets two tiers: no licenses for “restricted” chips (such as Nvidia Blackwell) to companies in China; “covered” chips such as the H200 licensable with 15 days’ notice to Congress.",[142]);
+  addNode(["meeks","person","natsec","Rep. Gregory Meeks","Representative Gregory Meeks","D","U.S. Representative (D-NY); incoming Chair, House Committee on Foreign Affairs (120th Congress)",[["Said Democrats would re-pass the chip export package after 3 Jan 2027 if it is vetoed: “We’ll put it on again… it’ll be veto-proof.”",[143]]]]);
+  EDGES.push(E("meeks","overwatch","support","would re-pass if vetoed",[["",[143]]]));
+  const o=ST.overwatch;if(o){o[1]=o[1].filter(n=>!/Whether President Trump will sign/.test(n[0]));o[1].push(["President Trump said on 22 Dec he was still looking at it; the Washington Sun reports a 2 Jan 2027 deadline to sign or veto.",[142,143]],["A veto override needs two-thirds of each chamber; Democrats say they would re-pass it with their new majorities.",[143]])}}},
+{id:"u-latimes",iso:"2026-12-23",date:"23 Dec 2026",title:"Congress adjourns without frontier AI safety legislation",
+ text:"The Los Angeles Times reports that Congress left for the holidays having passed chip export curbs but no measure to slow or regulate frontier AI for safety. Rep. George Whitesides called for more CAISI funding, independent testers inside AI companies and reporting of loss-of-control behavior, and Microsoft’s Brad Smith urged federal AI safety legislation in the first half of 2027.",
+ change:"Rep. George Whitesides has a new note on his 2027 priorities and a collaboration line to Rep. Pat Harrigan.",src:[146,147],
+ apply(){addNote("whitesides","23 Dec 2026: called for more CAISI funding, independent testers embedded in AI companies, and transparency reports on breaches and loss-of-control behavior.",[146]);
+  addNote("whitesides","Co-leads the Self-Improving AI Monitoring Act with Rep. Pat Harrigan (Aug 2026), directing NIST to track AI systems’ ability to do AI research.",[147]);
+  EDGES.push(E("harrigan","whitesides","collab","Self-Improving AI Monitoring Act",[["",[147]]]));
+  addNote("caucus","Co-chair Rep. Whitesides set out 2027 priorities: CAISI funding, embedded testers, loss-of-control reporting (23 Dec 2026).",[146]);}},
+{id:"u-evals",iso:"2026-12-18",date:"18 Dec 2026",title:"Funding for AI Evaluations Act introduced in the House",
+ text:"Reps. Pat Ryan and Pat Harrigan introduced a bipartisan bill to authorize $400 million a year, from fiscal year 2027, for the Center for AI Standards and Innovation at NIST, up from about $15 million. It adds no new requirements for AI developers.",
+ change:"Added the Funding for AI Evaluations Act and Reps. Pat Ryan and Pat Harrigan, with a line to NIST/CAISI.",src:[144,145],
+ apply(){addNode(["patryan","person","core","Rep. Pat Ryan","Representative Pat Ryan","D","U.S. Representative (D-NY)",[["Lead sponsor of the Funding for AI Evaluations Act (Dec 2026); said CAISI is “dramatically underfunded and understaffed.”",[144]]]]);
+  addNode(["harrigan","person","core","Rep. Pat Harrigan","Representative Pat Harrigan","R","U.S. Representative (R-NC)",[["Co-leads the Funding for AI Evaluations Act with Rep. Pat Ryan (Dec 2026).",[144]],["Co-leads the Self-Improving AI Monitoring Act with Rep. George Whitesides (Aug 2026).",[147]]]]);
+  addNode(["fundevals","bill","core","Funding for AI Evaluations Act","Funding for AI Evaluations Act","","Introduced 17–18 Dec 2026; dies with the 119th Congress unless reintroduced",[
+   ["Authorizes $400 million a year for CAISI at NIST for fiscal year 2027 and each year after, up from about $15 million.",[145,144]],
+   ["CAISI tests models with developers, finds vulnerabilities and develops technical standards.",[145]],
+   ["Creates no new requirements for AI developers.",[145]],
+   ["Supported by Encode AI, Inclusive Abundance Action and Demand Progress Action.",[144]]]]);
+  EDGES.push(E("patryan","fundevals","sponsor","lead sponsor",[["",[144]]]),
+   E("harrigan","fundevals","sponsor","co-lead",[["",[144]]]),
+   E("fundevals","nist","related","$400M a year for CAISI",[["",[145]]]),
+   E("fundevals","intlsafety","related","both fund CAISI testing",[["Analysis: both bills would expand CAISI’s testing work; neither imposes mandates on developers.",[145,134]]]));
+  addNote("nist","Dec 2026: the Funding for AI Evaluations Act would raise CAISI’s authorization to $400 million a year.",[145]);
+  Object.assign(ST,{fundevals:["dies",[["Introduced days before the 119th Congress adjourned; dies unless reintroduced, and no reintroduction plans are reported yet.",[145,144]]]]});}},
 {id:"u-chips",iso:"2026-12-21",date:"21 Dec 2026",title:"Congress passes chip export curbs as a standalone package",
  text:"After the chip provisions stalled with the defense bill, the Senate passed them separately by unanimous consent on 20 December and the House approved the package, the Export Controls Modernization Act, 331 to 0 on 21 December. It includes the AI OVERWATCH Act, the Chip Security Act and the MATCH Act and now goes to President Trump.",
  change:"The AI OVERWATCH, Chip Security and MATCH Acts now show passage by both chambers and await the President’s signature; the BLADE Act is shown as dying with the 119th Congress.",src:[135,137,136,138],
@@ -934,15 +972,16 @@ const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
 const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
 /* addNode: use inside an update's apply() to add a new node (NODES.push alone runs too late to reach the map) */
 const addNode=a=>{NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]};nodes.push(n);byId[n.id]=n};
-UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
+/* apply oldest first, so later developments override earlier ones */
+[...UPDATES].sort((a,b)=>String(a.iso||"").localeCompare(String(b.iso||""))).forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
-const CHAMBER={abor:"H",intlsafety:"H",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
+const CHAMBER={fundevals:"H",abor:"H",intlsafety:"H",frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
 fliproduct:"ST",flichild:"ST"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
-const STAGE={abor:["Not a bill: a framework; a House resolution is planned",[133]],intlsafety:["Introduced (14 Dec 2026); in committee",[134]],kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
+const STAGE={fundevals:["Introduced (17–18 Dec 2026); in committee",[145,144]],abor:["Not a bill: a framework; a House resolution is planned",[133]],intlsafety:["Introduced (14 Dec 2026); in committee",[134]],kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
 overwatch:["Passed both chambers in the Export Controls Modernization Act (21 Dec 2026); awaits signature",[135,137]],chipsec:["Passed both chambers in the Export Controls Modernization Act (21 Dec 2026); awaits signature",[135,137]],match:["Passed both chambers in the Export Controls Modernization Act (21 Dec 2026); awaits signature",[135,137]],
 ndaa:["Blocked in the Senate (cloture failed 56–42, 20 Dec 2026)",[139]],
@@ -968,7 +1007,7 @@ let edges=[];
 function buildEdges(){edges=EDGES.filter(e=>byId[e.s]&&byId[e.t]).map((e,i)=>Object.assign(e,{i,a:byId[e.s],b:byId[e.t]}))}
 buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
-const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,schatz:1,slotkin:3,liccardo:4,reed:2,coons:2,
+const TIER={meeks:2,patryan:4,harrigan:4,schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,schatz:1,slotkin:3,liccardo:4,reed:2,coons:2,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
 cruz:2,guthrie:2,kennedy:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
@@ -978,14 +1017,14 @@ const COL={house:850,senate:2150,exec:3400};
 const ISSUE={frameworks:400,frontier:1100,rsi:1750,agents:2400,chips:3050,kids:3750};
 const ISSUE_NAME={frameworks:"Frameworks & preemption",frontier:"Frontier AI safety",rsi:"RSI & superintelligence",agents:"Agents, security & liability",chips:"Chips & national security",kids:"Children & harmful content"};
 /* each bill or framework has one home group (its main purpose) ... */
-const HOME={abor:"frameworks",intlsafety:"frontier",gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
+const HOME={fundevals:"frontier",abor:"frameworks",intlsafety:"frontier",gaia:"frameworks",cantwellfw:"frameworks",warnerfw:"frameworks",wienerfw:"frameworks",thuneklob:"frameworks",blackburnbill:"frameworks",sandbox:"frameworks",
 frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontier",aire:"frontier",secureai:"frontier",
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
 guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
 /* ... and "also relates to" tags for the overlaps */
-const ALSO={abor:["frontier","rsi","kids"],intlsafety:["chips"],gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
+const ALSO={fundevals:[],abor:["frontier","rsi","kids"],intlsafety:["chips"],gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
