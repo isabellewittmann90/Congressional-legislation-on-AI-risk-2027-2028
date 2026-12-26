@@ -247,7 +247,24 @@ const F={
 122:["The Hill, “Trump fires off lengthy post amid heated Huang hearing”","3 Dec 2026","https://thehill.com/homenews/administration/6257172-trump-defends-nvidia-ceo-huang-hearing/"],
 123:["The Hill, “Sanders on AI emergency declaration: Congress represents ‘ordinary Americans, not big tech oligarchs’”","2 Dec 2026","https://thehill.com/homenews/senate/6254757-sanders-big-tech-oligarchs-ai-regulation/"],
 87:["Congress.gov, Rep. Ro Khanna, sponsored legislation (checked 3 Dec 2026)","3 Dec 2026","https://www.congress.gov/member/ro-khanna/K000389"],
-86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"]
+86:["Digital Policy Alert, “AI Emergency Button Act (HB 10567) was introduced to the House of Representatives”","24 Sep 2026","https://digitalpolicyalert.org/event/44397-ai-emergency-button-act-hb-10567-was-introduced-to-the-house-of-representatives"],
+124:["Office of Rep. Don Beyer, “Reps. Sara Jacobs, Celeste Maloy, Don Beyer Release Discussion Draft Text of Bold, Bipartisan AI Safety Legislation”","2 Dec 2026","https://beyer.house.gov/news/documentsingle.aspx?DocumentID=9319"],
+125:["Axios, “Exclusive: Support mounts for SAFE AI Act”","11 Dec 2026","https://www.axios.com/2026/12/11/exclusive-support-mounts-for-safe-ai-act"],
+126:["Office of Rep. Sam Liccardo, “Bipartisan Coalition Introduces the International AI Safety Act”","14 Dec 2026","https://liccardo.house.gov/media/press-releases/bipartisan-coalition-introduces-international-ai-safety-act"],
+127:["Rep. Chrissy Houlahan and 65 members and members-elect, letter to Speaker-designate Hakeem Jeffries supporting a Joint Select Committee on AI","15 Dec 2026","https://houlahan.house.gov/uploadedfiles/joint_select_committee_on_ai_letter.pdf"],
+128:["Roll Call, “Jeffries unveils Democrats’ AI ‘bill of rights’ framework”","16 Dec 2026","https://www.rollcall.com/2026/12/16/jeffries-unveils-democrats-ai-bill-of-rights-framework"],
+129:["Reuters via GV Wire, “Incoming House Speaker Jeffries Backs Mandatory AI Safety Tests”","16 Dec 2026","https://gvwire.com/2026/12/16/incoming-house-speaker-jeffries-backs-mandatory-ai-safety-tests/"],
+130:["Office of Rep. Lori Trahan (reprinting Politico), “POLITICO: Trahan unveils new draft of AI safety bill”","16 Dec 2026","https://trahan.house.gov/news/documentsingle.aspx?DocumentID=3887"],
+131:["Senate Democrats, “Leader Schumer Announces Committee Chairmanships For The 120th Congress”","16 Dec 2026","https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress"],
+132:["States Newsroom via OPB, “Democrats name US Senate committee chairs for next Congress”","17 Dec 2026","https://www.opb.org/article/2026/12/17/democrats-name-us-senate-committee-chairs-for-next-congress/"],
+133:["Townhall, “After NDAA Stalls, Senate Unanimously Passes Fast-Tracked AI Security Package”","20 Dec 2026","https://townhall.com/news/frank-camp/2026/12/20/after-ndaa-stalls-senate-unanimously-passes-fast-tracked-ai-security-package-n2688399"],
+134:["Nextgov/FCW, “Congress passes AI chip export controls package”","21 Dec 2026","https://www.nextgov.com/artificial-intelligence/2026/12/congress-passes-ai-chip-export-controls-package/417940/"],
+135:["Roll Call, “Chips export package cleared for Trump’s signature”","21 Dec 2026","https://www.rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature"],
+136:["Covington & Burling (Inside Global Tech), “Congress Passes Tighter Chip Export Controls in Final Hours of 119th Congress”","23 Dec 2026","https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/"],
+137:["Government Executive, “White House tells agencies to enforce existing laws on AI”","22 Dec 2026","https://www.govexec.com/technology/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417964/"],
+138:["AP via PBS NewsHour, “Facing AI fears, Trump task force says in new memo it will enforce laws to protect Americans”","22 Dec 2026","https://www.pbs.org/newshour/politics/facing-ai-fears-trump-task-force-says-in-new-memo-it-will-enforce-laws-to-protect-americans"],
+139:["Axios, “Trump orders agencies to use AI for cyber defense”","11 Dec 2026","https://www.axios.com/2026/12/11/trump-orders-agencies-ai-cyber-defense"],
+140:["Bloomberg Law, “Musk-Led Suit Challenging Colorado AI Law Ends as DOJ Drops Out”","23 Dec 2026","https://news.bloomberglaw.com/daily-labor-report/musk-led-suit-challenging-colorado-ai-law-ends-as-doj-drops-out"]
 };
 
 /* ---------- CATEGORIES ---------- */
@@ -740,8 +757,130 @@ E("stoprogue","aaaa","mergeA","could merge (analysis)",[["Analysis: agent-securi
    (setNode, addNote, setEdge, addEdgeNote, NODES.push, EDGES.push, Object.assign(ST,...)).
    All entries are applied for every visitor and listed under "What's new", newest first.
    List news developments here; fixes to existing entries are made directly in the data above. Add new sources to F with the next free number. Update LAST_UPDATED on every change. */
-const LAST_UPDATED="3 Dec 2026";
+const LAST_UPDATED="26 Dec 2026";
 const UPDATES=[
+{id:"u-chips-pass",iso:"2026-12-21",date:"21 Dec 2026",title:"Congress passes chip export controls package; NDAA stalls",
+ text:"After the FY2027 NDAA stalled, lawmakers moved its AI chip provisions into a standalone package, the Export Controls Modernization Act (S. 6088). The Senate passed it by unanimous consent on 20 December and the House 331–0 on 21 December, sending it to the President; no signature or veto had been reported as of 23 December.",
+ change:"Added S. 6088 as a new bill. The AI OVERWATCH, Chip Security, MATCH and BLADE Acts now show arrows into it, and their status says they passed Congress inside it. The NDAA is now shown as stalled. Sen. Tom Cotton added as the package’s sponsor.",src:[133,134,135,136],
+ apply(){addNode(["ecma","bill","natsec","Export Controls Modernization Act (S. 6088)","Export Controls Modernization Act (S. 6088)","","Passed both chambers 20–21 Dec 2026; sent to the President",[
+   ["Combines six export-control bills, including the AI OVERWATCH, MATCH, Chip Security and BLADE Acts, previously included in the FY2027 NDAA.",[136]],
+   ["Requires a license for each export of covered AI chips, with a presumption of denial for the most powerful chips to countries of concern; remote access also needs a license.",[136,135]],
+   ["Chip makers must build in security mechanisms; options include audits, attestations and ping-based location verification.",[136]],
+   ["Raises civil export-control penalties from $300,000 to $1.2 million and sets a 10-year statute of limitations.",[136]],
+   ["The BLADE section has the Commerce Department assess model distillation attacks and publish an AI Model Extraction Attackers List.",[136]],
+   ["Passed the Senate by unanimous consent on 20 Dec and the House 331–0 under suspension of the rules on 21 Dec.",[134,135]]]]);
+  addNode(["cotton","person","natsec","Sen. Tom Cotton","Senator Tom Cotton","R","U.S. Senator (R-AR); Chair, Senate Select Committee on Intelligence (119th Congress)",[["Introduced the chip export package that passed Congress in December 2026; also sponsor of the Chip Security Act (S. 1705).",[135,100]]]]);
+  EDGES.push(E("cotton","ecma","sponsor","introduced",[["Roll Call: introduced by Senate Intelligence Chairman Tom Cotton.",[135]]]),
+   E("cotton","chipsec","sponsor","Senate sponsor (S. 1705)",[["",[100]]]),
+   E("overwatch","ecma","merge","folded into",[["Section 2 of S. 6088.",[136]]]),
+   E("match","ecma","merge","folded into",[["Section 3 of S. 6088.",[136]]]),
+   E("chipsec","ecma","merge","folded into",[["Section 4 of S. 6088.",[136]]]),
+   E("blade","ecma","merge","folded into",[["Section 6 of S. 6088.",[136]]]),
+   E("ndaa","ecma","related","chip provisions moved out of the NDAA",[["Lawmakers stripped the AI export control bills out of the NDAA and bundled them into a standalone package.",[134]]]),
+   E("schumer","ecma","support","calls it a first step",[["Schumer called the bill the first step of many and said Democrats will go further on export controls.",[134,136]]]),
+   E("warren","ecma","support","welcomed passage",[["Posted that the package is a good step forward; she and Sen. Tim Scott plan more hearings.",[133,136]]]));
+  Object.assign(ST,{ecma:["enact",[["Passed both chambers and sent to the President; if he signs it before the 119th Congress ends, it becomes law. No signature or veto reported as of 23 Dec 2026.",[134,135,136]]]]});
+  const passed=[["Passed Congress in December 2026 as part of the Export Controls Modernization Act (S. 6088), now awaiting the President’s action.",[134,136]]];
+  ["overwatch","chipsec","match","blade"].forEach(b=>{ST[b]=["enact",passed.concat(b==="overwatch"?[["Final text includes a presumption of denial that the Commerce Department could waive.",[135]]]:[])]});
+  ST.ndaa=["changed",[["Stalled: House and Senate negotiators did not agree on final text, and its AI chip provisions were moved into S. 6088.",[134,135]],["Analysis: a defense bill not enacted before the 119th Congress adjourns would have to start over in the 120th.",[]]]];
+  addNote("ndaa","Dec 2026: stalled; the AI chip export bills were stripped out and passed separately as S. 6088.",[134,135]);}},
+{id:"u-wh-memo",iso:"2026-12-22",date:"22 Dec 2026",title:"White House Super Intelligence task force tells agencies to enforce existing laws on AI",
+ text:"A 19-page legal memo from the White House Super Intelligence task force, prepared by FTC Chairman Andrew Ferguson, tells agency heads to keep enforcing existing consumer protection and criminal laws against AI harms. It names four risk areas: harms to children and families, fraud, cyberattacks on critical infrastructure, and national security, and says agencies may consider updating regulations.",
+ change:"Added to the notes of the Super Intelligence Force and the White House.",src:[137,138],
+ apply(){addNote("wgroup","22 Dec 2026: its legal memo, prepared by FTC Chairman Andrew Ferguson (a task force vice chair), tells agencies to enforce existing laws against AI harms and to consider modernizing regulations.",[137,138]);
+  addNote("wh","22 Dec 2026: the President pointed to existing enforcement through the Justice Department when asked about AI harms.",[138]);}},
+{id:"u-doj-colorado",iso:"2026-12-23",date:"23 Dec 2026",title:"DOJ drops its challenge to Colorado’s AI law",
+ text:"The Justice Department voluntarily dismissed its claims in the suit against Colorado’s AI law a few days after xAI withdrew. It had been the administration’s first court challenge to a state AI law.",
+ change:"The lines from the DOJ and xAI to State AI laws now note that the Colorado case ended.",src:[140],
+ apply(){setEdge("doj","xai",{l:"joined xAI’s suit (ended Dec 2026)"});addEdgeNote("doj","xai","Dec 2026: xAI dropped out, and DOJ dismissed its claims a few days later.",[140]);
+  addEdgeNote("doj","states","Dec 2026: dropped its challenge to Colorado’s AI law, its first court challenge to a state AI law.",[140]);
+  addEdgeNote("xai","states","Dec 2026: withdrew from its suit against Colorado.",[140]);addNote("doj","Dec 2026: voluntarily dismissed its claims against Colorado’s AI law after xAI withdrew.",[140]);}},
+{id:"u-chairs",iso:"2026-12-16",date:"16 Dec 2026",title:"Senate Democrats name committee chairs for the 120th Congress",
+ text:"Leader Chuck Schumer announced the Democratic committee chairs after caucus elections, including Sen. Maria Cantwell (Commerce), Sen. Mark Warner (Intelligence), Sen. Elizabeth Warren (Banking), Sen. Jack Reed (Armed Services) and Sen. Bernie Sanders (HELP). House Democrats named their chairs as well, including Rep. Jamie Raskin at Judiciary.",
+ change:"“Expected” and “potential” chair titles updated to chair-designate for Sens. Cantwell, Warner and Warren; Sens. Reed and Sanders and Rep. Raskin got their new chair titles.",src:[131,132],
+ apply(){setNode("cantwell",{role:"U.S. Senator (D-WA); Chair-designate, Senate Committee on Commerce, Science, and Transportation (120th Congress)"});
+  setNode("warner",{role:"U.S. Senator (D-VA); Chair-designate, Senate Select Committee on Intelligence (120th Congress)"});
+  setNode("warren",{role:"U.S. Senator (D-MA); Chair-designate, Senate Committee on Banking, Housing, and Urban Affairs (120th Congress)"});
+  setNode("reed",{role:"U.S. Senator (D-RI); Chair-designate, Senate Committee on Armed Services (120th Congress)"});
+  setNode("sanders",{role:"U.S. Senator (I-VT); Chair-designate, Senate Committee on Health, Education, Labor, and Pensions (120th Congress)"});
+  setNode("raskin",{role:"U.S. Representative (D-MD); incoming Chair, House Committee on the Judiciary"});
+  setEdge("cantwell","sencom",{l:"chair-designate"});setEdge("warner","senintel",{l:"chair-designate"});setEdge("warren","senbank",{l:"chair-designate"});setEdge("raskin","housejud",{l:"incoming chair"});
+  addNote("sencom","Sen. Maria Cantwell named chair for the 120th Congress on 16 Dec 2026.",[131]);addNote("senintel","Sen. Mark Warner named chair for the 120th Congress on 16 Dec 2026.",[131]);addNote("senbank","Sen. Elizabeth Warren named chair for the 120th Congress on 16 Dec 2026.",[131]);addNote("housejud","Rep. Jamie Raskin named incoming chair.",[132]);}},
+{id:"u-aibor",iso:"2026-12-16",date:"16 Dec 2026",title:"Leader Hakeem Jeffries unveils House Democrats’ AI “bill of rights”",
+ text:"Jeffries released a 10-principle AI framework developed by the House Democratic Commission on AI and the Innovation Economy, led by Reps. Ted Lieu, Valerie Foushee and Josh Gottheimer. It backs a mandatory, time-bound government review of frontier models before deployment, regulation of recursive self-improvement, and the ability to pause or shut down models; the House is expected to vote on it as a resolution early in the 120th Congress.",
+ change:"Added the AI Bill of Rights framework, with lines to Jeffries, the commission and its leaders, and support from Reps. Pallone and Lofgren. Rep. Lofgren is now shown as incoming Science Committee chair.",src:[128,129],
+ apply(){addNode(["aibor","frame","core","House Democrats’ AI Bill of Rights","AI Bill of Rights (House Democratic framework, 10 principles)","","Released 16 Dec 2026 by Leader Hakeem Jeffries",[
+   ["Supports a mandatory, time-bound review process before frontier models are deployed, by qualified government officials, not just private auditors.",[128,129]],
+   ["Calls for regulating potentially dangerous recursive self-improvement, and for developers to keep the ability to slow, pause or shut down models and agents.",[128]],
+   ["Also covers whistleblower protection, transparency, accountability, local control over data centers, a ban on AI companions for minors, and a ban on AI surveillance pricing.",[128,129]],
+   ["No bills were released with it; the House is expected to vote on a resolution endorsing it early in the 120th Congress.",[128,129]]]]);
+  EDGES.push(E("jeffries","aibor","sponsor","unveiled",[["Released 16 Dec 2026.",[128]]]),
+   E("commission","aibor","sponsor","developed it",[["",[128]]]),
+   E("lieu","aibor","sponsor","led the commission’s work",[["",[128,129]]]),
+   E("foushee","aibor","sponsor","led the commission’s work",[["",[128,129]]]),
+   E("gottheimer","aibor","sponsor","led the commission’s work",[["",[128,129]]]),
+   E("pallone","aibor","support","backs its principles",[["Pallone and Lofgren backed its principles as a basis for action next year.",[128]]]),
+   E("lofgren","aibor","support","backs its principles",[["",[128]]]),
+   E("aibor","killswitch","related","shared: shutdown ability",[["Analysis: the framework’s call for developers to be able to shut down models matches the Kill Switch Act’s core requirement.",[128,98]]]));
+  Object.assign(ST,{aibor:["newbill",[["A framework of principles, not a bill; a House resolution endorsing it is expected early in the 120th Congress.",[128,129]]]]});
+  setNode("lofgren",{role:"U.S. Representative (D-CA); incoming Chair, House Committee on Science, Space, and Technology"});setEdge("lofgren","housesci",{l:"incoming chair"});
+  addNote("jeffries","16 Dec 2026: unveiled House Democrats’ 10-principle AI Bill of Rights, including mandatory pre-deployment safety testing.",[128,129]);
+  addNote("commission","Developed the AI Bill of Rights released by Jeffries on 16 Dec 2026; led by Reps. Lieu, Foushee and Gottheimer.",[128]);}},
+{id:"u-frontier-draft",iso:"2026-12-16",date:"16 Dec 2026",title:"Rep. Lori Trahan releases a new FRONTIER Act draft without Rep. Obernolte",
+ text:"Trahan released a new discussion draft of the FRONTIER Act that leaves state AI laws in place and lets states adopt stricter rules. It adds evaluator access to companies’ internal documents, critical-incident reporting to the Commerce Department, treatment of recursive self-improvement as a catastrophic risk, and a $100 million-a-year Office of AI Security; Rep. Jay Obernolte is not involved.",
+ change:"Notes and status for the FRONTIER Act updated; the Obernolte–Trahan line now reads “split on the new draft.”",src:[130],
+ apply(){addNote("frontier","16 Dec 2026: Trahan’s new discussion draft keeps state laws in place, adds independent evaluator access, incident reporting to Commerce, RSI as a catastrophic risk, and a $100M-a-year Office of AI Security.",[130]);
+  ST.frontier[1].unshift(["16 Dec 2026: Trahan released a new discussion draft for the 120th Congress; Obernolte is not involved.",[130]]);
+  setEdge("obernolte","trahan",{l:"worked together — split on the new draft"});addEdgeNote("obernolte","trahan","Obernolte is not involved in Trahan’s 16 Dec 2026 draft.",[130]);
+  addNote("trahan","16 Dec 2026: released a new FRONTIER Act discussion draft without Rep. Obernolte.",[130]);
+  addEdgeNote("frontier","states","The 16 Dec 2026 draft leaves state AI laws in place and lets states be stricter.",[130]);}},
+{id:"u-jointcmte",iso:"2026-12-15",date:"15 Dec 2026",title:"Fight over a joint select committee on AI",
+ text:"Sixty-six House members and members-elect, led by Rep. Chrissy Houlahan, asked Speaker-designate Hakeem Jeffries to support a bicameral Joint Select Committee on AI at the start of the 120th Congress, citing a Senate Democratic vote backing Sen. Elissa Slotkin’s proposal. A day earlier, Rep. Frank Pallone Jr. and Rep. Brett Guthrie said Congress does not need a new committee for AI.",
+ change:"The proposed joint committee was renamed to cover both the CAP (RSI-focused) and Slotkin/Houlahan versions. Added Sen. Elissa Slotkin and Rep. Chrissy Houlahan, and lines from Reps. Obernolte and Wiener (letter signers) and from Pallone and Guthrie (opposed).",src:[127,128],
+ apply(){setNode("jointsel",{label:"Proposed Joint Select Committee on AI",full:"Proposed Joint Select Committee on Artificial Intelligence (CAP’s RSI-focused version; Sen. Slotkin’s and Rep. Houlahan’s broader version)",role:"Proposed; contested by standing-committee leaders"});
+  addNote("jointsel","Sen. Elissa Slotkin proposed a joint AI committee in the Senate, and Senate Democrats voted to support the idea.",[128,127]);
+  addNote("jointsel","15 Dec 2026: 66 House members and members-elect asked Jeffries to back a bicameral committee with legislative authority, modeled on the 1946 Joint Committee on Atomic Energy.",[127]);
+  addNote("jointsel","14 Dec 2026: Pallone and Guthrie said Congress doesn’t need a new committee to tackle AI.",[128]);
+  addNode(["slotkin","person","struct","Sen. Elissa Slotkin","Senator Elissa Slotkin","D","U.S. Senator (D-MI)",[["Proposed a joint House–Senate committee on AI; Senate Democrats voted to support the idea in December 2026.",[128,127]]]]);
+  addNode(["houlahan","person","struct","Rep. Chrissy Houlahan","Representative Chrissy Houlahan","D","U.S. Representative (D-PA)",[["Led the 15 Dec 2026 letter from 66 House members and members-elect supporting a Joint Select Committee on AI.",[127]]]]);
+  EDGES.push(E("slotkin","jointsel","sponsor","proposed it (Senate)",[["",[128]]]),
+   E("houlahan","jointsel","sponsor","led letter of support",[["",[127]]]),
+   E("obernolte","jointsel","support","signed the letter",[["",[127]]]),
+   E("pallone","jointsel","oppose","“doesn’t need a new committee”",[["Joint statement with Rep. Guthrie, 14 Dec 2026.",[128]]]),
+   E("guthrie","jointsel","oppose","opposed with Pallone",[["",[128]]]),
+   E("houlahan","jeffries","related","asked him to back the committee",[["",[127]]]));
+  setEdge("wiener","jointsel",{k:"support",l:"suggested member; signed letter"});addEdgeNote("wiener","jointsel","Signed the 15 Dec 2026 letter supporting a Joint Select Committee on AI.",[127]);}},
+{id:"u-intlsafety",iso:"2026-12-14",date:"14 Dec 2026",title:"International AI Safety Act introduced in the House",
+ text:"Reps. Sam Liccardo, Kevin Kiley, Nathaniel Moran and Yassamin Ansari introduced a bill directing the State Department to seek talks with China on AI testing, auditing, incident reporting and verification, focused on loss of control, CBRN and cyber risks. It would create a U.S.–China hotline for urgent AI incidents and authorize $20 million for CAISI’s work on common international standards.",
+ change:"Added the International AI Safety Act, with Rep. Sam Liccardo as lead and Rep. Nathaniel Moran as co-lead.",src:[126],
+ apply(){addNode(["intlsafety","bill","core","International AI Safety Act","International Artificial Intelligence Safety Act","","Introduced 14 Dec 2026 (119th Congress)",[
+   ["Directs the State Department to seek engagement with China on testing, third-party auditing, incident reporting and verification.",[126]],
+   ["Focuses on loss of control, chemical, biological, radiological and nuclear threats, and major cyber risks.",[126]],
+   ["Creates a U.S.–China hotline for urgent AI incidents and authorizes $20 million for CAISI to work on common standards with international counterparts.",[126]],
+   ["Bars sharing proprietary IP and directs negotiations to protect U.S. models from distillation; State and Commerce report monthly to Congress.",[126]]]]);
+  addNode(["liccardo","person","core","Rep. Sam Liccardo","Representative Sam Liccardo","D","U.S. Representative (D-CA)",[["Lead sponsor of the International AI Safety Act, introduced 14 Dec 2026 with Reps. Kevin Kiley, Nathaniel Moran and Yassamin Ansari.",[126]]]]);
+  EDGES.push(E("liccardo","intlsafety","sponsor","lead sponsor",[["",[126]]]),
+   E("moran","intlsafety","sponsor","co-lead",[["",[126]]]),
+   E("liccardo","moran","collab","bipartisan partners",[["International AI Safety Act.",[126]]]),
+   E("intlsafety","caisi","related","funds international standards work",[["Authorizes $20 million for CAISI.",[126]]]),
+   E("intlsafety","fli","related","echoes call for a U.S.–China deal",[["Analysis: FLI has urged hardware verification to enable a U.S.–China AI deal; the bill seeks talks on verification.",[5,126]]]));
+  Object.assign(ST,{intlsafety:["dies",[["Introduced days before the 119th Congress ends; dies unless reintroduced. No reintroduction plans reported yet.",[126]]]]});
+  addNote("moran","Co-lead of the International AI Safety Act (14 Dec 2026).",[126]);}},
+{id:"u-cyber-nspm",iso:"2026-12-11",date:"11 Dec 2026",title:"President orders agencies to use frontier AI for cyber defense",
+ text:"A presidential memorandum directs civilian agencies to use frontier AI models to find vulnerabilities, inventory internet-facing systems within 30 days and assess risks within 90 days. It also asks for a report on cooperation between AI developers and cybersecurity firms on critical infrastructure.",
+ change:"Added to the White House’s notes.",src:[139],
+ apply(){addNote("wh","11 Dec 2026: a national security presidential memorandum directs agencies to use frontier AI models to find and fix cyber vulnerabilities.",[139]);}},
+{id:"u-safeai-draft",iso:"2026-12-11",date:"2 and 11 Dec 2026",title:"SAFE AI Act discussion draft released; 33 groups back it",
+ text:"Reps. Sara Jacobs, Celeste Maloy and Don Beyer released discussion draft text of the SAFE AI Act on 2 December, setting a federal floor that lets states go further, with CAISI-set framework requirements, assigned evaluators and narrow emergency authority subject to judicial review. On 11 December, Axios reported a letter from 33 groups urging passage; Reps.-elect Scott Wiener and Manny Rutinel pledged to co-sponsor.",
+ change:"SAFE AI Act notes and status updated: draft text released; FLI and Reps.-elect Wiener and Rutinel now show support lines.",src:[124,125],
+ apply(){addNote("safeai","2 Dec 2026: discussion draft text released; CAISI writes minimum safety-framework requirements with the intelligence community and DOE.",[124]);
+  addNote("safeai","Draft includes civil penalties, whistleblower protection and developer liability for reasonably foreseeable third-party harm.",[124]);
+  addNote("safeai","11 Dec 2026: 33 groups, including Encode, Common Sense Media and Public Citizen, urged incoming leaders to pass it.",[125]);
+  ST.safeai=["newbill",[["Discussion draft text released 2 Dec 2026; not yet formally introduced.",[124]],["Beyer says Energy and Commerce plans to take up AI policy by late January or early February.",[125]],["Reps.-elect Wiener and Rutinel pledged to co-sponsor once sworn in.",[125]]]];
+  EDGES.push(E("fli","safeai","support","quoted in support",[["FLI is among the groups quoted in the sponsors’ release.",[124]]]),
+   E("wiener","safeai","support","pledged to co-sponsor",[["",[125]]]),
+   E("rutinel","safeai","support","pledged to co-sponsor",[["",[125]]]));
+  setEdge("safeai","states",{l:"federal floor; states can go further"});}},
 
 {id:"u-schumer",iso:"2026-12-01",date:"1 Dec 2026",title:"Sen. Chuck Schumer re-elected Democratic leader",
  text:"Senate Democrats re-elected Sen. Chuck Schumer, 38 to 12, over Sen. Chris Van Hollen, who had backed a joint committee on AI. Schumer will be Senate Majority Leader in the 120th Congress.",
@@ -817,24 +956,27 @@ const addNote=(id,t,s)=>byId[id].notes.push([t,s]);
 const findEdge=(a,b)=>EDGES.find(e=>e.s===a&&e.t===b);
 const setEdge=(a,b,o)=>{const e=findEdge(a,b);if(e)Object.assign(e,o)};
 const addEdgeNote=(a,b,t,s)=>{const e=findEdge(a,b);if(e)e.n.push([t,s])};
+const addNode=a=>{if(byId[a[0]])return;NODES.push(a);const n={id:a[0],t:a[1],g:a[2],label:a[3],full:a[4],party:a[5],role:a[6],notes:a[7],proposed:!!a[8]};nodes.push(n);byId[n.id]=n}; /* updates run after the node list is built, so new nodes are added here */
 UPDATES.forEach(u=>{try{u.apply()}catch(e){console.warn("update failed",u.id,e)}});
 const hidden={t:new Set(),k:new Set(["mergeA"])}; /* analysis-only merge lines start hidden; readers can turn them on in Filters */
 /* chamber of each bill or framework: H = House, S = Senate, HS = both chambers, ST = model state bill */
 const CHAMBER={frontier:"H",gaia:"H",safeai:"H",killswitch:"H",wienerfw:"H",hcoai:"H",claim:"H",stoprogue:"H",flaw:"H",kidsact:"H",
 kennedybill:"HS",banasi:"HS",overwatch:"HS",chipsec:"HS",match:"HS",ndaa:"HS",guard:"HS",
 aire:"S",secureai:"S",cantwellfw:"S",thuneklob:"S",warnerfw:"S",blackburnbill:"S",sandbox:"S",aiuc:"S",recursive:"S",aaaa:"S",aiagent:"S",leadact:"S",blade:"S",chatbotact:"S",safekids:"S",kosa:"S",warnersafe:"S",
-fliproduct:"ST",flichild:"ST"};
+fliproduct:"ST",flichild:"ST",
+aibor:"H",intlsafety:"H",ecma:"HS"};
 /* formal stage in the 119th Congress (where it stands on congress.gov), separate from the projection */
 const STAGE={kidsact:["Passed the House (267–117, 29 Jun 2026)",[65]],
 guard:["Reported by Senate Judiciary Committee (30 Apr 2026)",[51]],chatbotact:["Reported by Senate Commerce Committee (5 Aug 2026)",[63]],
-overwatch:["Reported by House committee; added to the Senate NDAA",[103,91]],chipsec:["Reported by House committee; offered to the Senate NDAA",[103,92]],match:["Reported by House committee; offered to the Senate NDAA",[103,93]],
-ndaa:["House passed its version (H.R. 8800); final House–Senate text not agreed",[104,25]],
+overwatch:["Passed both chambers inside S. 6088 (20–21 Dec 2026); sent to the President",[134,136]],chipsec:["Passed both chambers inside S. 6088 (20–21 Dec 2026); sent to the President",[134,136]],match:["Passed both chambers inside S. 6088 (20–21 Dec 2026); sent to the President",[134,136]],
+ndaa:["House passed its version (H.R. 8800); final text stalled in December 2026",[104,135]],
+ecma:["Passed the Senate by unanimous consent (20 Dec 2026) and the House 331–0 (21 Dec 2026); sent to the President",[134,135]],intlsafety:["Introduced (14 Dec 2026); in committee",[126]],aibor:["Not a bill: a framework; a House resolution endorsing it is planned",[128]],
 frontier:["Introduced (H.R. 9925, 23 Jul 2026); in committee",[23]],killswitch:["Introduced (23 Jul 2026); in committee",[98]],kennedybill:["Introduced in both chambers (Sep 2026); in committee",[86]],
 aire:["Introduced (S. 2938, 29 Sep 2025); in committee",[38]],secureai:["Introduced (S. 5061, Jul 2026); in committee",[79]],aiagent:["Introduced (Jul 2026); in committee",[77]],warnersafe:["Introduced (S. 5057, 21 Jul 2026); in committee",[78]],
 banasi:["Introduced in both chambers (Sep 2026); in committee",[7]],stoprogue:["Introduced (H.R. 10362, 14 Sep 2026); in committee",[101]],flaw:["Introduced (H.R. 9333, 18 Jun 2026); in committee",[89]],
-leadact:["Introduced (S. 2937, 29 Sep 2025); in committee",[39]],sandbox:["Introduced (S. 2750, Sep 2025); in committee",[34]],blade:["Introduced (S. 5252, 5 Aug 2026); in committee",[102]],
+leadact:["Introduced (S. 2937, 29 Sep 2025); in committee",[39]],sandbox:["Introduced (S. 2750, Sep 2025); in committee",[34]],blade:["Passed both chambers inside S. 6088 (20–21 Dec 2026); sent to the President",[136]],
 kosa:["Introduced in the Senate (S. 1748); 76 co-sponsors",[67]],safekids:["Introduced (S. 4855, Jun 2026); in committee",[71]],
-gaia:["Not introduced: discussion draft (4 Jun 2026)",[22]],safeai:["Not introduced: outline only (19 Nov 2026)",[12,27]],claim:["Not introduced: discussion draft (7 Oct 2026)",[80]],
+gaia:["Not introduced: discussion draft (4 Jun 2026)",[22]],safeai:["Not introduced: discussion draft text (2 Dec 2026)",[124]],claim:["Not introduced: discussion draft (7 Oct 2026)",[80]],
 aaaa:["Not introduced: announced (1 Oct 2026), no text yet",[82,83]],hcoai:["Not introduced: announced (28 Sep 2026)",[85,87]],blackburnbill:["Not introduced: discussion draft (18 Mar 2026)",[96]],
 recursive:["Not a bill: a proposal",[10]],aiuc:["Not a bill: a campaign framework",[7]],cantwellfw:["Not a bill: a framework of principles",[16]],wienerfw:["Not a bill: a policy agenda",[7]],thuneklob:["Not a bill: negotiations reported",[16]],warnerfw:["Not a bill: a package; its bills were introduced in July 2026",[77]],
 fliproduct:["Not federal: a model state bill",[70]],flichild:["Not federal: a model state bill",[59]]};
@@ -853,7 +995,8 @@ buildEdges();
 /* influence tiers, from roles in the research: 1 party leaders, 2 committee chairs/ranking members, 3 other senators and House members leading a caucus/commission/policy committee, 4 rank-and-file House members and members-elect */
 const TIER={schumer:1,jeffries:1,thune:1,johnson:1,jordan:1,
 cantwell:2,warner:2,warren:2,pallone:2,lofgren:2,raskin:2,
-cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3};
+cruz:2,guthrie:2,kennedy:3,schatz:3,curtis:3,schiff:3,paul:3,blumenthal:3,durbin:3,obernolte:3,gottheimer:3,beyer:3,moran:3,whitesides:3,sanders:3,gallego:3,lujan:3,hickenlooper:3,vanhollen:3,hawley:3,murphy:3,wyden:3,coons:3,reed:3,blackburn:3,booker:3,klobuchar:3,elsayed:3,
+cotton:2,slotkin:3}; /* 26 Dec 2026: new members; Rep. Houlahan and Rep. Liccardo default to tier 4 */
 const TIERR={1:30,2:23,3:17,4:12},TIERN={1:"Party leadership",2:"Committee chair or ranking member",3:"Senator, or House member leading a caucus, commission or policy committee",4:"Rank-and-file House member or member-elect"};
 /* ---------- LAYOUT PLAN: branches on top, bills by issue in the middle, outside influence below ---------- */
 const BAND={top:{lead:180,cmte:470,mem:720,mem2:900,evt:1080},mid:1600,bot:2350};
@@ -866,13 +1009,15 @@ frontier:"frontier",safeai:"frontier",killswitch:"frontier",kennedybill:"frontie
 banasi:"rsi",hcoai:"rsi",aiuc:"rsi",recursive:"rsi",
 aaaa:"agents",claim:"agents",stoprogue:"agents",flaw:"agents",aiagent:"agents",leadact:"agents",fliproduct:"agents",
 overwatch:"chips",chipsec:"chips",match:"chips",blade:"chips",ndaa:"chips",
-guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids"};
+guard:"kids",chatbotact:"kids",safekids:"kids",kosa:"kids",kidsact:"kids",flichild:"kids",warnersafe:"kids",
+aibor:"frameworks",intlsafety:"frontier",ecma:"chips"};
 /* ... and "also relates to" tags for the overlaps */
 const ALSO={gaia:["frontier"],cantwellfw:["frontier","rsi","kids"],warnerfw:["frontier","agents","kids","chips"],wienerfw:["frontier"],thuneklob:["frontier"],blackburnbill:["kids","frontier"],
 frontier:["frameworks","rsi","agents"],safeai:["rsi","agents"],aire:["chips"],secureai:["chips","agents"],
 banasi:["frontier","chips"],hcoai:["frontier","chips"],aiuc:["frontier"],
 claim:["frontier"],aaaa:["frontier"],leadact:["kids"],fliproduct:["frontier"],
-blade:["frontier"],kosa:["frameworks"],guard:["frameworks"],flichild:["agents"]};
+blade:["frontier"],kosa:["frameworks"],guard:["frameworks"],flichild:["agents"],
+aibor:["frontier","rsi","kids"],intlsafety:["chips"],ecma:["frontier"]};
 const OUT={co:900,adv:2150,st:3400};
 const SENATE_C=new Set(["sencom","senintel","senbank","sensel"]),HOUSE_C=new Set(["houseec","housesci","housejud","housesel","caucus","commission"]);
 const EVT_CH={letter3:"house",ramletter:"house",nvstmt:"senate"};
